@@ -43,11 +43,11 @@ def molde_cuerpo(libro=False):
     c += tm(x0 + 6, y0 + 7, 'FRENTE', 3.4, VIOP, 'bold', 'start') + tm(x0 + 6, y0 + LARGO - 4, 'ATRÁS', 3.4, VIOP, 'bold', 'start')
     # zonas de pegado (cara de arriba)
     c += f'<rect x="{x0 + 11}" y="{y0 + 12}" width="83" height="55" rx="1.5" {zona}/>' + tm(x0 + ANCHO / 2, y0 + 38, 'Protoboard', 3.4, TXT, 'bold') + tm(x0 + ANCHO / 2, y0 + 43, 'encima', 2.6, GRIS)
-    c += f'<rect x="{x0 + 20.5}" y="{y0 + 88}" width="64" height="70" rx="1.5" {zona}/>' + tm(x0 + ANCHO / 2, y0 + 118, 'Portapilas', 3.4, TXT, 'bold') + tm(x0 + ANCHO / 2, y0 + 123, 'encima, sobre las ruedas', 2.6, GRIS)
+    c += f'<rect x="{x0 + 20.5}" y="{y0 + 88}" width="64" height="70" rx="1.5" {zona}/>' + tm(x0 + ANCHO / 2, y0 + 118, 'Portapilas', 3.4, TXT, 'bold') + tm(x0 + ANCHO / 2, y0 + 123, 'ENCIMA del cartón', 2.6, GRIS)
     # motores (debajo) y eje
     for mx in (x0, x0 + ANCHO - 22):
         c += f'<rect x="{mx}" y="{y0 + 80}" width="22" height="70" fill="{AMA}" fill-opacity="0.25" stroke="{BORDE}" stroke-width="0.35" stroke-dasharray="1.2 1.2"/>'
-        c += tm(mx + 11, y0 + 112, 'Motor (debajo)', 2.6, BORDE, 'bold', 'middle', -90 if mx == x0 else 90)
+        c += tm(mx + 11, y0 + 112, 'Motor: DEBAJO', 2.6, BORDE, 'bold', 'middle', -90 if mx == x0 else 90)
     c += f'<line x1="{x0 - 6}" y1="{y0 + 139}" x2="{x0 + ANCHO + 6}" y2="{y0 + 139}" stroke="{ROJO}" stroke-width="0.35" stroke-dasharray="4 1.5 1 1.5"/>' + tm(x0 + ANCHO + 7, y0 + 137.5, 'eje', 2.5, ROJO, 'normal', 'start')
     # pasacables y dirección de las ondas
     c += f'<circle cx="{x0 + ANCHO / 2}" cy="{y0 + 77}" r="4" fill="#FFFFFF" stroke="{TXT}" stroke-width="0.5"/>' + tm(x0 + ANCHO / 2 + 6, y0 + 78.2, 'agujero para cables (con un lápiz)', 2.4, GRIS, 'normal', 'start')
@@ -74,7 +74,9 @@ def molde_cuerpo(libro=False):
     c += f'<line x1="{lx}" y1="{ly}" x2="{lx + 14}" y2="{ly}" stroke="{TXT}" stroke-width="0.6"/>' + tm(lx + 17, ly + 1, 'corta', 2.8, TXT, 'normal', 'start')
     c += f'<line x1="{lx + 34}" y1="{ly}" x2="{lx + 48}" y2="{ly}" {doblez}/>' + tm(lx + 51, ly + 1, 'dobla', 2.8, TXT, 'normal', 'start')
     c += f'<line x1="{lx + 68}" y1="{ly}" x2="{lx + 82}" y2="{ly}" stroke="{GRIS}" stroke-width="0.35" stroke-dasharray="1.2 1.2"/>' + tm(lx + 85, ly + 1, 'pegado: no cortes', 2.8, TXT, 'normal', 'start')
-    ry = 198 if libro else 240
+    c += f'<rect x="{lx}" y="{ly + 4.5}" width="14" height="4" fill="{AMA}" fill-opacity="0.25" stroke="{BORDE}" stroke-width="0.35" stroke-dasharray="1.2 1.2"/>' + tm(lx + 17, ly + 8, 'amarillo: se pega por DEBAJO del cartón', 2.8, TXT, 'normal', 'start')
+    c += f'<rect x="{lx}" y="{ly + 10.5}" width="14" height="4" fill="none" stroke="{GRIS}" stroke-width="0.35" stroke-dasharray="1.2 1.2"/>' + tm(lx + 17, ly + 14, 'gris: se pega por ENCIMA del cartón', 2.8, TXT, 'normal', 'start')
+    ry = 206 if libro else 246
     c += f'<line x1="{lx}" y1="{ry}" x2="{lx + 50}" y2="{ry}" stroke="{TXT}" stroke-width="0.5"/>' + ''.join(
         f'<line x1="{lx + k * 10}" y1="{ry - 2.5}" x2="{lx + k * 10}" y2="{ry + 2.5}" stroke="{TXT}" stroke-width="0.5"/>' for k in range(6)) + ''.join(
         f'<line x1="{lx + k * 5}" y1="{ry - 1.2}" x2="{lx + k * 5}" y2="{ry + 1.2}" stroke="{TXT}" stroke-width="0.3"/>' for k in range(1, 10, 2))
@@ -89,8 +91,8 @@ def molde(para_imprimir=False):
         return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {MOLDE_W} {MOLDE_H}" width="{MOLDE_W}mm" height="{MOLDE_H}mm">{molde_cuerpo()}</svg>'
     FK = 1.3                       # versión apaisada para la página del libro (no está a escala)
     cuerpo = molde_cuerpo(libro=True); FK = 1.0
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 218" width="1360" height="872">'
-            f'<rect width="340" height="218" fill="#FFFFFF"/>{cuerpo}</svg>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 222" width="1360" height="888">'
+            f'<rect width="340" height="222" fill="#FFFFFF"/>{cuerpo}</svg>')
 
 
 # ---------------------------------------------------------------- vistas del robot (3 px por mm)
