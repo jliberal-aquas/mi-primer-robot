@@ -2,7 +2,7 @@ titulo: ["Mi primer", "robot"]
 subtitulo: "De una caja de cartón a un robot que siente, decide y actúa"
 marca: "Silicon Saint"
 serie: "Edición de prueba"
-edicion: "Edición de prueba · partes 1 a 3 de 5 · 10 de diciembre de 2026"
+edicion: "Edición de prueba · las 20 misiones · 10 de diciembre de 2026"
 portada_arte: arte/gemini/portada.png
 rotulo_parte: "Parte"
 rotulo_capitulo: "Misión"
@@ -12,10 +12,12 @@ partes:
   - {numero: I,  nombre: "Qué es un robot",  carpeta: parte1, capitulos: [1, 2, 3], lamina: ../arte/gemini/lamina-1.png}
   - {numero: II, nombre: "Primer contacto", carpeta: parte2, capitulos: [4, 5, 6, 7], lamina: ../arte/gemini/lamina-2.png}
   - {numero: III, nombre: "El cuerpo", carpeta: parte3, capitulos: [8, 9, 10, 11], lamina: ../arte/gemini/lamina-3.png}
+  - {numero: IV, nombre: "Moverse", carpeta: parte4, capitulos: [12, 13, 14, 15], lamina: ../arte/gemini/lamina-4.png}
+  - {numero: V, nombre: "Sentir", carpeta: parte5, capitulos: [16, 17, 18, 19, 20], lamina: ../arte/gemini/lamina-5.png}
 preliminares:
   - {titulo: "Cómo se usa este libro", archivo: como-se-usa.md}
 glosario: glosario.md
 bitacora: bitacora.md
 salida: salida
-nombre_pdf: "Mi primer robot - partes 1 a 3.pdf"
+nombre_pdf: "Mi primer robot.pdf"
 procesos: 2

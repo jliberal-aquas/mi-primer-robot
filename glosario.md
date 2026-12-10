@@ -7,6 +7,9 @@ alcalina
 BOOTSEL
 : Botón de la Pico que se mantiene apretado al enchufarla para instalarle MicroPython.
 
+calibrar
+: Medir cómo se comporta el robot y corregir un número hasta que haga lo que se le pide.
+
 chasis
 : La base del robot, donde se sujetan todas las demás piezas. El de Tón es de cartón.
 
@@ -31,8 +34,14 @@ decidir
 diodo
 : Pieza que deja pasar la electricidad en un solo sentido.
 
+eco
+: Sonido que rebota en un objeto y vuelve. Tón lo usa para medir distancias.
+
 función
 : Grupo de instrucciones con nombre, que se ejecuta cuando la llamas.
+
+infrarroja
+: Luz que los ojos humanos no ven. La usan los sensores de línea.
 
 intérprete
 : Programa que traduce tu Python, línea por línea, a lo que entiende el chip.
@@ -40,11 +49,20 @@ intérprete
 LED
 : Luz pequeña que se enciende cuando pasa electricidad por ella. La Pico trae uno en la placa.
 
+lista
+: Varios datos guardados en orden, entre corchetes.
+
 main.py
 : Nombre del programa que la Pico ejecuta sola cada vez que recibe energía.
 
 MicroPython
 : Versión de Python hecha para chips pequeños como el de la Pico.
+
+microsegundo
+: Una millonésima de segundo.
+
+módulo
+: Archivo de Python con funciones, que otros programas pueden importar. El de Tón se llama ton.py.
 
 molde
 : Dibujo a tamaño real que se imprime, se pega sobre el cartón y se recorta.

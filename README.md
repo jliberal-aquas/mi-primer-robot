@@ -16,8 +16,8 @@ Libro de Silicon Saint para construir, desde los 12 años, un robot de cartón q
 ## Estado
 
 - Partes 1 y 2 (misiones 1 a 7): escritas; el código solo pasó revisión de sintaxis.
-- Parte 3 (misiones 8 a 11): borrador sin probar; el molde usa medidas estimadas.
-- Partes 4 y 5: pendientes del primer prototipo.
+- Partes 3 a 5 (misiones 8 a 20): borrador sin probar en un robot real. El molde usa medidas estimadas y los números de pin no se han cotejado con el diagrama oficial.
+- `codigo/ton.py` se comprobó con una Pico simulada (lógica de motores, distancia y sensores de línea), no con una placa real.
 
 El arte de `arte/gemini/` se generó con la CLI `imagen-lote` a partir de `arte/gemini/imagenes.json`.
 
