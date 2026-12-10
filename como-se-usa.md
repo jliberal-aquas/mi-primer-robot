@@ -8,7 +8,9 @@ Este libro se hace, no se lee. Cada capítulo es una **misión** y termina con a
 - Lo **cambias** para que haga algo tuyo.
 - Marcas la lista de **misión cumplida**.
 
-Una misión toma entre 30 y 50 minutos. Hazlas en orden y no te saltes los retos: ahí es donde se aprende.
+Una misión toma entre 40 minutos y una hora. Hazlas en orden y no te saltes los retos: ahí es donde se aprende.
+
+Cada misión explica también **por qué** funciona lo que haces: la mecánica, la electricidad, la electrónica o la programación que hay detrás. No es relleno. Es lo que te va a permitir, después, construir un robot que no esté en ningún libro.
 
 **Tres reglas de la casa**
 

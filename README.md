@@ -10,13 +10,14 @@ Libro de Silicon Saint para construir, desde los 12 años, un robot de cartón q
 
 ## Componer el PDF
 
-    python3 herramientas/dibujar.py . && python3 herramientas/dibujar2.py . && python3 herramientas/dibujar3.py .
+    for n in '' 2 3 4 5 6 7 8 9 10; do python3 herramientas/dibujar$n.py .; done
     python3 herramientas/componer.py <carpeta scripts de la skill Head First> libro.yaml
 
 ## Estado
 
-- Partes 1 y 2 (misiones 1 a 7): escritas; el código solo pasó revisión de sintaxis.
-- Partes 3 a 5 (misiones 8 a 20): borrador sin probar en un robot real. El molde usa medidas estimadas y los números de pin no se han cotejado con el diagrama oficial.
+- Las 20 misiones explican los fundamentos de lo que se hace: mecánica, electricidad, electrónica y programación.
+- Partes 1 y 2 (misiones 1 a 7): se pueden seguir con solo la Pico y un cable. El código pasó revisión de sintaxis; no se ejecutó en una placa.
+- Partes 3 a 5 (misiones 8 a 20): borrador sin probar en un robot real. El molde usa medidas estimadas y los nombres GP de cada pin no se han cotejado con el diagrama oficial.
 - `codigo/ton.py` se comprobó con una Pico simulada (lógica de motores, distancia y sensores de línea), no con una placa real.
 
 El arte de `arte/gemini/` se generó con la CLI `imagen-lote` a partir de `arte/gemini/imagenes.json`.
