@@ -1,0 +1,169 @@
+{
+  "proyecto": "Mi primer robot",
+  "estilo": "Render 3D estilizado tipo juguete de colección: proporciones gruesas y simpáticas, formas simples y legibles, materiales limpios, cartón kraft con textura corrugada visible, colores saturados, luz principal cálida arriba a la izquierda, luz de contorno fría, oclusión ambiental suave, vista de tres cuartos frontal.",
+  "evitar": "texto, letras, números, logotipos, marcas de agua, marcos, fotorealismo, armas, color verde y color magenta en el robot o en los objetos",
+  "carpeta_salida": ".",
+  "piezas": [
+    {
+      "id": "ton-saluda",
+      "tipo": "recorte",
+      "fondo": "transparente",
+      "proporcion": "1:1",
+      "lado_px": 1024,
+      "prompt": "Un robot pequeño y simpático hecho con una caja de cartón kraft casi cúbica, con las solapas y el borde corrugado a la vista. En el frente lleva una placa rectangular violeta con dos ojos grandes: dos cilindros metálicos plateados con rejilla oscura. Debajo de la placa tiene una boca sencilla. A los lados, dos ruedas negras de juguete con rin amarillo. Tiene dos brazos delgados de cable, uno rojo y uno azul, que terminan en una pinza redonda blanca. En la esquina superior lleva una antena negra corta con una luz amarilla encendida, y un trozo de cinta adhesiva violeta en un costado. Saluda levantando el brazo rojo, con sonrisa amplia. Un solo sujeto, de cuerpo entero, centrado, con aire alrededor, sin suelo y sin sombra proyectada."
+    },
+    {
+      "id": "ton-duda",
+      "tipo": "recorte",
+      "fondo": "transparente",
+      "proporcion": "1:1",
+      "lado_px": 1024,
+      "prompt": "El mismo robot de la imagen de referencia, con la misma forma, materiales y colores. Un robot pequeño y simpático hecho con una caja de cartón kraft casi cúbica, con las solapas y el borde corrugado a la vista. En el frente lleva una placa rectangular violeta con dos ojos grandes: dos cilindros metálicos plateados con rejilla oscura. Debajo de la placa tiene una boca sencilla. A los lados, dos ruedas negras de juguete con rin amarillo. Tiene dos brazos delgados de cable, uno rojo y uno azul, que terminan en una pinza redonda blanca. En la esquina superior lleva una antena negra corta con una luz amarilla encendida, y un trozo de cinta adhesiva violeta en un costado. Duda: inclina el cuerpo, levanta una ceja y apoya la pinza azul en la cabeza como quien piensa. Un solo sujeto, de cuerpo entero, centrado, con aire alrededor, sin suelo y sin sombra proyectada.",
+      "imagen_semilla": "ton-saluda.png"
+    },
+    {
+      "id": "ton-celebra",
+      "tipo": "recorte",
+      "fondo": "transparente",
+      "proporcion": "1:1",
+      "lado_px": 1024,
+      "prompt": "El mismo robot de la imagen de referencia, con la misma forma, materiales y colores. Un robot pequeño y simpático hecho con una caja de cartón kraft casi cúbica, con las solapas y el borde corrugado a la vista. En el frente lleva una placa rectangular violeta con dos ojos grandes: dos cilindros metálicos plateados con rejilla oscura. Debajo de la placa tiene una boca sencilla. A los lados, dos ruedas negras de juguete con rin amarillo. Tiene dos brazos delgados de cable, uno rojo y uno azul, que terminan en una pinza redonda blanca. En la esquina superior lleva una antena negra corta con una luz amarilla encendida, y un trozo de cinta adhesiva violeta en un costado. Celebra con los dos brazos arriba y la boca abierta de alegría; saltan pequeños trozos de papel violeta y amarillo. Un solo sujeto, de cuerpo entero, centrado, con aire alrededor, sin suelo y sin sombra proyectada.",
+      "imagen_semilla": "ton-saluda.png"
+    },
+    {
+      "id": "ton-explica",
+      "tipo": "recorte",
+      "fondo": "transparente",
+      "proporcion": "1:1",
+      "lado_px": 1024,
+      "prompt": "El mismo robot de la imagen de referencia, con la misma forma, materiales y colores. Un robot pequeño y simpático hecho con una caja de cartón kraft casi cúbica, con las solapas y el borde corrugado a la vista. En el frente lleva una placa rectangular violeta con dos ojos grandes: dos cilindros metálicos plateados con rejilla oscura. Debajo de la placa tiene una boca sencilla. A los lados, dos ruedas negras de juguete con rin amarillo. Tiene dos brazos delgados de cable, uno rojo y uno azul, que terminan en una pinza redonda blanca. En la esquina superior lleva una antena negra corta con una luz amarilla encendida, y un trozo de cinta adhesiva violeta en un costado. Explica algo: estira el brazo rojo del todo hacia un lado, en horizontal, con la pinza señalando fuera del cuadro; el brazo azul descansa apoyado en su costado; mira al espectador con gesto atento. Un solo sujeto, de cuerpo entero, centrado, con aire alrededor, sin suelo y sin sombra proyectada.",
+      "imagen_semilla": "ton-saluda.png"
+    },
+    {
+      "id": "ton-investiga",
+      "tipo": "recorte",
+      "fondo": "transparente",
+      "proporcion": "1:1",
+      "lado_px": 1024,
+      "prompt": "El mismo robot de la imagen de referencia, con la misma forma, materiales y colores. Un robot pequeño y simpático hecho con una caja de cartón kraft casi cúbica, con las solapas y el borde corrugado a la vista. En el frente lleva una placa rectangular violeta con dos ojos grandes: dos cilindros metálicos plateados con rejilla oscura. Debajo de la placa tiene una boca sencilla. A los lados, dos ruedas negras de juguete con rin amarillo. Tiene dos brazos delgados de cable, uno rojo y uno azul, que terminan en una pinza redonda blanca. En la esquina superior lleva una antena negra corta con una luz amarilla encendida, y un trozo de cinta adhesiva violeta en un costado. Investiga: sostiene una lupa grande con la pinza azul y un ojo se ve aumentado a través de ella. Un solo sujeto, de cuerpo entero, centrado, con aire alrededor, sin suelo y sin sombra proyectada.",
+      "imagen_semilla": "ton-saluda.png"
+    },
+    {
+      "id": "ton-construye",
+      "tipo": "recorte",
+      "fondo": "transparente",
+      "proporcion": "1:1",
+      "lado_px": 1024,
+      "prompt": "El mismo robot de la imagen de referencia, con la misma forma, materiales y colores. Un robot pequeño y simpático hecho con una caja de cartón kraft casi cúbica, con las solapas y el borde corrugado a la vista. En el frente lleva una placa rectangular violeta con dos ojos grandes: dos cilindros metálicos plateados con rejilla oscura. Debajo de la placa tiene una boca sencilla. A los lados, dos ruedas negras de juguete con rin amarillo. Tiene dos brazos delgados de cable, uno rojo y uno azul, que terminan en una pinza redonda blanca. En la esquina superior lleva una antena negra corta con una luz amarilla encendida, y un trozo de cinta adhesiva violeta en un costado. Construye: lleva un casco amarillo de obra y sostiene una regla de madera y unas tijeras de punta redonda. Un solo sujeto, de cuerpo entero, centrado, con aire alrededor, sin suelo y sin sombra proyectada.",
+      "imagen_semilla": "ton-saluda.png"
+    },
+    {
+      "id": "ton-alto",
+      "tipo": "recorte",
+      "fondo": "transparente",
+      "proporcion": "1:1",
+      "lado_px": 1024,
+      "prompt": "El mismo robot de la imagen de referencia, con la misma forma, materiales y colores. Un robot pequeño y simpático hecho con una caja de cartón kraft casi cúbica, con las solapas y el borde corrugado a la vista. En el frente lleva una placa rectangular violeta con dos ojos grandes: dos cilindros metálicos plateados con rejilla oscura. Debajo de la placa tiene una boca sencilla. A los lados, dos ruedas negras de juguete con rin amarillo. Tiene dos brazos delgados de cable, uno rojo y uno azul, que terminan en una pinza redonda blanca. En la esquina superior lleva una antena negra corta con una luz amarilla encendida, y un trozo de cinta adhesiva violeta en un costado. Ordena detenerse: estira el brazo rojo recto hacia el espectador, con la pinza abierta en primer plano y más grande por la perspectiva; tiene las cejas fruncidas y la boca recta y seria. Un solo sujeto, de cuerpo entero, centrado, con aire alrededor, sin suelo y sin sombra proyectada.",
+      "imagen_semilla": "ton-saluda.png"
+    },
+    {
+      "id": "ton-piensa",
+      "tipo": "recorte",
+      "fondo": "transparente",
+      "proporcion": "1:1",
+      "lado_px": 1024,
+      "prompt": "El mismo robot de la imagen de referencia, con la misma forma, materiales y colores. Un robot pequeño y simpático hecho con una caja de cartón kraft casi cúbica, con las solapas y el borde corrugado a la vista. En el frente lleva una placa rectangular violeta con dos ojos grandes: dos cilindros metálicos plateados con rejilla oscura. Debajo de la placa tiene una boca sencilla. A los lados, dos ruedas negras de juguete con rin amarillo. Tiene dos brazos delgados de cable, uno rojo y uno azul, que terminan en una pinza redonda blanca. En la esquina superior lleva una antena negra corta con una luz amarilla encendida, y un trozo de cinta adhesiva violeta en un costado. Piensa: mira hacia arriba y sobre su cabeza flotan tres engranajes pequeños de color violeta y amarillo. Un solo sujeto, de cuerpo entero, centrado, con aire alrededor, sin suelo y sin sombra proyectada.",
+      "imagen_semilla": "ton-saluda.png"
+    },
+    {
+      "id": "ton-corre",
+      "tipo": "recorte",
+      "fondo": "transparente",
+      "proporcion": "1:1",
+      "lado_px": 1024,
+      "prompt": "El mismo robot de la imagen de referencia, con la misma forma, materiales y colores. Un robot pequeño y simpático hecho con una caja de cartón kraft casi cúbica, con las solapas y el borde corrugado a la vista. En el frente lleva una placa rectangular violeta con dos ojos grandes: dos cilindros metálicos plateados con rejilla oscura. Debajo de la placa tiene una boca sencilla. A los lados, dos ruedas negras de juguete con rin amarillo. Tiene dos brazos delgados de cable, uno rojo y uno azul, que terminan en una pinza redonda blanca. En la esquina superior lleva una antena negra corta con una luz amarilla encendida, y un trozo de cinta adhesiva violeta en un costado. Avanza rápido: el cuerpo inclinado hacia adelante, las ruedas con líneas de giro y los brazos hacia atrás. Un solo sujeto, de cuerpo entero, centrado, con aire alrededor, sin suelo y sin sombra proyectada.",
+      "imagen_semilla": "ton-saluda.png"
+    },
+    {
+      "id": "ton-sin-pilas",
+      "tipo": "recorte",
+      "fondo": "transparente",
+      "proporcion": "1:1",
+      "lado_px": 1024,
+      "prompt": "El mismo robot de la imagen de referencia, con la misma forma, materiales y colores. Un robot pequeño y simpático hecho con una caja de cartón kraft casi cúbica, con las solapas y el borde corrugado a la vista. En el frente lleva una placa rectangular violeta con dos ojos grandes: dos cilindros metálicos plateados con rejilla oscura. Debajo de la placa tiene una boca sencilla. A los lados, dos ruedas negras de juguete con rin amarillo. Tiene dos brazos delgados de cable, uno rojo y uno azul, que terminan en una pinza redonda blanca. En la esquina superior lleva una antena negra corta con una luz amarilla encendida, y un trozo de cinta adhesiva violeta en un costado. Se quedó sin energía: los ojos entrecerrados, los brazos caídos y la luz de la antena apagada y gris. Un solo sujeto, de cuerpo entero, centrado, con aire alrededor, sin suelo y sin sombra proyectada.",
+      "imagen_semilla": "ton-saluda.png"
+    },
+    {
+      "id": "ton-mide",
+      "tipo": "recorte",
+      "fondo": "transparente",
+      "proporcion": "1:1",
+      "lado_px": 1024,
+      "prompt": "El mismo robot de la imagen de referencia, con la misma forma, materiales y colores. Un robot pequeño y simpático hecho con una caja de cartón kraft casi cúbica, con las solapas y el borde corrugado a la vista. En el frente lleva una placa rectangular violeta con dos ojos grandes: dos cilindros metálicos plateados con rejilla oscura. Debajo de la placa tiene una boca sencilla. A los lados, dos ruedas negras de juguete con rin amarillo. Tiene dos brazos delgados de cable, uno rojo y uno azul, que terminan en una pinza redonda blanca. En la esquina superior lleva una antena negra corta con una luz amarilla encendida, y un trozo de cinta adhesiva violeta en un costado. Mide: estira una cinta de medir amarilla entre sus dos pinzas y la mira con concentración. Un solo sujeto, de cuerpo entero, centrado, con aire alrededor, sin suelo y sin sombra proyectada.",
+      "imagen_semilla": "ton-saluda.png"
+    },
+    {
+      "id": "ton-programa",
+      "tipo": "recorte",
+      "fondo": "transparente",
+      "proporcion": "1:1",
+      "lado_px": 1024,
+      "prompt": "El mismo robot de la imagen de referencia, con la misma forma, materiales y colores. Un robot pequeño y simpático hecho con una caja de cartón kraft casi cúbica, con las solapas y el borde corrugado a la vista. En el frente lleva una placa rectangular violeta con dos ojos grandes: dos cilindros metálicos plateados con rejilla oscura. Debajo de la placa tiene una boca sencilla. A los lados, dos ruedas negras de juguete con rin amarillo. Tiene dos brazos delgados de cable, uno rojo y uno azul, que terminan en una pinza redonda blanca. En la esquina superior lleva una antena negra corta con una luz amarilla encendida, y un trozo de cinta adhesiva violeta en un costado. Programa: teclea con las dos pinzas en un computador portátil pequeño y gris que tiene delante, con la pantalla hacia él. Un solo sujeto, de cuerpo entero, centrado, con aire alrededor, sin suelo y sin sombra proyectada.",
+      "imagen_semilla": "ton-saluda.png"
+    },
+    {
+      "id": "portada",
+      "tipo": "cubierta",
+      "fondo": "opaco",
+      "proporcion": "3:4",
+      "lado_px": 2048,
+      "imagen_semilla": "ton-saluda.png",
+      "prompt": "El mismo robot de la imagen de referencia, con la misma forma, materiales y colores. Un robot pequeño y simpático hecho con una caja de cartón kraft casi cúbica, con las solapas y el borde corrugado a la vista. En el frente lleva una placa rectangular violeta con dos ojos grandes: dos cilindros metálicos plateados con rejilla oscura. Debajo de la placa tiene una boca sencilla. A los lados, dos ruedas negras de juguete con rin amarillo. Tiene dos brazos delgados de cable, uno rojo y uno azul, que terminan en una pinza redonda blanca. En la esquina superior lleva una antena negra corta con una luz amarilla encendida, y un trozo de cinta adhesiva violeta en un costado. Avanza hacia el espectador sobre una mesa de trabajo con trozos de cartón, una regla y cables de colores, y mira hacia arriba con ilusión. Composición vertical; fondo azul noche muy oscuro con formas violetas suaves; el tercio inferior queda despejado y oscuro."
+    },
+    {
+      "id": "lamina-1",
+      "tipo": "lamina",
+      "fondo": "opaco",
+      "proporcion": "3:4",
+      "lado_px": 2048,
+      "imagen_semilla": "ton-saluda.png",
+      "prompt": "El mismo robot de la imagen de referencia, con la misma forma, materiales y colores. Un robot pequeño y simpático hecho con una caja de cartón kraft casi cúbica, con las solapas y el borde corrugado a la vista. En el frente lleva una placa rectangular violeta con dos ojos grandes: dos cilindros metálicos plateados con rejilla oscura. Debajo de la placa tiene una boca sencilla. A los lados, dos ruedas negras de juguete con rin amarillo. Tiene dos brazos delgados de cable, uno rojo y uno azul, que terminan en una pinza redonda blanca. En la esquina superior lleva una antena negra corta con una luz amarilla encendida, y un trozo de cinta adhesiva violeta en un costado. Está junto a tres objetos sencillos, un ojo grande, un engranaje y una rueda, que flotan a su alrededor unidos por flechas curvas. Composición vertical; fondo azul noche muy oscuro con formas violetas suaves; el tercio inferior queda despejado y oscuro."
+    },
+    {
+      "id": "lamina-2",
+      "tipo": "lamina",
+      "fondo": "opaco",
+      "proporcion": "3:4",
+      "lado_px": 2048,
+      "imagen_semilla": "ton-saluda.png",
+      "prompt": "El mismo robot de la imagen de referencia, con la misma forma, materiales y colores. Un robot pequeño y simpático hecho con una caja de cartón kraft casi cúbica, con las solapas y el borde corrugado a la vista. En el frente lleva una placa rectangular violeta con dos ojos grandes: dos cilindros metálicos plateados con rejilla oscura. Debajo de la placa tiene una boca sencilla. A los lados, dos ruedas negras de juguete con rin amarillo. Tiene dos brazos delgados de cable, uno rojo y uno azul, que terminan en una pinza redonda blanca. En la esquina superior lleva una antena negra corta con una luz amarilla encendida, y un trozo de cinta adhesiva violeta en un costado. Está conectado por un cable negro a un computador portátil abierto; la luz de su antena brilla con fuerza. Composición vertical; fondo azul noche muy oscuro con formas violetas suaves; el tercio inferior queda despejado y oscuro."
+    },
+    {
+      "id": "lamina-3",
+      "tipo": "lamina",
+      "fondo": "opaco",
+      "proporcion": "3:4",
+      "lado_px": 2048,
+      "imagen_semilla": "ton-saluda.png",
+      "prompt": "Las piezas del mismo robot de la imagen de referencia, todavía sin armar, repartidas en orden sobre una mesa de trabajo de madera: la caja de cartón kraft abierta y vacía, la placa violeta con los dos ojos metálicos apoyada a un lado, las dos ruedas negras con rin amarillo sueltas, dos motores amarillos de juguete, los dos brazos de cable rojo y azul desconectados, una regla de madera y recortes de cartón. Ningún robot armado en la imagen. Composición vertical; fondo azul noche muy oscuro con formas violetas suaves; el tercio inferior queda despejado y oscuro."
+    },
+    {
+      "id": "lamina-4",
+      "tipo": "lamina",
+      "fondo": "opaco",
+      "proporcion": "3:4",
+      "lado_px": 2048,
+      "imagen_semilla": "ton-saluda.png",
+      "prompt": "El mismo robot de la imagen de referencia, con la misma forma, materiales y colores. Un robot pequeño y simpático hecho con una caja de cartón kraft casi cúbica, con las solapas y el borde corrugado a la vista. En el frente lleva una placa rectangular violeta con dos ojos grandes: dos cilindros metálicos plateados con rejilla oscura. Debajo de la placa tiene una boca sencilla. A los lados, dos ruedas negras de juguete con rin amarillo. Tiene dos brazos delgados de cable, uno rojo y uno azul, que terminan en una pinza redonda blanca. En la esquina superior lleva una antena negra corta con una luz amarilla encendida, y un trozo de cinta adhesiva violeta en un costado. Rueda a toda velocidad por un suelo liso y deja atrás una estela curva de color violeta y amarillo. Composición vertical; fondo azul noche muy oscuro con formas violetas suaves; el tercio inferior queda despejado y oscuro."
+    },
+    {
+      "id": "lamina-5",
+      "tipo": "lamina",
+      "fondo": "opaco",
+      "proporcion": "3:4",
+      "lado_px": 2048,
+      "imagen_semilla": "ton-saluda.png",
+      "prompt": "El mismo robot de la imagen de referencia, con la misma forma, materiales y colores. Un robot pequeño y simpático hecho con una caja de cartón kraft casi cúbica, con las solapas y el borde corrugado a la vista. En el frente lleva una placa rectangular violeta con dos ojos grandes: dos cilindros metálicos plateados con rejilla oscura. Debajo de la placa tiene una boca sencilla. A los lados, dos ruedas negras de juguete con rin amarillo. Tiene dos brazos delgados de cable, uno rojo y uno azul, que terminan en una pinza redonda blanca. En la esquina superior lleva una antena negra corta con una luz amarilla encendida, y un trozo de cinta adhesiva violeta en un costado. Está de perfil, mirando hacia la derecha de la imagen, detenido a poca distancia de una pared de cajas de cartón que ocupa el lado derecho; de sus ojos salen arcos concéntricos amarillos que viajan hacia la pared; en el suelo, una línea negra gruesa serpentea desde la izquierda hasta sus ruedas. Composición vertical; fondo azul noche muy oscuro con formas violetas suaves; el tercio inferior queda despejado y oscuro."
+    }
+  ]
+}
