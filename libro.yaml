@@ -3,7 +3,7 @@ subtitulo: "De una caja de cartón a un robot que siente, decide y actúa"
 marca: "Silicon Saint"
 serie: "Edición de prueba"
 edicion: "Edición de prueba · las 20 misiones · 10 de diciembre de 2026"
-portada_arte: arte/gemini/portada.png
+portada_arte: arte/gemini/portada-libro.png
 rotulo_parte: "Parte"
 rotulo_capitulo: "Misión"
 archivo_capitulo: "cap/m{n}.md"
