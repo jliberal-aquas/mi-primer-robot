@@ -46,14 +46,14 @@ def pulso_eco():
 
 
 def cono():
-    c = t(450, 30, 'Lo que los ojos de Tón alcanzan a ver', 18, VIOP, 'bold')
-    c += f'<polygon points="170,190 760,90 760,290" fill="{VIO}" opacity="0.18"/><line x1="170" y1="190" x2="760" y2="90" stroke="{VIO}" stroke-width="2" stroke-dasharray="8 6"/><line x1="170" y1="190" x2="760" y2="290" stroke="{VIO}" stroke-width="2" stroke-dasharray="8 6"/>'
+    c = t(450, 30, 'Lo que los ojos de Tón alcanzan a ver, más o menos', 18, VIOP, 'bold')
+    c += ''.join(f'<polygon points="170,190 760,{90 - k * 14} 760,{290 + k * 14}" fill="{VIO}" opacity="0.07"/>' for k in range(4))
     c += robot(120, 190, 0.8, 90)
     c += f'<rect x="560" y="150" width="26" height="80" fill="{KRAFT2}" stroke="{BORDE}" stroke-width="3"/>' + marca(True, 573, 126) + t(573, 256, 'lo ve', 13, OK, 'bold')
-    c += f'<rect x="520" y="300" width="60" height="26" fill="{KRAFT2}" stroke="{BORDE}" stroke-width="3"/>' + marca(False, 600, 313) + t(660, 318, 'fuera del cono', 13, MAL, 'bold')
+    c += f'<rect x="520" y="300" width="60" height="26" fill="{KRAFT2}" stroke="{BORDE}" stroke-width="3"/>' + marca(False, 604, 313) + t(674, 318, 'fuera del cono', 13, MAL, 'bold')
     c += f'<line x1="700" y1="120" x2="744" y2="190" stroke="{BORDE}" stroke-width="8" stroke-linecap="round"/>' + flecha(680, 178, 740, 232, MAL, 3) + marca(False, 772, 150) + t(800, 196, 'el eco rebota', 12, MAL, 'bold') + t(800, 212, 'hacia otro lado', 12, MAL, 'bold')
     c += f'<line x1="380" y1="150" x2="380" y2="230" stroke="{TXT}" stroke-width="3"/>' + marca(False, 380, 128) + t(380, 256, 'muy delgado', 12, MAL, 'bold')
-    c += t(450, 356, 'Ve bien lo que es ancho, duro y está de frente', 15, GRIS)
+    c += t(450, 350, 'El haz no tiene un borde exacto: se debilita hacia los lados. Ve mejor lo ancho, duro y de frente.', 14, GRIS)
     return svg(900, 372, c)
 
 
@@ -65,20 +65,32 @@ def reaccion():
         x = 150 + k * 130
         c += f'<g opacity="{op}"><rect x="{x - 40}" y="170" width="80" height="50" rx="6" fill="{KRAFT}" stroke="{BORDE}" stroke-width="3"/><circle cx="{x - 20}" cy="222" r="12" fill="#2A2A30"/><circle cx="{x + 20}" cy="222" r="12" fill="#2A2A30"/></g>'
         c += f'<line x1="{x}" y1="236" x2="{x}" y2="262" stroke="{VIO}" stroke-width="3"/>' + t(x, 282, f'medida {k + 1}', 13, VIOP, 'bold')
-    c += flecha(160, 150, 270, 150, NAR, 4) + t(215, 136, '1,5 cm', 14, NAR, 'bold') + flecha(290, 150, 400, 150, NAR, 4) + t(345, 136, '1,5 cm', 14, NAR, 'bold')
-    c += caja(470, 80, 300, 100, LILA) + t(620, 110, 'La cuenta', 16, VIOP, 'bold') + mono(620, 140, '30 cm/s × 0,05 s', 16, TXT) + mono(620, 164, '= 1,5 cm', 16, VIOP)
-    c += t(450, 320, 'Si Tón fuera más rápido o midiera menos seguido, llegaría a la pared antes de enterarse', 14, GRIS)
+    c += flecha(160, 150, 270, 150, NAR, 4) + t(215, 136, '3 cm', 14, NAR, 'bold') + flecha(290, 150, 400, 150, NAR, 4) + t(345, 136, '3 cm', 14, NAR, 'bold')
+    c += caja(470, 80, 300, 100, LILA) + t(620, 106, 'Ejemplo, en el peor caso', 15, VIOP, 'bold') + mono(620, 140, '30 cm/s × 0,1 s', 16, TXT) + mono(620, 164, '= 3 cm', 16, VIOP)
+    c += t(450, 312, 'A eso se suman la frenada y el error del sensor. Los tiempos reales se miden con ticks_us.', 14, GRIS)
     return svg(900, 338, c)
 
 
 def estados():
-    c = t(450, 30, 'Tón siempre está en uno de dos estados', 18, VIOP, 'bold')
-    c += f'<circle cx="230" cy="180" r="92" fill="{LILA}" stroke="{OK}" stroke-width="5"/>' + t(230, 174, 'AVANZANDO', 20, OK, 'bold') + t(230, 200, 'ruedas adelante', 14, GRIS)
-    c += f'<circle cx="670" cy="180" r="92" fill="{LILA}" stroke="{MAL}" stroke-width="5"/>' + t(670, 166, 'ESQUIVANDO', 20, MAL, 'bold') + t(670, 190, 'frena, retrocede', 14, GRIS) + t(670, 210, 'y gira', 14, GRIS)
-    c += f'<path d="M310 130 Q450 60 590 130" fill="none" stroke="{MAL}" stroke-width="4"/>' + flecha(570, 118, 594, 132, MAL, 4) + t(450, 76, 've algo a menos de 20 cm', 14, MAL, 'bold')
-    c += f'<path d="M590 230 Q450 300 310 230" fill="none" stroke="{OK}" stroke-width="4"/>' + flecha(330, 242, 306, 228, OK, 4) + t(450, 300, 'terminó de girar', 14, OK, 'bold')
-    c += f'<path d="M150 120 Q100 60 190 90" fill="none" stroke="{GRIS}" stroke-width="3"/>' + flecha(176, 86, 196, 94, GRIS, 3) + t(110, 60, 'camino libre: sigue', 13, GRIS)
-    return svg(900, 330, c)
+    c = t(450, 28, 'Los cuatro estados de Tón al esquivar', 18, VIOP, 'bold')
+    def nodo(x, y, nombre, nota, col):
+        return f'<rect x="{x - 105}" y="{y - 40}" width="210" height="80" rx="40" fill="{LILA}" stroke="{col}" stroke-width="4"/>' + t(x, y - 2, nombre, 18, col, 'bold') + t(x, y + 20, nota, 12, GRIS)
+    M, A, X, S = (450, 210), (450, 70), (160, 330), (740, 330)
+    c += nodo(*M, 'MEDIR', 'descansa 60 ms y mide', VIOP) + nodo(*A, 'AVANZAR', 'motores adelante', OK)
+    c += nodo(*X, 'MANIOBRA', 'frena, retrocede, gira', NAR) + nodo(*S, 'SIN_MEDIDA', 'frena y cuenta el fallo', MAL)
+    # MEDIR ↔ AVANZAR
+    c += flecha(420, 170, 420, 112, OK, 4) + t(408, 146, '20 cm o más', 13, OK, 'bold', 'end')
+    c += flecha(480, 112, 480, 170, GRIS, 3) + t(492, 146, 'siempre', 13, GRIS, 'bold', 'start')
+    # MEDIR ↔ MANIOBRA
+    c += flecha(360, 236, 230, 296, NAR, 4) + t(250, 246, 'menos de 20 cm', 13, NAR, 'bold')
+    c += flecha(262, 320, 346, 250, GRIS, 3) + t(304, 332, 'vuelve a medir', 12, GRIS, 'bold', 'start')
+    # MEDIR ↔ SIN_MEDIDA
+    c += flecha(540, 236, 670, 296, MAL, 4) + t(650, 246, 'None', 13, MAL, 'bold')
+    c += flecha(638, 320, 554, 250, GRIS, 3) + t(596, 332, 'reintenta', 12, GRIS, 'bold', 'end')
+    # rendirse
+    c += flecha(740, 370, 740, 410, MAL, 4) + caja(620, 412, 240, 50, '#FFFFFF', MAL, 3) + t(740, 434, '5 fallos seguidos:', 13, MAL, 'bold') + t(740, 452, 'se detiene y parpadea', 13, MAL)
+    titulo, resto = c[:c.index('</text>') + 7], c[c.index('</text>') + 7:]
+    return svg(900, 500, titulo + f'<g transform="translate(0 24)">{resto}</g>')
 
 
 # ---------------------------------------------------------------- Misión 18
@@ -109,18 +121,30 @@ def umbral():
 
 # ---------------------------------------------------------------- Misión 19
 def cuatro_casos():
-    c = t(450, 30, 'Dos sensores, cuatro combinaciones posibles', 18, VIOP, 'bold')
-    casos = ((False, False, 'Línea al medio', 'avanzar', 1, 1, 0), (True, False, 'Me fui a la derecha', 'doblar a la izquierda', 0, 1, -13), (False, True, 'Me fui a la izquierda', 'doblar a la derecha', 1, 0, 13), (True, True, 'Marca cruzada', 'frenar: es la meta', 0, 0, None))
-    for i, (si, sd, tit, orden, a, b, dx) in enumerate(casos):
-        x = 20 + i * 220; cx = x + 100
-        c += caja(x, 50, 200, 290, '#FFFFFF')
-        if dx is None: c += f'<rect x="{cx - 70}" y="104" width="140" height="16" fill="#1A1A1A"/>'
-        else: c += f'<rect x="{cx - 8 + dx}" y="70" width="16" height="150" fill="#1A1A1A"/>'
-        c += robot(cx, 170, 0.7, 0, a, b)
-        for lado, ve in ((-11, si), (11, sd)):
-            c += f'<circle cx="{cx + lado}" cy="118" r="8" fill="{MAL if ve else "#FFFFFF"}" stroke="{TXT}" stroke-width="2.5"/>'
-        c += mono(cx, 258, f'izq={"sí" if si else "no"} der={"sí" if sd else "no"}', 13, TXT) + t(cx, 284, tit, 15, VIOP, 'bold') + t(cx, 308, orden, 13, GRIS)
-    return svg(900, 356, c)
+    c = t(450, 28, 'Vistos desde arriba: cada patrón dice dónde está la línea (cinta de 19 mm, sensores a 20 mm)', 16, VIOP, 'bold')
+    casos = (((0, 1, 0), 0, 'Línea al centro', 'avanza derecho', OK),
+             ((1, 1, 0), -22, 'Un poco a la izquierda', 'curva suave a la izquierda', NAR),
+             ((1, 0, 0), -44, 'Bien a la izquierda', 'curva cerrada a la izquierda', NAR),
+             ((1, 1, 1), 'meta', 'Franja atravesada', 'si se repite: meta, se detiene', VIOP),
+             ((0, 0, 0), None, 'Línea perdida', 'frena, busca un rato, se detiene', MAL),
+             ((1, 0, 1), 'raro', 'Imposible', 'lo trata como perdida', MAL))
+    for k, (pat, pos, tit, orden, col) in enumerate(casos):
+        x = 20 + (k % 3) * 290; y = 50 + (k // 3) * 250
+        cx = x + 135
+        c += caja(x, y, 270, 236, '#FFFFFF', col, 3)
+        sy = y + 92
+        if pos == 'meta':
+            c += f'<rect x="{cx - 20}" y="{y + 20}" width="40" height="150" fill="#1A1A1A"/><rect x="{cx - 80}" y="{sy - 20}" width="160" height="40" fill="#1A1A1A"/>'
+        elif pos == 'raro':
+            c += f'<rect x="{cx - 52}" y="{y + 20}" width="16" height="150" fill="#1A1A1A"/><rect x="{cx + 36}" y="{y + 20}" width="16" height="150" fill="#1A1A1A"/>'
+        elif pos is not None:
+            c += f'<rect x="{cx - 20 + pos}" y="{y + 20}" width="40" height="150" fill="#1A1A1A"/>'
+        c += f'<rect x="{cx - 70}" y="{sy - 26}" width="140" height="18" rx="4" fill="{KRAFT}" stroke="{BORDE}" stroke-width="2"/>'
+        for n, dx in enumerate((-44, 0, 44)):
+            ve = pat[n] == 1
+            c += f'<circle cx="{cx + dx}" cy="{sy}" r="11" fill="{MAL if ve else "#FFFFFF"}" stroke="{TXT}" stroke-width="2.5"/>'
+        c += mono(cx, y + 190, ' '.join(str(p) for p in pat), 18, TXT) + t(cx, y + 212, tit, 14, col, 'bold') + t(cx, y + 228, orden, 12, GRIS)
+    return svg(900, 560, c)
 
 
 def zigzag():
@@ -139,8 +163,8 @@ def zigzag():
 # ---------------------------------------------------------------- Misión 20
 def mapa():
     c = t(450, 30, 'Lo que aprendiste, ciencia por ciencia', 18, VIOP, 'bold')
-    cols = (('Mecánica', '#7A5632', ('Estructura y rigidez', 'Tres apoyos y equilibrio', 'Roce y agarre', 'Engranajes', 'Giro con dos ruedas')), ('Electricidad', '#B8860B', ('Voltaje y corriente', 'Resistencia y ley de Ohm', 'Circuito y cortocircuito', 'Pilas en serie', 'Capacidad y duración')),
-            ('Electrónica', '#1E7FB8', ('Chip y señales digitales', 'Puente H', 'PWM', 'Diodo y regulador', 'Sensores y protocolos')), ('Programación', VIO, ('Variables y tipos', 'Repeticiones', 'Decisiones', 'Funciones y módulos', 'Listas')))
+    cols = (('Mecánica', '#7A5632', ('Estructura y rigidez', 'Tres apoyos y equilibrio', 'Roce y agarre', 'Engranajes', 'Giro con dos ruedas')), ('Electricidad', '#B8860B', ('Voltaje y corriente', 'Resistencia y Ohm', 'Circuito y cortocircuito', 'Pilas en serie', 'Capacidad y duración')),
+            ('Electrónica', '#1E7FB8', ('Chip y señales digitales', 'Puente H', 'PWM', 'Diodo y regulador', 'Sensores y señales')), ('Programación', VIO, ('Variables y tipos', 'Repeticiones', 'Decisiones', 'Funciones y módulos', 'Listas y estados')))
     for i, (titulo, col, items) in enumerate(cols):
         x = 20 + i * 220
         c += caja(x, 50, 200, 250, '#FFFFFF', col, 3) + f'<rect x="{x}" y="50" width="200" height="44" rx="12" fill="{col}"/>' + t(x + 100, 80, titulo, 18, '#FFFFFF', 'bold')

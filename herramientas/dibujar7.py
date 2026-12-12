@@ -36,10 +36,10 @@ def receta():
 def traductor():
     c = caja(20, 60, 250, 150, LILA) + t(145, 92, 'Tú escribes', 17, VIOP, 'bold') + mono(145, 140, 'led.on()', 22, TXT) + t(145, 184, 'Python: casi palabras', 14, GRIS)
     c += flecha(270, 135, 322, 135, VIO, 5)
-    c += caja(325, 40, 250, 190, AMA, TXT, 3) + t(450, 76, 'El intérprete', 18, TXT, 'bold') + t(450, 104, 'MicroPython', 15, TXT) + t(450, 150, 'lee una línea,', 15, TXT) + t(450, 172, 'la traduce', 15, TXT) + t(450, 194, 'y la ejecuta', 15, TXT)
+    c += caja(325, 40, 250, 190, AMA, TXT, 3) + t(450, 76, 'MicroPython', 18, TXT, 'bold') + t(450, 112, '1. compila a bytecode', 15, TXT) + t(450, 140, '2. su máquina virtual', 15, TXT) + t(450, 162, 'ejecuta cada', 15, TXT) + t(450, 184, 'instrucción', 15, TXT)
     c += flecha(575, 135, 627, 135, VIO, 5)
     c += caja(630, 60, 250, 150, '#22242C', TXT, 3) + t(755, 92, 'El chip entiende', 17, '#FFFFFF', 'bold') + mono(755, 132, '1011 0010', 18, AMA) + mono(755, 158, '0100 1101', 18, AMA) + t(755, 190, 'solo unos y ceros', 14, '#DADBE3')
-    c += t(450, 264, 'Después pasa a la línea siguiente, y así hasta el final', 15, GRIS)
+    c += t(450, 264, 'Dibujo simplificado: los números del chip son solo un ejemplo', 15, GRIS)
     return svg(900, 284, c)
 
 
@@ -50,13 +50,13 @@ def repl():
     for a, b, x, y in nod:
         c += f'<circle cx="{x}" cy="{y}" r="74" fill="{LILA}" stroke="{VIO}" stroke-width="4"/>' + t(x, y - 2, a, 20, VIOP, 'bold') + t(x, y + 24, b, 14, GRIS)
     c += flecha(518, 110, 646, 198, VIO, 5) + flecha(624, 262, 278, 262, VIO, 5) + flecha(252, 196, 388, 112, VIO, 5)
-    c += codigo(330, 180, ('&gt;&gt;&gt; 2 + 2', '4', '&gt;&gt;&gt;'), 240, 17, 30, None, '#FFFFFF')
+    c += codigo(350, 148, ('&gt;&gt;&gt; 2 + 2', '4', '&gt;&gt;&gt;'), 200, 16, 26, None, '#FFFFFF')
     c += t(450, 348, 'La consola repite estos tres pasos cada vez que aprietas Enter', 15, GRIS)
-    return svg(900, 364, c)
+    return svg(900, 384, f'<g transform="translate(0 18)">{c}</g>')
 
 
 def capas():
-    filas = (('Tu programa', 'lo que tú escribes: main.py', VIO, '#FFFFFF'), ('MicroPython', 'el intérprete: lo instalas una vez', AMA, TXT), ('El chip', 'millones de interruptores', '#22242C', '#FFFFFF'), ('Los pines', 'luces, motores y sensores', VERDE, '#FFFFFF'))
+    filas = (('Tu programa', 'lo que tú escribes: main.py', VIO, '#FFFFFF'), ('MicroPython', 'compila y ejecuta: lo instalas una vez', AMA, TXT), ('El chip', 'millones de interruptores', '#22242C', '#FFFFFF'), ('Los pines', 'luces, motores y sensores', VERDE, '#FFFFFF'))
     c = ''
     for i, (a, b, col, tx) in enumerate(filas):
         y = 20 + i * 76
@@ -83,7 +83,7 @@ def pin_salida():
 
 def anatomia_linea():
     c = f'<rect x="20" y="20" width="860" height="80" rx="12" fill="{LILA}" stroke="{VIO}" stroke-width="3"/>'
-    partes = (('led', 70, 60, VIO, 'un nombre', 'que tú inventas'), ('=', 190, 30, MAL, 'guarda', 'lo de la derecha'), ('Pin(', 270, 80, OK, 'la herramienta', 'que maneja pines'), ('"LED"', 400, 110, NAR, 'cuál pin', 'la luz de la placa'), (',', 520, 20, GRIS, '', ''), ('Pin.OUT', 600, 150, AZUL, 'para qué', 'OUT = salida'), (')', 770, 20, OK, '', ''))
+    partes = (('led', 70, 60, VIO, 'un nombre', 'que tú inventas'), ('=', 190, 30, MAL, 'guarda', 'el valor'), ('Pin(', 270, 80, OK, 'la herramienta', 'que maneja pines'), ('"LED"', 400, 110, NAR, 'cuál pin', 'la luz de la placa'), (',', 520, 20, GRIS, '', ''), ('Pin.OUT', 600, 150, AZUL, 'para qué', 'OUT = salida'), (')', 770, 20, OK, '', ''))
     for txt, x, w, col, a, b in partes:
         c += f'<text x="{x}" y="72" font-size="34" fill="{col}" font-weight="bold" font-family="Courier, monospace">{txt}</text>'
         if a:
@@ -95,11 +95,13 @@ def anatomia_linea():
 
 
 def objeto_metodo():
-    c = f'<text x="60" y="100" font-size="56" fill="{VIO}" font-weight="bold" font-family="Courier, monospace">led</text><text x="168" y="100" font-size="56" fill="{MAL}" font-weight="bold" font-family="Courier, monospace">.</text>'
-    c += f'<text x="204" y="100" font-size="56" fill="{OK}" font-weight="bold" font-family="Courier, monospace">on</text><text x="272" y="100" font-size="56" fill="{GRIS}" font-weight="bold" font-family="Courier, monospace">()</text>'
-    c += t(110, 140, 'el objeto', 16, VIO, 'bold') + t(110, 162, '¿a quién?', 13, GRIS) + t(186, 190, 'el punto: «haz»', 14, MAL, 'bold') + t(240, 140, 'el método', 16, OK, 'bold') + t(240, 162, '¿qué cosa?', 13, GRIS) + t(322, 140, 'paréntesis', 14, GRIS, 'bold') + t(322, 160, '«¡ahora!»', 13, GRIS)
+    c = (f'<text x="60" y="100" font-size="56" font-weight="bold" font-family="Courier, monospace">'
+         f'<tspan fill="{VIO}">led</tspan><tspan fill="{MAL}">.</tspan><tspan fill="{OK}">on</tspan><tspan fill="{GRIS}">()</tspan></text>')
+    c += t(110, 140, 'el objeto', 16, VIO, 'bold') + t(110, 162, '¿a quién?', 13, GRIS) + t(228, 140, 'el método', 16, OK, 'bold') + t(228, 162, '¿qué cosa?', 13, GRIS)
+    c += t(178, 200, 'el punto: «haz»', 14, MAL, 'bold') + t(330, 200, 'paréntesis', 14, GRIS, 'bold') + t(330, 220, '«¡ahora!»', 13, GRIS)
+    c += f'<line x1="178" y1="118" x2="178" y2="184" stroke="{MAL}" stroke-width="2" stroke-dasharray="4 4"/><line x1="298" y1="118" x2="320" y2="184" stroke="{GRIS}" stroke-width="2" stroke-dasharray="4 4"/>'
     c += f'<rect x="520" y="20" width="340" height="240" rx="26" fill="#3A3D4A" stroke="{TXT}" stroke-width="3"/>' + t(690, 56, 'led es como un control remoto', 15, '#FFFFFF', 'bold')
-    for i, (b, nota) in enumerate((('on()', 'encender'), ('off()', 'apagar'), ('toggle()', 'cambiar'), ('value()', 'preguntar'))):
+    for i, (b, nota) in enumerate((('on()', 'encender'), ('off()', 'apagar'), ('toggle()', 'cambiar'), ('value(1)', 'poner en 1'))):
         x = 548 + (i % 2) * 156; y = 80 + (i // 2) * 84
         c += f'<rect x="{x}" y="{y}" width="130" height="58" rx="14" fill="{AMA}" stroke="{TXT}" stroke-width="2.5"/>' + mono(x + 65, y + 28, b, 16, TXT) + t(x + 65, y + 48, nota, 12, TXT)
     c += t(450, 290, 'Cada botón del control es un método: una acción que ese objeto sabe hacer', 15, GRIS)
@@ -166,7 +168,7 @@ def traza():
 
 
 def bloques():
-    L = (('while True:', 0), ('    for i in range(3):', 1), ('        led.on()', 2), ('        time.sleep(0.2)', 2), ('        led.off()', 2), ('    time.sleep(2)', 1), ('print("nunca llega aquí")', 0))
+    L = (('while True:', 0), ('    for i in range(3):', 1), ('        led.on()', 2), ('        time.sleep(0.2)', 2), ('        led.off()', 2), ('        time.sleep(0.2)', 2), ('    time.sleep(2)', 1), ('print("nunca llega aquí")', 0))
     col = ('#FFFFFF', '#E3D8FA', '#C9B6F2'); c = ''
     for i, (l, n) in enumerate(L):
         y = 20 + i * 38
@@ -174,8 +176,8 @@ def bloques():
         c += f'<text x="{76 + n * 56}" y="{y + 26}" font-size="16" fill="{TXT}" font-weight="bold" font-family="Courier, monospace">{l.strip()}</text>'
     for n, (a, b, y) in enumerate((('Sin sangría', 'fuera de todo', 40), ('Una sangría', 'dentro del while', 96), ('Dos sangrías', 'dentro del for', 172))):
         c += f'<rect x="620" y="{y - 22}" width="26" height="26" rx="5" fill="{col[n]}" stroke="{VIO}" stroke-width="2"/>' + t(660, y - 4, a, 16, VIOP, 'bold', 'start') + t(660, y + 16, b, 13, GRIS, 'normal', 'start')
-    c += t(450, 312, 'La sangría dibuja cajas dentro de cajas: cada una dice qué se repite', 15, GRIS)
-    return svg(900, 330, c)
+    c += t(450, 350, 'La sangría dibuja cajas dentro de cajas: cada una dice qué se repite', 15, GRIS)
+    return svg(900, 368, c)
 
 
 # ---------------------------------------------------------------- Misión 7
@@ -191,12 +193,12 @@ def and_or():
 
 
 def llamada():
-    c = codigo(20, 20, ('def saludar():', '    print("Hola")', '    print("Soy Tón")'), 330, 16, 34, None, '#FFFFFF') + t(185, 156, 'La función: se define una vez', 14, GRIS)
-    c += codigo(540, 20, ('print("Empiezo")', 'saludar()', 'print("Sigo")', 'saludar()', 'print("Fin")'), 340, 16, 34, 1) + t(710, 222, 'El programa principal', 14, GRIS)
+    c = codigo(20, 20, ('def saludar():', '    print("Hola")', '    print("Soy Tón")'), 330, 16, 34, None, '#FFFFFF') + t(185, 162, 'La función: se define una vez', 14, GRIS)
+    c += codigo(540, 20, ('print("Empiezo")', 'saludar()', 'print("Sigo")', 'saludar()', 'print("Fin")'), 340, 16, 34, 1) + t(710, 230, 'El programa principal', 14, GRIS)
     c += f'<path d="M540 80 C460 80 430 50 354 50" fill="none" stroke="{VIO}" stroke-width="4"/>' + flecha(380, 51, 352, 50, VIO, 4) + t(446, 46, '1. salta', 14, VIOP, 'bold')
     c += f'<path d="M350 110 C430 110 460 118 540 118" fill="none" stroke="{NAR}" stroke-width="4"/>' + flecha(514, 118, 540, 118, NAR, 4) + t(446, 138, '2. vuelve', 14, NAR, 'bold')
-    c += t(450, 256, 'Llamar a una función es saltar a sus líneas y volver al punto exacto donde estabas', 15, GRIS)
-    return svg(900, 274, c)
+    c += t(450, 264, 'Llamar a una función es saltar a sus líneas y volver al punto exacto donde estabas', 15, GRIS)
+    return svg(900, 282, c)
 
 
 def retorno():
@@ -210,15 +212,15 @@ def retorno():
 
 
 def serie():
-    c = caja(20, 50, 170, 110, LILA) + t(105, 84, 'El computador', 15, VIOP, 'bold') + t(105, 110, 'quiere enviar', 13, GRIS) + mono(105, 144, '"H"', 26, TXT)
+    c = caja(20, 50, 170, 110, LILA) + t(105, 84, 'El computador', 15, VIOP, 'bold') + t(105, 110, 'quiere enviar', 13, GRIS) + mono(105, 144, 'H = 72', 24, TXT)
     c += f'<line x1="190" y1="105" x2="710" y2="105" stroke="{TXT}" stroke-width="6"/>'
     for i, b in enumerate('01001000'):
         x = 230 + i * 60
         c += f'<rect x="{x - 22}" y="80" width="44" height="50" rx="8" fill="{AMA if b == "1" else "#FFFFFF"}" stroke="{TXT}" stroke-width="2.5"/>' + mono(x, 114, b, 24, TXT)
-    c += flecha(250, 160, 690, 160, VIO, 4) + t(470, 186, 'ocho unos y ceros, uno detrás del otro, por el mismo cable', 14, VIOP, 'bold')
+    c += flecha(250, 160, 690, 160, VIO, 4) + t(470, 186, 'un byte: ocho unos y ceros, uno detrás del otro', 14, VIOP, 'bold')
     c += caja(710, 50, 170, 110, VERDE, '#0E5A2E', 3) + t(795, 84, 'La Pico', 15, '#FFFFFF', 'bold') + t(795, 110, 'los junta y lee', 13, '#D8F0E0') + mono(795, 144, '"H"', 26, '#FFFFFF')
-    c += t(450, 30, 'Comunicación en serie: los datos viajan en fila', 18, VIOP, 'bold')
-    c += t(450, 222, 'Las dos partes deben estar de acuerdo en la velocidad y en qué significa cada grupo: eso es un protocolo', 14, GRIS)
+    c += t(450, 30, 'Comunicación en serie: los bytes viajan en fila', 18, VIOP, 'bold')
+    c += t(450, 222, 'Idea simplificada: el USB además usa dos cables de datos en pareja y agrupa los bytes en paquetes', 14, GRIS)
     return svg(900, 240, c)
 
 

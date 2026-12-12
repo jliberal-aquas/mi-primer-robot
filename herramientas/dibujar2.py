@@ -34,7 +34,7 @@ def pila(x, y, w=92, h=30, color='#3A3D4A'):
     return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{color}" stroke="{TXT}" stroke-width="2.5"/>'
             f'<rect x="{x + w}" y="{y + h / 2 - 6}" width="7" height="12" rx="2" fill="#C9CCD6" stroke="{TXT}" stroke-width="2"/>'
             f'<rect x="{x + w * .62}" y="{y}" width="{w * .38}" height="{h}" rx="6" fill="{AMA}" stroke="{TXT}" stroke-width="2.5"/>'
-            + t(x + w * .82, y + h / 2 + 7, '+', 20, TXT, 'bold') + t(x + 16, y + h / 2 + 7, '−', 20, '#FFFFFF', 'bold'))
+            + t(x + w * .81, y + h / 2 + h * .2, '+', round(h * .55), TXT, 'bold') + t(x + w * .2, y + h / 2 + h * .2, '−', round(h * .55), '#FFFFFF', 'bold'))
 
 
 # ---------------------------------------------------------------- Misión 5 (rehecha en horizontal)
@@ -46,19 +46,21 @@ def pico_horizontal():
         xx = x + 26 + i * 26.5
         c += f'<rect x="{xx:.0f}" y="{y + 8}" width="15" height="18" rx="3" fill="#F2C94C" stroke="#7A5C00" stroke-width="1.5"/><rect x="{xx:.0f}" y="{y + h - 26}" width="15" height="18" rx="3" fill="#F2C94C" stroke="#7A5C00" stroke-width="1.5"/>'
     c += f'<rect x="{x + 300}" y="{y + 50}" width="92" height="92" rx="6" fill="#22242C" stroke="{TXT}" stroke-width="2"/>' + t(x + 346, y + 102, 'chip', 17, '#DADBE3')
-    c += f'<rect x="{x + 62}" y="{y + 44}" width="24" height="16" rx="3" fill="{AMA}" stroke="{TXT}" stroke-width="2"/>'
-    c += ''.join(f'<line x1="{x + 74 + dx}" y1="{y + 38 + dy}" x2="{x + 74 + dx * 1.9}" y2="{y + 38 + dy * 1.9}" stroke="{AMA}" stroke-width="3" stroke-linecap="round"/>' for dx, dy in ((-14, -5), (0, -10), (14, -5)))
+    c += f'<rect x="{x + 62}" y="{y + 74}" width="24" height="16" rx="3" fill="{AMA}" stroke="{TXT}" stroke-width="2"/>'
+    c += ''.join(f'<line x1="{x + 74 + dx}" y1="{y + 68 + dy}" x2="{x + 74 + dx * 1.9}" y2="{y + 68 + dy * 1.9}" stroke="{AMA}" stroke-width="3" stroke-linecap="round"/>' for dx, dy in ((-14, -5), (0, -10), (14, -5)))
     c += f'<rect x="{x + 130}" y="{y + 68}" width="56" height="56" rx="6" fill="#F4F4F7" stroke="{TXT}" stroke-width="2.5"/><circle cx="{x + 158}" cy="{y + 96}" r="14" fill="#FFFFFF" stroke="{TXT}" stroke-width="2.5"/>'
-    def rot(bx, by, bw, titulo, sub, px, py, desde='abajo'):
-        s = caja(bx, by, bw, 76, LILA) + t(bx + bw / 2, by + 30, titulo, 19, VIOP, 'bold') + t(bx + bw / 2, by + 56, sub, 15, GRIS)
-        return s + flecha(bx + bw / 2, by + (76 if desde == 'abajo' else 0), px, py, VIO, 3)
-    c += rot(20, 20, 250, 'Conector USB', 'entran energía y programas', x - 4, y + 52)
-    c += rot(290, 20, 220, 'Botón BOOTSEL', 'se usa para instalar', x + 158, y + 66)
-    c += rot(630, 20, 250, 'El chip', 'aquí vive tu programa', x + 356, y + 48)
-    c += rot(20, 400, 250, 'LED', 'la lucecita que vas a encender', x + 72, y + 64, 'arriba')
-    c += rot(520, 400, 360, 'Pines: 20 por lado', 'aquí conectarás motores y sensores', x + 400, y + h - 4, 'arriba')
-    c += t(450, 380, 'Dibujo de ayuda: no está a escala', 14, GRIS)
-    return svg(900, 490, c)
+    def num(cx, cy, n):
+        return f'<circle cx="{cx}" cy="{cy}" r="14" fill="{VIO}" stroke="#FFFFFF" stroke-width="2"/>' + t(cx, cy + 5, str(n), 15, '#FFFFFF', 'bold')
+    y = y - 110
+    c = f'<g transform="translate(0 -110)">{c}</g>'
+    c += num(110, y + 95, 1) + num(x + 74, y + 122, 2) + num(x + 220, y + 96, 3) + num(x + 420, y + 96, 4) + num(x + w + 30, y + 17, 5)
+    items = (('Conector USB', 'entran energía y programas'), ('LED', 'la lucecita que vas a encender'), ('Botón BOOTSEL', 'se usa para instalar MicroPython'),
+             ('El chip', 'aquí vive tu programa'), ('Pines: 20 por lado', 'aquí conectarás motores y sensores'))
+    for k, (a, b) in enumerate(items):
+        lx = 40 + (k % 2) * 440; ly = 290 + (k // 2) * 58
+        c += num(lx + 14, ly + 10, k + 1) + t(lx + 40, ly + 8, a, 17, VIOP, 'bold', 'start') + t(lx + 40, ly + 28, b, 14, GRIS, 'normal', 'start')
+    c += t(450, 268, 'Dibujo de ayuda: no está a escala', 13, GRIS)
+    return svg(900, 440, c)
 
 
 # ---------------------------------------------------------------- Misión 2
@@ -84,18 +86,18 @@ def piezas():
         f'<line x1="0" y1="0" x2="{25 * __import__("math").cos(a):.1f}" y2="{25 * __import__("math").sin(a):.1f}" stroke="{TXT}" stroke-width="2"/>' for a in (0.5, 2.6, 4.7))
     driver = (f'<rect x="-52" y="-34" width="104" height="68" rx="5" fill="#C23B3B" stroke="{TXT}" stroke-width="2.5"/><rect x="-18" y="-14" width="36" height="28" rx="3" fill="#22242C"/>'
               + ''.join(f'<rect x="{-46 + k * 13}" y="-30" width="7" height="7" fill="#F2C94C"/><rect x="{-46 + k * 13}" y="23" width="7" height="7" fill="#F2C94C"/>' for k in range(8)))
-    porta = f'<rect x="-70" y="-36" width="140" height="72" rx="6" fill="#22242C" stroke="{TXT}" stroke-width="2.5"/>' + ''.join(pila(-58, -30 + k * 22, 108, 18) for k in range(3))
+    porta = f'<rect x="-70" y="-36" width="140" height="72" rx="6" fill="#22242C" stroke="{TXT}" stroke-width="2.5"/>' + ''.join(pila(-62, -30 + k * 22, 96, 18) for k in range(3)) + f'<rect x="48" y="-12" width="18" height="24" rx="3" fill="#FFFFFF" stroke="{TXT}" stroke-width="2"/><rect x="51" y="-9" width="12" height="9" fill="#1E9E5A"/>'
     diodo = (f'<line x1="-70" y1="0" x2="70" y2="0" stroke="#9A9CA8" stroke-width="5"/><rect x="-30" y="-15" width="60" height="30" rx="5" fill="#22242C" stroke="{TXT}" stroke-width="2"/>'
              f'<rect x="12" y="-15" width="10" height="30" fill="#DADBE3"/>')
     ojos = (f'<rect x="-66" y="-30" width="132" height="60" rx="5" fill="{VIO}" stroke="{VIOP}" stroke-width="2.5"/>' + ''.join(
         f'<circle cx="{cx}" cy="0" r="22" fill="#DADBE3" stroke="{TXT}" stroke-width="2.5"/><circle cx="{cx}" cy="0" r="14" fill="#4A4E5E"/>' for cx in (-34, 34)))
     linea = ''.join(f'<g transform="translate({dx} 0)"><rect x="-22" y="-34" width="44" height="68" rx="4" fill="{AZUL}" stroke="{TXT}" stroke-width="2.5"/>'
-                    f'<circle cx="-9" cy="18" r="7" fill="#22242C"/><circle cx="9" cy="18" r="7" fill="#DCEBFF" stroke="{TXT}" stroke-width="1.5"/><rect x="-10" y="-24" width="20" height="14" fill="#F4F4F7" stroke="{TXT}" stroke-width="1.5"/></g>' for dx in (-32, 32))
+                    f'<circle cx="-9" cy="18" r="7" fill="#22242C"/><circle cx="9" cy="18" r="7" fill="#DCEBFF" stroke="{TXT}" stroke-width="1.5"/><rect x="-10" y="-24" width="20" height="14" fill="#F4F4F7" stroke="{TXT}" stroke-width="1.5"/></g>' for dx in (-50, 0, 50))
     carton = (f'<rect x="-74" y="-30" width="104" height="64" fill="{KRAFT}" stroke="{BORDE}" stroke-width="2.5"/>' + ''.join(f'<line x1="{-66 + k * 12}" y1="30" x2="{-60 + k * 12}" y2="30" stroke="{BORDE}" stroke-width="2"/>' for k in range(8))
               + f'<circle cx="46" cy="6" r="30" fill="{LILA}" stroke="{VIO}" stroke-width="3"/><circle cx="46" cy="6" r="13" fill="#FFFFFF" stroke="{VIO}" stroke-width="3"/>')
-    lista = (('Placa Pico con pines', 'DECIDIR', pico), ('Cable USB de datos', 'CONECTAR', cable), ('Protoboard', 'CONECTAR', proto), ('Cables con punta', 'CONECTAR', cables),
-             ('2 motores con cables', 'ACTUAR', motor), ('2 ruedas', 'ACTUAR', rueda), ('Controlador de motores', 'ACTUAR', driver), ('Portapilas y pilas AA', 'ENERGÍA', porta),
-             ('1 diodo', 'ENERGÍA', diodo), ('Sensor de distancia', 'SENTIR', ojos), ('2 sensores de línea', 'SENTIR', linea), ('Cartón y cinta doble faz', 'CUERPO', carton))
+    lista = (('Pico 2 W con pines', 'DECIDIR', pico), ('Cable USB de datos', 'CONECTAR', cable), ('Protoboard', 'CONECTAR', proto), ('Cables con punta', 'CONECTAR', cables),
+             ('2 motores con cables', 'ACTUAR', motor), ('2 ruedas', 'ACTUAR', rueda), ('Controlador DRV8833', 'ACTUAR', driver), ('Portapilas 3 AA', 'ENERGÍA', porta),
+             ('1 diodo', 'ENERGÍA', diodo), ('Sensor de distancia 3,3 V', 'SENTIR', ojos), ('3 sensores de línea', 'SENTIR', linea), ('Cartón y cinta doble faz', 'CUERPO', carton))
     return svg(900, 572, ''.join(tarjeta(i, *p) for i, p in enumerate(lista)))
 
 
@@ -133,30 +135,33 @@ def circuito():
         s += f'<circle cx="{x + 205}" cy="90" r="30" fill="{led_col}" stroke="{TXT}" stroke-width="3"/>'
         if cerrado:
             s += ''.join(f'<line x1="{x + 205 + dx}" y1="{90 + dy}" x2="{x + 205 + dx * 1.5}" y2="{90 + dy * 1.5}" stroke="{AMA}" stroke-width="4" stroke-linecap="round"/>' for dx, dy in ((-34, -22), (0, -40), (34, -22)))
-            s += ''.join(f'<circle cx="{cx}" cy="{cy}" r="6" fill="{AMA}" stroke="{TXT}" stroke-width="1.5"/>' for cx, cy in ((x + 60, 200), (x + 60, 140), (x + 120, 90), (x + 290, 90), (x + 350, 150), (x + 350, 210), (x + 270, 250)))
-            s += flecha(x + 60, 180, x + 60, 120, TXT, 2)
+            # corriente convencional: sale del + (derecha de la pila), sube por la derecha, cruza la luz y vuelve al − por la izquierda
+            s += flecha(x + 290, 250, x + 340, 250, '#D43D3D', 4) + flecha(x + 350, 220, x + 350, 140, '#D43D3D', 4)
+            s += flecha(x + 300, 90, x + 250, 90, '#D43D3D', 4) + flecha(x + 60, 130, x + 60, 220, '#D43D3D', 4)
+            s += t(x + 205, 160, 'corriente: del + al −', 15, '#D43D3D', 'bold')
         s += t(x + 205, 310, 'Circuito cerrado: la luz enciende' if cerrado else 'Circuito abierto: no pasa nada', 18, VIOP if cerrado else GRIS, 'bold')
         return s
     return svg(900, 370, lazo(25, True) + lazo(465, False))
 
 
 def pilas_suma():
-    c = ''
-    x0, esc = 500, 58
-    filas = (('3 alcalinas', '1,5 + 1,5 + 1,5', 4.5, True, 3, '#3A3D4A'), ('4 recargables', '1,2 + 1,2 + 1,2 + 1,2', 4.8, True, 4, '#1E7FB8'), ('4 alcalinas', '1,5 + 1,5 + 1,5 + 1,5', 6.0, False, 4, '#3A3D4A'))
+    c = t(450, 26, 'Lo que cuenta es el voltaje más alto: pilas recién compradas o recién cargadas', 16, VIOP, 'bold')
+    x0, esc = 530, 50
+    filas = (('3 alcalinas', 'unos 1,6 V cada una', 4.8, True, 3, '#3A3D4A'), ('3 recargables', 'unos 1,4 V cada una', 4.2, True, 3, '#1E7FB8'),
+             ('4 recargables', 'unos 1,4 V cada una', 5.6, False, 4, '#1E7FB8'), ('4 alcalinas', 'unos 1,6 V cada una', 6.4, False, 4, '#3A3D4A'))
     for i, (nombre, suma, v, ok, n, col) in enumerate(filas):
-        y = 50 + i * 100
-        c += t(20, y + 4, nombre, 19, TXT, 'bold', 'start') + t(20, y + 30, suma, 15, GRIS, 'normal', 'start')
-        c += ''.join(pila(190 + k * 62, y - 12, 50, 22, col) for k in range(n))
+        y = 70 + i * 74
+        c += t(20, y + 4, nombre, 18, TXT, 'bold', 'start') + t(20, y + 28, suma, 14, GRIS, 'normal', 'start')
+        c += ''.join(pila(170 + k * 66, y - 12, 50, 22, col) for k in range(n))
         c += f'<rect x="{x0}" y="{y - 14}" width="{v * esc:.0f}" height="30" rx="6" fill="{"#1E9E5A" if ok else "#D43D3D"}"/>'
-        c += t(x0 + v * esc - 12, y + 8, f'{str(v).replace(".", ",")} V', 17, '#FFFFFF', 'bold', 'end') + marca(ok, x0 - 28, y + 1)
-    xl = x0 + 5.5 * esc
-    c += f'<line x1="{xl}" y1="14" x2="{xl}" y2="300" stroke="{TXT}" stroke-width="3" stroke-dasharray="8 6"/>'
-    c += t(880, 326, 'Límite de la Pico: 5,5 V', 17, TXT, 'bold', 'end')
-    return svg(900, 345, c)
+        c += t(x0 + 14, y + 8, f'unos {str(v).replace(".", ",")} V', 16, '#FFFFFF', 'bold', 'start') + marca(ok, x0 - 34, y + 1)
+    xl = x0 + 5 * esc
+    c += f'<line x1="{xl}" y1="44" x2="{xl}" y2="340" stroke="{TXT}" stroke-width="3" stroke-dasharray="8 6"/>'
+    c += t(xl - 8, 362, 'Rango de la placa: hasta 5 V', 16, TXT, 'bold', 'end')
+    c += t(450, 392, 'Valores típicos aproximados. Tón usa 3 pilas: nunca 4.', 15, GRIS)
+    return svg(900, 410, c)
 
 
-# ---------------------------------------------------------------- Misión 4
 def bootsel():
     c = ''
     pasos = (('Aprieta BOOTSEL', 'y no lo sueltes'), ('Enchufa el cable', 'sin soltar el botón'), ('Suelta', 'aparece un disco nuevo'))
@@ -183,7 +188,7 @@ def thonny_limpio():
     c += ''.join(f'<rect x="{140 + k * 36}" y="62" width="24" height="24" rx="4" fill="#DADBE3"/>' for k in range(2))
     c += f'<circle cx="250" cy="74" r="15" fill="#1E9E5A"/><path d="M245 66 L259 74 L245 82 Z" fill="#FFFFFF"/><rect x="290" y="60" width="28" height="28" rx="5" fill="#D43D3D"/><rect x="298" y="68" width="12" height="12" fill="#FFFFFF"/>'
     c += f'<rect x="126" y="100" width="648" height="160" fill="{LILA}"/>' + ''.join(f'<rect x="146" y="{118 + k * 24}" width="{w}" height="10" rx="5" fill="{col}"/>' for k, (w, col) in enumerate(((220, VIO), (300, VIOP), (160, VIO), (260, VIOP), (120, VIO))))
-    c += f'<rect x="126" y="268" width="648" height="104" fill="#0B0714"/>' + mono(146, 298, 'MicroPython v1.29.0 ...', 15, '#D7C4FF', 'start', 'normal') + mono(146, 326, '&gt;&gt;&gt;', 17, '#FFFFFF', 'start')
+    c += f'<rect x="126" y="268" width="648" height="104" fill="#0B0714"/>' + mono(146, 298, 'MicroPython v1.xx ...', 15, '#D7C4FF', 'start', 'normal') + mono(146, 326, '&gt;&gt;&gt;', 17, '#FFFFFF', 'start')
     c += f'<rect x="560" y="382" width="214" height="24" rx="5" fill="{AMA}"/>' + t(667, 399, 'MicroPython · Pico', 13, TXT, 'bold')
     def num(n, x, y): return f'<circle cx="{x}" cy="{y}" r="17" fill="{VIO}" stroke="#FFFFFF" stroke-width="3"/>' + t(x, y + 7, str(n), 20, '#FFFFFF', 'bold')
     c += num(1, 350, 74) + num(2, 740, 180) + num(3, 740, 320) + num(4, 540, 394)

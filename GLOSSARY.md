@@ -38,7 +38,7 @@ Cartón-1, el robot del libro y a la vez su personaje guía: aparece en los glob
 _Avoid_: mascota, TIZA
 
 **Cerebro**:
-La placa Raspberry Pi Pico con pines ya soldados, programada en MicroPython.
+La placa de referencia Raspberry Pi Pico 2 W con pines ya soldados, programada en MicroPython.
 _Avoid_: Arduino, computador, chip
 
 **Molde**:
@@ -60,3 +60,28 @@ _Avoid_: sticker, render
 
 **Arte provisional**:
 Dibujo SVG de Tón hecho por el autor que ocupa el lugar de la portada y las láminas hasta que exista el arte de Gemini.
+
+### Seguridad y control
+
+**Armar**:
+Poner los motores en cero, despertar el controlador y esperar la cuenta regresiva antes de que Tón pueda moverse.
+_Avoid_: encender, activar
+
+**Sin medida**:
+Estado en que el sensor no entregó un valor válido. Tón se detiene; nunca lo interpreta como «camino libre».
+_Avoid_: nada cerca, vacío
+
+**Consigna**:
+El porcentaje de potencia que el programa pide a un motor. No es la velocidad medida.
+_Avoid_: velocidad (cuando se habla del número del programa)
+
+**Mascota**:
+Tón ilustrado, con caja, brazos y antena. No es el prototipo: el robot que se construye es una placa de cartón con ruedas.
+
+**Lanzador**:
+El `main.py` fijo de Tón: si hay USB conectado no hace nada; si no, ejecuta `programa.py`.
+_Avoid_: programa principal, arranque
+
+**Choque (en figuras)**:
+Texto o pieza de un SVG que toca o queda sin aire respecto de otro elemento; lo detecta `herramientas/revisar_svg.py`.
+_Avoid_: solape, colisión

@@ -1,3 +1,4 @@
+# Programa del libro «Mi primer robot». Copiado del capítulo con herramientas/extraer_codigo.py.
 from machine import Pin
 import time
 

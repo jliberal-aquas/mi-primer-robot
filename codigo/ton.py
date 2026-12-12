@@ -1,65 +1,97 @@
+# Programa del libro «Mi primer robot». Copiado del capítulo con herramientas/extraer_codigo.py.
 from machine import Pin, PWM
 import time
 
-izq_a = PWM(Pin(10))
-izq_b = PWM(Pin(11))
-der_a = PWM(Pin(12))
-der_b = PWM(Pin(13))
-for p in (izq_a, izq_b, der_a, der_b):
-    p.freq(1000)
-    p.duty_u16(0)
+dormir = Pin(14, Pin.OUT, value=0)            # SLP del DRV8833
+izq_1 = PWM(Pin(10), freq=1000, duty_u16=0)   # AIN1
+izq_2 = PWM(Pin(11), freq=1000, duty_u16=0)   # AIN2
+der_1 = PWM(Pin(12), freq=1000, duty_u16=0)   # BIN1
+der_2 = PWM(Pin(13), freq=1000, duty_u16=0)   # BIN2
+led = Pin("LED", Pin.OUT, value=0)
 
+TOPE = 65535
 AJUSTE_IZQ = 1.0
 AJUSTE_DER = 1.0
 
-def _fuerza(v):
-    v = min(abs(v), 100)
-    return int(65535 * v / 100)
+def _fuerza(consigna):
+    consigna = min(abs(consigna), 100)
+    return int(TOPE * consigna / 100)
 
-def motor_izq(v):
-    v = v * AJUSTE_IZQ
-    if v >= 0:
-        izq_a.duty_u16(_fuerza(v))
-        izq_b.duty_u16(0)
+def _rueda(uno, dos, consigna):
+    f = _fuerza(consigna)
+    if consigna > 0:
+        dos.duty_u16(0)            # primero se apaga la entrada contraria
+        uno.duty_u16(f)
+    elif consigna < 0:
+        uno.duty_u16(0)
+        dos.duty_u16(f)
     else:
-        izq_a.duty_u16(0)
-        izq_b.duty_u16(_fuerza(v))
+        uno.duty_u16(0)            # las dos en 0: rueda suelta
+        dos.duty_u16(0)
 
-def motor_der(v):
-    v = v * AJUSTE_DER
-    if v >= 0:
-        der_a.duty_u16(_fuerza(v))
-        der_b.duty_u16(0)
-    else:
-        der_a.duty_u16(0)
-        der_b.duty_u16(_fuerza(v))
+def motor_izq(consigna):
+    _rueda(izq_1, izq_2, consigna * AJUSTE_IZQ)
 
-def avanzar(v=50):
-    motor_izq(v)
-    motor_der(v)
+def motor_der(consigna):
+    _rueda(der_1, der_2, consigna * AJUSTE_DER)
 
-def retroceder(v=50):
-    motor_izq(-v)
-    motor_der(-v)
+def avanzar(consigna=50):
+    motor_izq(consigna)
+    motor_der(consigna)
 
-def girar_izq(v=50):
-    motor_izq(-v)
-    motor_der(v)
+def retroceder(consigna=50):
+    motor_izq(-consigna)
+    motor_der(-consigna)
 
-def girar_der(v=50):
-    motor_izq(v)
-    motor_der(-v)
+def girar_izq(consigna=50):
+    motor_izq(-consigna)
+    motor_der(consigna)
 
-def frenar():
+def girar_der(consigna=50):
+    motor_izq(consigna)
+    motor_der(-consigna)
+
+def soltar():                      # rueda libre
     motor_izq(0)
     motor_der(0)
 
+def frenar():                      # freno: las dos entradas en alto
+    for p in (izq_1, izq_2, der_1, der_2):
+        p.duty_u16(TOPE)
 
-# ---- agregado en la Misión 16
+def armar(segundos=3):
+    soltar()
+    for i in range(segundos):      # cuenta regresiva con la luz
+        led.on()
+        time.sleep(0.2)
+        led.off()
+        time.sleep(0.8)
+    led.on()                       # luz fija: Tón está armado
+    dormir.value(1)                # despierta al controlador
+    time.sleep_ms(2)               # el controlador tarda un instante en despertar
+
+def apagar():
+    frenar()
+    time.sleep(0.2)
+    soltar()
+    dormir.value(0)                # el controlador vuelve a dormir
+    led.off()
+
+def frenar_izq():                  # solo la rueda izquierda, frenada
+    izq_1.duty_u16(TOPE)
+    izq_2.duty_u16(TOPE)
+
+def frenar_der():                  # solo la rueda derecha, frenada
+    der_1.duty_u16(TOPE)
+    der_2.duty_u16(TOPE)
+
 from machine import time_pulse_us
 
-trig = Pin(3, Pin.OUT)
+trig = Pin(3, Pin.OUT, value=0)
 eco = Pin(2, Pin.IN)
+CM_POR_US = 0.0343             # cm que avanza el sonido en un microsegundo, a unos 20 °C
+MINIMO_CM = 2                  # más cerca, el sensor no alcanza a oír el eco
+MAXIMO_CM = 400                # más lejos, la medida no es confiable
 
 def distancia():
     trig.off()
@@ -69,18 +101,22 @@ def distancia():
     trig.off()
     t = time_pulse_us(eco, 1, 30000)   # espera el eco
     if t < 0:
-        return None            # no volvió ningún eco
-    return t * 0.0343 / 2      # centímetros
+        return None            # -1 o -2: no hubo eco a tiempo
+    cm = t * CM_POR_US / 2
+    if cm < MINIMO_CM or cm > MAXIMO_CM:
+        return None            # fuera de lo que el sensor mide bien
+    return cm
 
-
-# ---- agregado en la Misión 18
 sensor_izq = Pin(16, Pin.IN)
-sensor_der = Pin(17, Pin.IN)
+sensor_cen = Pin(17, Pin.IN)
+sensor_der = Pin(18, Pin.IN)
 
-NEGRO = 1                      # lo que entrega tu sensor sobre negro
+NEGRO_IZQ = 1                  # lo que entrega CADA sensor sobre la línea:
+NEGRO_CEN = 1                  # se comprueba uno por uno
+NEGRO_DER = 1
 
-def ve_negro_izq():
-    return sensor_izq.value() == NEGRO
-
-def ve_negro_der():
-    return sensor_der.value() == NEGRO
+def linea():
+    i = int(sensor_izq.value() == NEGRO_IZQ)
+    c = int(sensor_cen.value() == NEGRO_CEN)
+    d = int(sensor_der.value() == NEGRO_DER)
+    return (i, c, d)           # 1 = ese sensor ve la línea

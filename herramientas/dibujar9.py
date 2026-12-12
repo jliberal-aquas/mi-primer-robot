@@ -14,20 +14,20 @@ OK, MAL, NAR = '#1E9E5A', '#D43D3D', '#E8862A'
 
 # ---------------------------------------------------------------- Misión 12
 def escala():
-    c = t(450, 30, 'De tu número a lo que entiende el pin', 18, VIOP, 'bold')
+    c = t(450, 30, 'De tu consigna al número del pin', 18, VIOP, 'bold')
     x0, x1, y = 90, 810, 110
     c += f'<line x1="{x0}" y1="{y}" x2="450" y2="{y}" stroke="{MAL}" stroke-width="8" stroke-linecap="round"/><line x1="450" y1="{y}" x2="{x1}" y2="{y}" stroke="{OK}" stroke-width="8" stroke-linecap="round"/>'
     for v in (-100, -50, 0, 50, 100):
         x = 450 + v * 3.6
         c += f'<line x1="{x}" y1="{y - 14}" x2="{x}" y2="{y + 14}" stroke="{TXT}" stroke-width="3"/>' + mono(x, y - 24, str(v), 17, TXT) + mono(x, y + 44, str(int(65535 * abs(v) / 100)), 15, VIOP)
     c += t(270, y + 78, 'hacia atrás', 15, MAL, 'bold') + t(630, y + 78, 'hacia adelante', 15, OK, 'bold') + t(450, y + 78, 'quieto', 15, GRIS, 'bold')
-    c += t(12, y - 24, 'tú', 14, GRIS, 'bold', 'start') + t(12, y + 44, 'el pin', 14, GRIS, 'bold', 'start')
-    c += caja(200, 216, 500, 64, LILA) + mono(450, 244, 'fuerza = 65535 × porcentaje ÷ 100', 17, TXT) + t(450, 268, 'el signo no entra en la cuenta: decide cuál de los dos pines se enciende', 13, GRIS)
+    c += t(8, y - 24, 'consigna', 12, GRIS, 'bold', 'start') + t(8, y + 44, 'el pin', 12, GRIS, 'bold', 'start')
+    c += caja(200, 216, 500, 64, LILA) + mono(450, 244, 'número del pin = 65535 × consigna ÷ 100', 17, TXT) + t(450, 268, 'el signo no entra en la cuenta: decide cuál de las dos entradas se enciende', 13, GRIS)
     return svg(900, 296, c)
 
 
 def pisos():
-    filas = (('Tu programa', 'ton.avanzar(50)', VIO, '#FFFFFF', 150, 600), ('Movimientos', 'avanzar · retroceder · girar · frenar', AMA, TXT, 110, 680), ('Ruedas', 'motor_izq(v) · motor_der(v)', NAR, '#FFFFFF', 70, 760), ('Pines', 'duty_u16(…) en GP10 a GP13', VERDE, '#FFFFFF', 30, 840))
+    filas = (('Tu programa', 'ton.avanzar(50)', VIO, '#FFFFFF', 150, 600), ('Movimientos', 'avanzar · girar · frenar · soltar', AMA, TXT, 110, 680), ('Ruedas', 'motor_izq(v) · motor_der(v)', NAR, '#FFFFFF', 70, 760), ('Pines', 'duty_u16(…) en GP10 a GP13 · GP14', VERDE, '#FFFFFF', 30, 840))
     c = ''
     for i, (a, b, col, tx, x, w) in enumerate(filas):
         y = 20 + i * 72
@@ -43,7 +43,7 @@ def velocidad():
     for k in range(1, 5):
         c += t(x0 + k * 100, y0 + 20, str(k), 14, TXT) + t(x0 - 14, y0 - k * 50 + 5, str(k * 30), 14, TXT, 'normal', 'end') + f'<circle cx="{x0 + k * 100}" cy="{y0 - k * 50}" r="7" fill="{VIO}"/>'
     c += f'<line x1="{x0}" y1="{y0}" x2="{x0 + 400}" y2="{y0 - 200}" stroke="{VIO}" stroke-width="4"/>'
-    c += caja(580, 70, 300, 200, LILA) + t(730, 102, 'La cuenta', 17, VIOP, 'bold') + mono(730, 140, 'velocidad =', 16, TXT) + mono(730, 164, 'distancia ÷ tiempo', 16, TXT) + t(730, 204, '60 cm en 2 segundos', 14, GRIS) + mono(730, 234, '60 ÷ 2 = 30 cm/s', 16, VIOP)
+    c += caja(580, 70, 300, 200, LILA) + t(730, 102, 'La cuenta', 17, VIOP, 'bold') + mono(730, 140, 'velocidad =', 16, TXT) + mono(730, 164, 'distancia ÷ tiempo', 16, TXT) + t(730, 204, 'ejemplo: 60 cm en 2 segundos', 14, GRIS) + mono(730, 234, '60 ÷ 2 = 30 cm/s', 16, VIOP) + t(730, 258, 'es una rapidez media', 13, GRIS)
     return svg(900, 340, c)
 
 
@@ -54,7 +54,7 @@ def arcos():
     c += f'<path d="M{cx + 120} {cy} A120 120 0 0 0 {cx} {cy - 120}" fill="none" stroke="{MAL}" stroke-width="6" stroke-dasharray="10 6"/><path d="M{cx + 240} {cy} A240 240 0 0 0 {cx} {cy - 240}" fill="none" stroke="{OK}" stroke-width="6" stroke-dasharray="10 6"/>'
     c += f'<circle cx="{cx}" cy="{cy}" r="8" fill="{TXT}"/>' + t(cx, cy + 28, 'centro del giro', 14, TXT, 'bold')
     c += robot(cx + 180, cy - 30, 0.85, 0, 0.5, 1)
-    c += t(cx + 14, cy - 60, 'rueda de adentro:', 14, MAL, 'bold', 'start') + t(cx + 14, cy - 40, 'camino corto', 13, MAL, 'normal', 'start')
+    c += t(cx - 16, cy - 96, 'rueda de adentro:', 14, MAL, 'bold', 'end') + t(cx - 16, cy - 76, 'camino corto', 13, MAL, 'normal', 'end')
     c += t(cx + 200, cy - 230, 'rueda de afuera:', 14, OK, 'bold', 'start') + t(cx + 200, cy - 210, 'camino largo', 13, OK, 'normal', 'start')
     c += caja(600, 130, 280, 150, LILA) + t(740, 162, 'En el mismo tiempo', 16, VIOP, 'bold') + t(740, 190, 'la de afuera recorre más,', 14, TXT) + t(740, 212, 'así que debe girar', 14, TXT) + t(740, 234, 'más rápido', 14, TXT) + t(740, 262, 'Mayor diferencia, curva más cerrada', 12, GRIS)
     return svg(900, 374, c)
@@ -76,7 +76,7 @@ def cuarto():
     cx, cy, r = 220, 190, 110
     c += f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{GRIS}" stroke-width="2" stroke-dasharray="6 6"/><path d="M{cx + r} {cy} A{r} {r} 0 0 0 {cx} {cy - r}" fill="none" stroke="{VIO}" stroke-width="8"/>'
     c += f'<line x1="{cx - r}" y1="{cy}" x2="{cx + r}" y2="{cy}" stroke="{TXT}" stroke-width="2"/>' + t(cx, cy + 22, '13 cm entre ruedas', 14, TXT, 'bold')
-    c += f'<rect x="{cx - r - 9}" y="{cy - 24}" width="18" height="48" rx="6" fill="#2A2A30"/><rect x="{cx + r - 9}" y="{cy - 24}" width="18" height="48" rx="6" fill="#2A2A30"/>' + t(cx + 108, cy - 96, 'un cuarto', 14, VIOP, 'bold') + t(cx + 108, cy - 78, 'del círculo', 14, VIOP, 'bold')
+    c += f'<rect x="{cx - r - 9}" y="{cy - 24}" width="18" height="48" rx="6" fill="#2A2A30"/><rect x="{cx + r - 9}" y="{cy - 24}" width="18" height="48" rx="6" fill="#2A2A30"/>' + t(cx + 140, cy - 122, 'un cuarto', 14, VIOP, 'bold') + t(cx + 140, cy - 104, 'del círculo', 14, VIOP, 'bold')
     c += caja(470, 70, 410, 220, LILA)
     for i, (a, b) in enumerate((('El círculo completo', '13 × 3,14 = 41 cm'), ('Un cuarto', '41 ÷ 4 = unos 10 cm'), ('En vueltas de rueda', '10 ÷ 20 = media vuelta'))):
         y = 104 + i * 62
@@ -96,7 +96,7 @@ def periodo():
         pts += [(xa, y_on), (xa + 88, y_on), (xa + 88, y_off), (xa + 220, y_off)]
     c += f'<polyline points="{" ".join(f"{a},{b}" for a, b in pts)}" fill="none" stroke="{VIO}" stroke-width="5" stroke-linejoin="round"/>'
     c += flecha(x0, 240, x0 + 220, 240, TXT, 3) + flecha(x0 + 220, 240, x0, 240, TXT, 3) + t(x0 + 110, 264, 'un ciclo: una milésima de segundo', 14, TXT, 'bold')
-    c += flecha(x0, 66, x0 + 88, 66, NAR, 3) + flecha(x0 + 88, 66, x0, 66, NAR, 3) + t(x0 + 44, 56, 'encendido', 13, NAR, 'bold')
+    c += flecha(x0, 66, x0 + 88, 66, NAR, 3) + flecha(x0 + 88, 66, x0, 66, NAR, 3) + t(x0 + 44, 51, 'encendido', 13, NAR, 'bold')
     c += t(x0 - 20, y_on + 6, '3,3 V', 13, GRIS, 'normal', 'end') + t(x0 - 20, y_off + 6, '0 V', 13, GRIS, 'normal', 'end')
     c += caja(250, 286, 400, 56, LILA) + mono(450, 320, 'encendido ÷ ciclo = 40 %', 17, TXT)
     return svg(900, 356, c)
@@ -110,8 +110,8 @@ def zona_muerta():
     c += f'<polyline points="{x0},{y0} {x0 + 150},{y0} {x0 + 170},{y0 - 60} {x0 + 600},{y0 - 210}" fill="none" stroke="{VIO}" stroke-width="5" stroke-linejoin="round"/>'
     for k in range(0, 101, 25):
         c += t(x0 + k * 6, y0 + 22, str(k), 14, TXT)
-    c += t(x0 + 310, y0 + 48, 'velocidad que pides (de 0 a 100)', 14, GRIS) + f'<text x="60" y="180" font-size="14" fill="{GRIS}" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" transform="rotate(-90 60 180)">velocidad real de la rueda</text>'
-    c += flecha(x0 + 250, 100, x0 + 176, y0 - 66, NAR, 3) + t(x0 + 370, 92, 'aquí arranca: tu fuerza mínima', 14, NAR, 'bold')
+    c += t(x0 + 310, y0 + 48, 'consigna que pides (de 0 a 100)', 14, GRIS) + f'<text x="60" y="180" font-size="14" fill="{GRIS}" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" transform="rotate(-90 60 180)">velocidad real de la rueda</text>'
+    c += flecha(x0 + 250, 100, x0 + 176, y0 - 66, NAR, 3) + t(x0 + 370, 92, 'aquí arranca: tu consigna mínima', 14, NAR, 'bold')
     return svg(900, 356, c)
 
 
@@ -122,8 +122,8 @@ def calibrar():
         c += f'<circle cx="{x}" cy="{y}" r="72" fill="{LILA}" stroke="{VIO}" stroke-width="4"/>' + t(x, y - 2, a, 19, VIOP, 'bold') + t(x, y + 24, b, 14, GRIS)
     c += flecha(516, 106, 666, 184, VIO, 5) + flecha(646, 238, 256, 238, VIO, 5) + flecha(232, 178, 388, 108, VIO, 5)
     c += t(450, 190, 'hasta que', 15, TXT, 'bold') + t(450, 212, 'esté bien', 15, TXT, 'bold')
-    c += t(450, 328, 'Calibrar es repetir este ciclo: es el método de cualquier ingeniero', 15, GRIS)
-    return svg(900, 344, c)
+    c += t(450, 328, 'Calibrar es repetir este ciclo hasta que el error quede dentro del margen', 15, GRIS)
+    return svg(900, 362, f'<g transform="translate(0 14)">{c}</g>')
 
 
 # ---------------------------------------------------------------- Misión 15
@@ -132,21 +132,49 @@ def indices():
     for i, v in enumerate(('"avanzar"', '"girar"', '"avanzar"', '"frenar"')):
         x = 110 + i * 175
         c += f'<rect x="{x}" y="110" width="160" height="70" rx="8" fill="{AMA}" stroke="{TXT}" stroke-width="3"/>' + mono(x + 80, 152, v, 16, TXT) + f'<circle cx="{x + 80}" cy="212" r="18" fill="{VIO}"/>' + t(x + 80, 219, str(i), 18, '#FFFFFF', 'bold')
-    c += t(60, 218, 'índice', 14, VIOP, 'bold') + caja(150, 256, 600, 60, LILA) + mono(450, 284, 'pasos[1]  →  "girar"        len(pasos)  →  4', 16, TXT) + t(450, 306, 'los índices empiezan en cero, igual que range', 13, GRIS)
+    c += t(60, 218, 'índice', 14, VIOP, 'bold') + caja(150, 256, 600, 60, LILA) + mono(450, 284, 'pasos[1]  →  "girar"        len(pasos)  →  4', 16, TXT) + t(450, 306, 'los índices empiezan en cero, igual que range(n)', 13, GRIS)
     return svg(900, 332, c)
 
 
 def desempaquetar():
     c = t(450, 30, 'Cada paso es una pareja, y el for la reparte en dos variables', 18, VIOP, 'bold')
-    c += f'<rect x="270" y="60" width="360" height="64" rx="10" fill="{AMA}" stroke="{TXT}" stroke-width="3"/>' + mono(450, 100, '(ton.girar_der, 0.45)', 20, TXT)
+    c += f'<rect x="270" y="60" width="360" height="64" rx="10" fill="{AMA}" stroke="{TXT}" stroke-width="3"/>' + mono(450, 100, '(ton.girar_der, GIRO_DER)', 20, TXT)
     c += flecha(380, 124, 250, 196, VIO, 4) + flecha(540, 124, 650, 196, NAR, 4)
     c += caja(90, 200, 320, 90, '#FFFFFF', VIO, 3) + mono(250, 232, 'movimiento', 18, VIOP) + t(250, 260, 'qué hacer: una función', 14, GRIS) + t(250, 280, 'se usa con movimiento(50)', 13, GRIS)
     c += caja(490, 200, 320, 90, '#FFFFFF', NAR, 3) + mono(650, 232, 'segundos', 18, NAR) + t(650, 260, 'cuánto dura: un número', 14, GRIS) + t(650, 280, 'se usa con time.sleep(segundos)', 13, GRIS)
     return svg(900, 308, c)
 
 
+def pwm_respuesta():
+    c = t(450, 28, 'PWM al 50 %: tres cosas distintas', 18, VIOP, 'bold')
+    x0, x1 = 210, 860
+    per = (x1 - x0) / 6
+    filas = (('La entrada del controlador', 'alto o bajo', 70), ('La corriente del motor', 'sube y baja un poco', 170), ('La velocidad de la rueda', 'casi pareja', 270))
+    for nombre, nota, y in filas:
+        c += t(20, y - 6, nombre, 14, TXT, 'bold', 'start') + t(20, y + 14, nota, 12, GRIS, 'normal', 'start')
+        c += f'<line x1="{x0}" y1="{y + 30}" x2="{x1}" y2="{y + 30}" stroke="#C9CCD6" stroke-width="2"/>'
+    # pin: onda cuadrada
+    y = 70; d_ = f'M{x0} {y + 30}'
+    for k in range(6):
+        a = x0 + k * per
+        d_ += f' L{a:.0f} {y - 20} L{a + per / 2:.0f} {y - 20} L{a + per / 2:.0f} {y + 30} L{a + per:.0f} {y + 30}'
+    c += f'<path d="{d_}" fill="none" stroke="{VIO}" stroke-width="3.5"/>'
+    # corriente: modelo de primer orden (sube con el pin alto, baja con el pin bajo)
+    N = 600; dt = 6 / N; tau = 0.9; corr = 0.0; vel = 0.0; pc = []; pv = []
+    for n in range(N + 1):
+        tt = n * dt; alto = (tt % 1) < 0.5
+        corr += ((1.0 if alto else 0.0) - corr) * dt / tau
+        vel += (corr - vel) * dt / 1.6
+        x = x0 + (x1 - x0) * n / N
+        pc.append((x, 200 - 80 * corr)); pv.append((x, 300 - 90 * vel))
+    c += '<path d="M' + ' L'.join(f'{x:.1f} {yy:.1f}' for x, yy in pc) + f'" fill="none" stroke="{NAR}" stroke-width="3.5"/>'
+    c += '<path d="M' + ' L'.join(f'{x:.1f} {yy:.1f}' for x, yy in pv) + f'" fill="none" stroke="{OK}" stroke-width="3.5"/>'
+    c += t(535, 340, 'tiempo →  (dibujo de la idea, no una medición)', 13, GRIS)
+    return svg(900, 356, c)
+
+
 SALIDAS = {'escala-velocidad': escala(), 'pisos-funciones': pisos(), 'velocidad': velocidad(), 'arcos': arcos(), 'centros-de-giro': centros(), 'cuarto-de-vuelta': cuarto(),
-           'periodo-pwm': periodo(), 'zona-muerta': zona_muerta(), 'ciclo-calibrar': calibrar(), 'lista-indices': indices(), 'desempaquetar': desempaquetar()}
+           'periodo-pwm': periodo(), 'pwm-respuesta': pwm_respuesta(), 'zona-muerta': zona_muerta(), 'ciclo-calibrar': calibrar(), 'lista-indices': indices(), 'desempaquetar': desempaquetar()}
 for nombre, contenido in SALIDAS.items():
     p = RAIZ / 'parte4' / 'diagramas' / f'{nombre}.svg'; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(contenido, encoding='utf-8')
 print(len(SALIDAS), 'archivos')

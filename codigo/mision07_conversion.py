@@ -1,6 +1,7 @@
-def a_centimetros(microsegundos):
-    return microsegundos * 0.0343 / 2
+# Programa del libro «Mi primer robot». Copiado del capítulo con herramientas/extraer_codigo.py.
+def a_centimetros(metros):
+    return metros * 100
 
-d = a_centimetros(1000)
+d = a_centimetros(1.5)
 print(d)
-print(a_centimetros(2000))
+print(a_centimetros(0.2))

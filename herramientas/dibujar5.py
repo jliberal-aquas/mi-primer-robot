@@ -17,8 +17,8 @@ def electrones():
         s += f'<rect x="60" y="{y}" width="780" height="84" rx="42" fill="{ROJO}" opacity="0.9"/><rect x="60" y="{y + 16}" width="780" height="52" fill="{COBRE}"/>'
         for i in range(13):
             x = 96 + i * 58 + (12 if mueve and i % 2 else 0); yy = y + 30 + (i % 3) * 12
-            s += f'<circle cx="{x}" cy="{yy}" r="9" fill="{AMA}" stroke="{TXT}" stroke-width="2"/>' + t(x, yy + 5, '−', 14, TXT, 'bold')
-            if mueve: s += flecha(x + 12, yy, x + 34, yy, TXT, 2)
+            s += f'<circle cx="{x}" cy="{yy}" r="11" fill="{AMA}" stroke="{TXT}" stroke-width="2"/>' + t(x, yy + 4, '−', 12, TXT, 'bold')
+            if mueve: s += flecha(x + 15, yy, x + 36, yy, TXT, 2)
         return s + t(450, y + 112, nota, 15, GRIS)
     c = cable(46, 'Cable sin conectar', 'Los electrones están ahí, pero cada uno se mueve por su lado', False)
     c += cable(222, 'Cable en un circuito cerrado', 'La pila los empuja a todos hacia el mismo lado: eso es la corriente', True)
@@ -54,22 +54,22 @@ def estanques():
         base = 300; top = base - alto
         s = f'<rect x="{x}" y="{top}" width="150" height="{alto}" fill="{AGUA}" opacity="0.55" stroke="{TXT}" stroke-width="3"/>'
         s += f'<rect x="{x + 150}" y="{base - 22}" width="90" height="16" fill="{AGUA}" stroke="{TXT}" stroke-width="2.5"/>'
-        largo = alto * 0.9
-        s += f'<path d="M{x + 240} {base - 14} Q{x + 240 + largo * .6} {base - 14} {x + 240 + largo} {base + 20}" fill="none" stroke="{AGUA}" stroke-width="{4 + alto / 30:.0f}" stroke-linecap="round"/>'
+        largo = alto * 0.8
+        s += f'<path d="M{x + 240} {base - 14} Q{x + 240 + largo * .6} {base - 14} {x + 240 + largo} {base - 8}" fill="none" stroke="{AGUA}" stroke-width="{4 + alto / 30:.0f}" stroke-linecap="round"/>'
         return s + t(x + 75, top - 14, v, 22, VIOP, 'bold') + t(x + 150, base + 52, nota, 15, GRIS)
     c = f'<line x1="20" y1="300" x2="880" y2="300" stroke="{TXT}" stroke-width="3"/>'
-    c += torre(60, 80, '1,5 V', 'estanque bajo: poca presión') + torre(500, 220, '4,5 V', 'estanque alto: mucha presión')
+    c += torre(60, 80, '1,5 V', 'estanque bajo: poca presión') + torre(450, 220, '4,5 V', 'estanque alto: mucha presión')
     c += t(450, 34, 'El voltaje es la presión con que la pila empuja', 18, VIOP, 'bold')
     return svg(900, 372, c)
 
 
 def corrientes():
-    filas = (('Lo que entrega un pin de la Pico', 12, VIO, 'unos 12 mA como máximo'), ('Un LED encendido', 5, AMA, 'unos 5 mA'), ('Un motor girando libre', 150, '#E8862A', 'unos 150 mA'), ('Un motor trabado', 1300, '#D43D3D', 'más de 1.000 mA'))
-    c = t(450, 30, 'Cuánta corriente pide cada cosa', 18, VIOP, 'bold')
+    filas = (('Lo que conviene pedirle a un pin', 4, VIO, 'pocos mA: solo señales'), ('Un LED con su resistor', 5, AMA, 'unos 5 mA'), ('Un motor girando libre', 150, '#E8862A', 'unos 150 mA'), ('Un motor trabado', 1300, '#D43D3D', 'más de 1.000 mA'))
+    c = t(450, 30, 'Cuánta corriente pide cada cosa (valores aproximados)', 18, VIOP, 'bold')
     for i, (nombre, ma, col, nota) in enumerate(filas):
         y = 62 + i * 66; w = max(6, ma * 0.32)
         c += t(30, y + 18, nombre, 16, TXT, 'bold', 'start') + f'<rect x="330" y="{y}" width="{w:.0f}" height="28" rx="5" fill="{col}" stroke="{TXT}" stroke-width="2"/>' + t(330 + w + 12, y + 20, nota, 15, GRIS, 'normal', 'start')
-    c += t(450, 336, 'Por eso un pin enciende un LED, pero un motor necesita un controlador', 15, GRIS)
+    c += t(450, 336, 'Un pin envía señales. Para mover un motor hace falta un controlador.', 15, GRIS)
     return svg(900, 352, c)
 
 
@@ -88,7 +88,7 @@ def manguera():
 
 
 def corto():
-    def lazo(x, titulo, color, medio, nota):
+    def lazo(x, titulo, color, medio, nota, nota2):
         s = caja(x, 14, 420, 300, '#FFFFFF', color, 3) + t(x + 210, 46, titulo, 18, color, 'bold')
         s += f'<path d="M{x + 150} 240 L{x + 70} 240 L{x + 70} 110 L{x + 350} 110 L{x + 350} 240 L{x + 250} 240" fill="none" stroke="{TXT}" stroke-width="{5 if medio else 9}" stroke-linejoin="round"/>'
         s += pila(x + 150, 225, 100, 30)
@@ -96,9 +96,10 @@ def corto():
             s += f'<circle cx="{x + 210}" cy="110" r="26" fill="{AMA}" stroke="{TXT}" stroke-width="3"/>'
         else:
             s += ''.join(f'<path d="M{x + 120 + k * 60} 206 q8 -16 0 -30 q-8 -14 0 -28" fill="none" stroke="#D43D3D" stroke-width="3.5" stroke-linecap="round"/>' for k in range(4))
-        return s + t(x + 210, 290, nota, 15, GRIS)
-    c = lazo(20, 'Circuito normal', '#1E9E5A', True, 'la luz frena la corriente')
-    c += lazo(460, 'Cortocircuito', '#D43D3D', False, 'nada la frena: el cable se calienta')
+            s += ''.join(f'<path d="M{x + 165 + k * 24} 222 q6 -10 0 -18" fill="none" stroke="#D43D3D" stroke-width="3" stroke-linecap="round"/>' for k in range(4))
+        return s + t(x + 210, 280, nota, 15, GRIS) + t(x + 210, 300, nota2, 15, GRIS)
+    c = lazo(20, 'Circuito normal', '#1E9E5A', True, 'la luz y su resistor', 'limitan la corriente')
+    c += lazo(460, 'Cortocircuito: nunca', '#D43D3D', False, 'casi nada frena: solo la pila y el cable;', 'los dos se calientan')
     return svg(900, 330, c)
 
 

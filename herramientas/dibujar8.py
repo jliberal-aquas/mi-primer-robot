@@ -23,7 +23,7 @@ def ondas():
         return s + f'<polyline points="{pts}" fill="none" stroke="{KRAFT2}" stroke-width="5" stroke-linejoin="round"/>'
     a = canto(70, 80, 320) + t(230, 150, 'El cartón visto de canto', 15, TXT, 'bold') + t(230, 174, 'dos capas lisas y una ondulada en medio', 13, GRIS)
     a += f'<rect x="90" y="200" width="280" height="52" fill="{KRAFT}" stroke="{BORDE}" stroke-width="3"/>' + ''.join(f'<line x1="{100 + k * 14}" y1="204" x2="{100 + k * 14}" y2="248" stroke="{BORDE}" stroke-width="1.5" opacity="0.5"/>' for k in range(20))
-    b = f'<path d="M520 120 Q670 190 820 120" fill="none" stroke="{MAL}" stroke-width="10" stroke-linecap="round"/>' + flecha(670, 70, 670, 140, MAL, 5) + t(670, 62, 'peso', 14, MAL, 'bold') + t(670, 196, 'A lo largo de las ondas: se dobla', 14, MAL, 'bold')
+    b = f'<path d="M520 120 Q670 190 820 120" fill="none" stroke="{MAL}" stroke-width="10" stroke-linecap="round"/>' + flecha(670, 70, 670, 140, MAL, 5) + t(684, 104, 'peso', 14, MAL, 'bold', 'start') + t(670, 196, 'A lo largo de las ondas: se dobla', 14, MAL, 'bold')
     b += f'<line x1="520" y1="236" x2="820" y2="236" stroke="{OK}" stroke-width="10" stroke-linecap="round"/>' + flecha(670, 206, 670, 228, OK, 5) + t(670, 270, 'Cruzando las ondas: resiste', 14, OK, 'bold')
     c = caja(20, 14, 420, 290, '#FFFFFF') + t(230, 46, 'Por dentro', 18, VIOP, 'bold') + a + caja(460, 14, 420, 290, '#FFFFFF') + t(670, 46, 'La prueba del retazo', 18, VIOP, 'bold') + b
     return svg(900, 320, c)
@@ -44,12 +44,12 @@ def viga():
 
 
 def pesos():
-    filas = (('Pilas (3 o 4)', 90, '#22242C'), ('2 ruedas', 76, '#3A3D4A'), ('2 motores', 61, AMA), ('Portapilas vacío', 35, '#555555'), ('Protoboard y Pico', 30, VERDE), ('Cartón y sensores', 25, KRAFT2))
-    c = t(450, 30, 'Cuánto pesa cada parte de Tón, en gramos', 18, VIOP, 'bold')
+    filas = (('2 ruedas', 76, '#3A3D4A'), ('3 pilas AA', 70, '#22242C'), ('2 motores', 61, AMA), ('Portapilas vacío', 30, '#555555'), ('Protoboard y placas', 35, VERDE), ('Cartón y sensores', 30, KRAFT2))
+    c = t(450, 30, 'Cuánto pesa cada parte de Tón, en gramos (estimación)', 18, VIOP, 'bold')
     for i, (n, g, col) in enumerate(filas):
         y = 56 + i * 44
         c += t(30, y + 20, n, 16, TXT, 'bold', 'start') + f'<rect x="250" y="{y}" width="{g * 5.6:.0f}" height="28" rx="5" fill="{col}" stroke="{TXT}" stroke-width="2"/>' + t(250 + g * 5.6 + 12, y + 20, f'unos {g} g', 15, GRIS, 'normal', 'start')
-    c += t(450, 334, 'Las pilas son lo más pesado: por eso van justo encima de las ruedas', 15, GRIS)
+    c += t(450, 334, 'Valores típicos: pesa tus piezas. Las pilas van cerca de las ruedas para cargarlas.', 15, GRIS)
     return svg(900, 350, c)
 
 
@@ -75,7 +75,7 @@ def gravedad():
         s += f'<rect x="{x + cg - 45}" y="{suelo - 100}" width="90" height="40" rx="5" fill="#22242C"/>' + t(x + cg, suelo - 74, 'pilas', 13, '#FFFFFF', 'bold')
         s += flecha(x + cg, suelo - 56, x + cg, suelo - 8, color, 6)
         return tarjeta2(x, titulo, color, s, nota)
-    c = robot_lado(20, 300, 'Peso sobre las ruedas', OK, 'las ruedas aprietan el suelo y agarran')
+    c = robot_lado(20, 205, 'Peso cerca de las ruedas', OK, 'las ruedas aprietan el suelo y agarran')
     c += robot_lado(460, 110, 'Peso sobre el patín', MAL, 'las ruedas patinan y el patín se clava')
     return svg(900, 320, c)
 
@@ -114,20 +114,20 @@ def alineacion_svg():
 
 # ---------------------------------------------------------------- Misión 10
 def regulador():
-    c = t(450, 30, 'El regulador entrega siempre lo mismo', 18, VIOP, 'bold')
-    for i, (v, nota) in enumerate((('4,8 V', 'pilas recién cargadas'), ('4,0 V', 'pilas a medio uso'), ('3,6 V', 'pilas casi gastadas'))):
+    c = t(450, 30, 'El regulador entrega un voltaje parejo, dentro de su rango', 18, VIOP, 'bold')
+    for i, (v, nota) in enumerate((('unos 4,4 V', 'alcalinas nuevas, tras el diodo'), ('unos 3,6 V', 'a medio uso'), ('unos 3,0 V', 'casi gastadas'))):
         y = 70 + i * 70
-        c += caja(20, y, 280, 50, AMA, TXT) + mono(76, y + 32, v, 19, TXT) + t(205, y + 31, nota, 13, TXT) + flecha(300, y + 25, 378, 165, TXT, 3)
+        c += caja(20, y, 280, 50, AMA, TXT) + mono(160, y + 22, v, 15, TXT) + t(160, y + 41, nota, 12, TXT) + flecha(300, y + 25, 378, 165, TXT, 3)
     c += f'<rect x="380" y="110" width="170" height="110" rx="14" fill="{VIO}" stroke="{VIOP}" stroke-width="4"/>' + t(465, 160, 'Regulador', 18, '#FFFFFF', 'bold') + t(465, 184, 'dentro de la Pico', 13, '#D7C4FF')
-    c += flecha(550, 165, 668, 165, OK, 5) + caja(670, 130, 200, 70, '#FFFFFF', OK, 3) + mono(770, 174, '3,3 V', 24, TXT)
-    c += t(770, 224, 'siempre, para el chip', 14, OK, 'bold') + t(770, 244, 'y para los sensores', 14, OK, 'bold')
-    return svg(900, 290, c)
+    c += flecha(550, 165, 668, 165, OK, 5) + caja(670, 130, 200, 70, '#FFFFFF', OK, 3) + mono(770, 174, '3,3 V nominal', 20, TXT)
+    c += t(770, 224, 'para el chip', 14, OK, 'bold') + t(770, 244, 'y para los sensores', 14, OK, 'bold') + t(450, 278, 'Valores aproximados. Por debajo del rango de entrada, el regulador ya no puede mantener los 3,3 V.', 13, GRIS)
+    return svg(900, 296, c)
 
 
 def tierra():
     c = t(450, 30, 'Todos los negativos se juntan en un mismo riel', 18, VIOP, 'bold')
     c += f'<line x1="60" y1="250" x2="840" y2="250" stroke="{TXT}" stroke-width="10" stroke-linecap="round"/>' + t(450, 284, 'riel negativo, también llamado tierra o GND', 15, TXT, 'bold')
-    for i, (n, col, tx) in enumerate((('Pilas', '#22242C', '#FFFFFF'), ('Pico', VERDE, '#FFFFFF'), ('Controlador', '#C23B3B', '#FFFFFF'), ('Sensores', LILA, VIOP))):
+    for i, (n, col, tx) in enumerate((('Pilas', '#22242C', '#FFFFFF'), ('Pico', VERDE, '#FFFFFF'), ('DRV8833', '#C23B3B', '#FFFFFF'), ('Sensores', LILA, VIOP))):
         x = 80 + i * 200
         c += f'<rect x="{x}" y="70" width="150" height="80" rx="10" fill="{col}" stroke="{TXT}" stroke-width="3"/>' + t(x + 75, 116, n, 17, tx, 'bold') + f'<line x1="{x + 75}" y1="150" x2="{x + 75}" y2="245" stroke="{TXT}" stroke-width="5"/>' + mono(x + 100, 200, 'GND', 13, GRIS, 'start')
     c += t(450, 316, 'Es el «piso» desde donde todas las piezas miden el voltaje', 15, GRIS)
@@ -135,19 +135,20 @@ def tierra():
 
 
 def capacidad():
-    c = t(450, 30, 'La capacidad de una pila es el tamaño de su estanque', 18, VIOP, 'bold')
-    c += f'<rect x="80" y="70" width="170" height="190" fill="#4AA3E8" opacity="0.55" stroke="{TXT}" stroke-width="3"/>' + t(165, 150, '2.000', 26, VIOP, 'bold') + t(165, 178, 'mAh', 18, VIOP, 'bold') + t(165, 286, 'una pila AA común', 14, GRIS)
+    c = t(450, 30, 'La capacidad es cuánta carga puede entregar la pila', 18, VIOP, 'bold')
+    c += f'<rect x="80" y="70" width="170" height="190" fill="#4AA3E8" opacity="0.55" stroke="{TXT}" stroke-width="3"/>' + t(165, 150, '2.000', 26, VIOP, 'bold') + t(165, 178, 'mAh', 18, VIOP, 'bold') + t(165, 286, 'una pila AA recargable típica', 14, GRIS)
     c += f'<rect x="250" y="232" width="70" height="14" fill="#4AA3E8" stroke="{TXT}" stroke-width="2"/>' + flecha(320, 239, 380, 239, AZUL, 5) + t(350, 220, '400 mA', 15, AZUL, 'bold')
-    c += caja(420, 70, 440, 190, LILA) + t(640, 104, 'La cuenta de cuánto dura', 17, VIOP, 'bold') + mono(640, 146, '2.000 mAh ÷ 400 mA = 5 horas', 16, TXT) + t(640, 186, 'Tón, con dos motores andando,', 14, GRIS) + t(640, 206, 'gasta unos 400 mA', 14, GRIS) + t(640, 240, 'En la práctica dura menos: es un cálculo ideal', 13, MAL, 'bold')
+    c += caja(420, 70, 440, 190, LILA) + t(640, 104, 'La cuenta de cuánto dura', 17, VIOP, 'bold') + mono(640, 146, '2.000 mAh ÷ 400 mA = 5 horas', 16, TXT) + t(640, 186, 'si Tón gastara siempre 400 mA (estimación)', 14, GRIS) + t(640, 206, 'y la pila entregara toda su carga', 14, GRIS) + t(640, 240, 'Modelo ideal: en la práctica dura menos', 13, MAL, 'bold')
     return svg(900, 304, c)
 
 
 # ---------------------------------------------------------------- Misión 11
 def numeracion():
     x, y, w, h = 330, 44, 240, 486
-    c = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{VERDE}" stroke="#0E5A2E" stroke-width="4"/><rect x="{x + 80}" y="{y - 22}" width="80" height="56" rx="6" fill="#C9CCD6" stroke="{TXT}" stroke-width="3"/>' + t(x + 120, y + 250, 'Pico', 24, '#FFFFFF', 'bold') + t(x + 120, y + 276, 'vista desde arriba', 13, '#D8F0E0')
+    c = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{VERDE}" stroke="#0E5A2E" stroke-width="4"/><rect x="{x + 80}" y="{y - 22}" width="80" height="56" rx="6" fill="#C9CCD6" stroke="{TXT}" stroke-width="3"/>' + t(x + 120, y + 250, 'Pico 2 W', 24, '#FFFFFF', 'bold') + t(x + 120, y + 276, 'vista desde arriba', 13, '#D8F0E0')
     usados = {4: ('GP2', 'eco', AZUL), 5: ('GP3', 'chillido', AZUL), 14: ('GP10', 'motor', NAR), 15: ('GP11', 'motor', NAR), 16: ('GP12', 'motor', NAR), 17: ('GP13', 'motor', NAR),
-              21: ('GP16', 'línea', '#8E44D6'), 22: ('GP17', 'línea', '#8E44D6'), 36: ('3V3', 'sensores', ROJO), 38: ('GND', 'negativo', TXT), 39: ('VSYS', 'pilas', ROJO)}
+              18: ('GND', 'negativo', TXT), 19: ('GP14', 'armar', '#D9468F'),
+              21: ('GP16', 'línea izq.', '#8E44D6'), 22: ('GP17', 'línea centro', '#8E44D6'), 24: ('GP18', 'línea der.', '#8E44D6'), 36: ('3V3', 'sensores', ROJO), 37: ('3V3_EN', '¡no conectar!', MAL), 38: ('GND', 'negativo', TXT), 39: ('VSYS', 'pilas', ROJO)}
     for i in range(20):
         yy = y + 38 + i * 22.4; izq = i + 1; der = 40 - i
         for n, px, lado in ((izq, x, -1), (der, x + w, 1)):
@@ -155,9 +156,9 @@ def numeracion():
             c += f'<rect x="{px - 9}" y="{yy - 7:.1f}" width="18" height="14" rx="3" fill="{u[2] if u else "#F2C94C"}" stroke="{TXT}" stroke-width="1.5"/>'
             c += t(px + lado * 24, yy + 4.5, str(n), 12, TXT if u else GRIS, 'bold' if u else 'normal')
             if u:
-                c += mono(px + lado * 46, yy + 4.5, u[0], 13, u[2], 'end' if lado < 0 else 'start') + t(px + lado * 104, yy + 4.5, u[1], 12, GRIS, 'end' if lado < 0 else 'start')
-    c += flecha(110, 90, 110, 230, VIO, 4) + t(110, 74, 'del 1 al 20, bajando', 14, VIOP, 'bold') + flecha(790, 480, 790, 340, VIO, 4) + t(790, 504, 'del 21 al 40, subiendo', 14, VIOP, 'bold')
-    c += t(450, 558, 'Los pines con color son los que usa Tón', 15, GRIS)
+                c += mono(px + lado * 46, yy + 4.5, u[0], 13, u[2], 'end' if lado < 0 else 'start') + t(px + lado * 106, yy + 4.5, u[1], 12, GRIS, 'normal', 'end' if lado < 0 else 'start')
+    c += flecha(110, 90, 110, 230, VIO, 4) + t(110, 74, 'del 1 al 20, bajando', 14, VIOP, 'bold') + flecha(790, 470, 790, 330, VIO, 4) + t(790, 538, 'del 21 al 40, subiendo', 14, VIOP, 'bold')
+    c += t(450, 558, 'Los pines con color son los que usa Tón. Esta numeración es la misma en toda la familia Pico.', 15, GRIS)
     return svg(900, 574, c)
 
 
@@ -174,10 +175,15 @@ def pico_protoboard():
     for k in range(4, 24):
         c += f'<rect x="{x0 + k * paso - 5}" y="{ys[2] - 6}" width="10" height="12" fill="#F2C94C"/><rect x="{x0 + k * paso - 5}" y="{ys[8] - 6}" width="10" height="12" fill="#F2C94C"/>'
     k = 10
+    def num(cx, cy, n):
+        return f'<circle cx="{cx}" cy="{cy}" r="14" fill="{VIO}" stroke="#FFFFFF" stroke-width="2"/>' + t(cx, cy + 5, str(n), 15, '#FFFFFF', 'bold')
     c += f'<rect x="{x0 + k * paso - 9}" y="{ys[0] - 9}" width="18" height="{ys[1] - ys[0] + 18}" rx="9" fill="{VIO}" opacity="0.45"/>'
-    c += caja(560, 320, 320, 70, LILA) + t(720, 348, 'Dos agujeros libres', 16, VIOP, 'bold') + t(720, 372, 'unidos a ese pin: ahí va el cable', 13, GRIS) + flecha(640, 320, x0 + k * paso + 8, ys[1] + 6, VIO, 3)
-    c += caja(20, 320, 320, 70, LILA) + t(180, 348, 'A caballo sobre el canal', 16, VIOP, 'bold') + t(180, 372, 'así las dos filas de pines no se tocan', 13, GRIS) + flecha(200, 320, 250, (ys[4] + ys[6]) / 2 + 20, VIO, 3)
-    return svg(900, 404, c)
+    c = f'<g transform="translate(0 30)">{c}</g>'
+    c += num(x0 + k * paso, 30, 1) + num(x0 + 30 * paso + 26, (ys[4] + ys[6]) / 2 + 30, 2)
+    for n, (a, b) in enumerate((('Dos agujeros libres', 'unidos a ese pin: ahí va el cable'), ('A caballo sobre el canal', 'así las dos filas de pines no se tocan'))):
+        lx = 60 + n * 420
+        c += num(lx + 14, 392, n + 1) + t(lx + 40, 390, a, 17, VIOP, 'bold', 'start') + t(lx + 40, 412, b, 14, GRIS, 'normal', 'start')
+    return svg(900, 432, c)
 
 
 SALIDAS = {'ondas-carton': ondas(), 'viga-doblez': viga(), 'pesos': pesos(), 'tres-apoyos': tres_apoyos(), 'centro-gravedad': gravedad(), 'roce': roce(), 'alineacion': alineacion_svg(),

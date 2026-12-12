@@ -125,9 +125,9 @@ def robot_o_no():
     aspi = ('<ellipse cx="0" cy="18" rx="74" ry="12" fill="#000" opacity="0.12"/><ellipse cx="0" cy="0" rx="70" ry="30" fill="#3A3D4A" stroke="#1A1A1A" stroke-width="3"/>'
             '<ellipse cx="0" cy="-8" rx="70" ry="30" fill="#5B6072" stroke="#1A1A1A" stroke-width="3"/><ellipse cx="0" cy="-12" rx="26" ry="11" fill="#6B33E6"/>'
             '<circle cx="-44" cy="-4" r="5" fill="#1E9E5A"/><path d="M78 -30 Q92 -12 78 6 M90 -40 Q110 -12 90 16" fill="none" stroke="#6B33E6" stroke-width="3" stroke-linecap="round"/>')
-    c = (tarjeta(20, 'Auto a control remoto', auto, (False, False, True), 'No es un robot', '#D43D3D')
-         + tarjeta(315, 'Luz con sensor', luz, (True, False, True), 'Casi', '#C98A00')
-         + tarjeta(610, 'Aspiradora robot', aspi, (True, True, True), 'Es un robot', '#1E9E5A'))
+    c = (tarjeta(20, 'Auto a control remoto', auto, (False, False, True), 'No es autónomo', '#D43D3D')
+         + tarjeta(315, 'Luz con sensor', luz, (True, True, True), 'Automatismo', '#C98A00')
+         + tarjeta(610, 'Aspiradora robot', aspi, (True, True, True), 'Autónomo', '#1E9E5A'))
     return svg(900, 480, c)
 
 
@@ -177,20 +177,19 @@ def viaje():
     # computador
     c += f'<rect x="40" y="80" width="230" height="150" rx="10" fill="#22242C" stroke="{TXT}" stroke-width="3"/><rect x="54" y="94" width="202" height="122" fill="{LILA}"/>'
     c += ''.join(f'<rect x="68" y="{108 + i * 20}" width="{w}" height="9" rx="4" fill="{col}"/>' for i, (w, col) in enumerate(((120, VIO), (160, VIOP), (90, VIO), (140, VIOP), (70, VIO))))
-    c += f'<path d="M20 232 L290 232 L310 262 L0 262 Z" fill="#C9CCD6" stroke="{TXT}" stroke-width="3" stroke-linejoin="round"/>'
+    c += f'<path d="M20 232 L290 232 L310 262 L4 262 Z" fill="#C9CCD6" stroke="{TXT}" stroke-width="3" stroke-linejoin="round"/>'
     # cable
     c += f'<path d="M310 248 C380 248 380 160 450 160 S520 160 560 160" fill="none" stroke="{TXT}" stroke-width="7" stroke-linecap="round"/>'
     c += ''.join(f'<circle cx="{x}" cy="{y}" r="7" fill="{AMA}" stroke="{TXT}" stroke-width="2"/>' for x, y in ((362, 222), (408, 176), (468, 160), (520, 160)))
     # pico
     c += f'<rect x="560" y="120" width="230" height="84" rx="8" fill="#1F8A4C" stroke="#0E5A2E" stroke-width="4"/><rect x="540" y="142" width="34" height="40" rx="4" fill="#C9CCD6" stroke="{TXT}" stroke-width="2.5"/>'
     c += ''.join(f'<rect x="{584 + i * 20}" y="124" width="12" height="9" fill="#F2C94C"/><rect x="{584 + i * 20}" y="191" width="12" height="9" fill="#F2C94C"/>' for i in range(10))
-    c += f'<rect x="660" y="146" width="44" height="34" rx="4" fill="#22242C"/><rect x="596" y="152" width="18" height="12" rx="3" fill="{AMA}" stroke="{TXT}" stroke-width="2"/>'
-    c += ''.join(f'<line x1="{605 + dx}" y1="{146 + dy}" x2="{605 + dx * 2}" y2="{146 + dy * 2}" stroke="{AMA}" stroke-width="3" stroke-linecap="round"/>' for dx, dy in ((-12, -5), (0, -10), (12, -5)))
+    c += f'<rect x="660" y="146" width="44" height="34" rx="4" fill="#22242C"/><rect x="596" y="162" width="18" height="12" rx="3" fill="{AMA}" stroke="{TXT}" stroke-width="2"/>'
+    c += ''.join(f'<line x1="{605 + dx}" y1="{156 + dy}" x2="{605 + dx * 1.6}" y2="{156 + dy * 1.6}" stroke="{AMA}" stroke-width="3" stroke-linecap="round"/>' for dx, dy in ((-12, -5), (0, -10), (12, -5)))
     for i, (x, tit, sub) in enumerate(((155, 'Escribes', 'el programa en Thonny'), (450, 'Viaja', 'por el cable USB'), (675, 'La Pico obedece', 'y el LED se enciende'))):
         c += f'<circle cx="{x - 92}" cy="322" r="20" fill="{VIO}"/>' + t(x - 92, 330, str(i + 1), 24, '#FFFFFF', 'bold')
         c += t(x - 62, 318, tit, 21, VIOP, 'bold', 'start') + t(x - 62, 344, sub, 16, GRIS, 'normal', 'start')
-    c += ton(858, 368, 0.5, 'fiesta', -50, -50)
-    return svg(900, 385, c)
+    return svg(900, 370, c)
 
 
 def parpadeo():
@@ -251,7 +250,6 @@ def retrato():
 SALIDAS = {
     'parte1/diagramas/ciclo-sentir-decidir-actuar.svg': ciclo(),
     'parte1/diagramas/robot-o-no.svg': robot_o_no(),
-    'parte1/diagramas/anatomia-de-ton.svg': anatomia(),
     'parte2/diagramas/pico-desde-arriba.svg': pico_arriba(),
     'parte2/diagramas/viaje-del-programa.svg': viaje(),
     'parte2/diagramas/parpadeo.svg': parpadeo(),

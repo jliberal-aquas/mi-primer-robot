@@ -50,13 +50,13 @@ def movimientos():
 
 def modulo():
     c = caja(30, 30, 300, 200, LILA) + t(180, 62, 'Tu programa', 19, VIOP, 'bold')
-    for i, l in enumerate(('import ton', 'ton.avanzar(50)', 'time.sleep(2)', 'ton.frenar()')):
+    for i, l in enumerate(('import ton', 'ton.armar()', 'ton.avanzar(50)', 'ton.apagar()')):
         c += mono(54, 100 + i * 30, l, 17, TXT, 'start')
     c += flecha(330, 130, 420, 130, VIO, 5) + t(375, 112, 'pide', 15, VIOP, 'bold')
     c += f'<path d="M430 70 L460 44 L860 44 L830 70 Z" fill="{KRAFT2}" stroke="{BORDE}" stroke-width="3" stroke-linejoin="round"/><rect x="430" y="70" width="400" height="170" fill="{KRAFT}" stroke="{BORDE}" stroke-width="3"/>'
     c += f'<path d="M830 70 L860 44 L860 214 L830 240 Z" fill="{KRAFT2}" stroke="{BORDE}" stroke-width="3" stroke-linejoin="round"/>'
     c += f'<rect x="560" y="80" width="140" height="34" rx="6" fill="#FFFFFF" stroke="{VIO}" stroke-width="2.5"/>' + mono(630, 103, 'ton.py', 18)
-    for i, l in enumerate(('avanzar', 'retroceder', 'girar_izq', 'girar_der', 'frenar', 'motor_izq')):
+    for i, l in enumerate(('armar', 'avanzar', 'girar_izq', 'frenar', 'soltar', 'apagar')):
         c += f'<rect x="{450 + (i % 3) * 124}" y="{128 + (i // 3) * 50}" width="114" height="38" rx="8" fill="{AMA}" stroke="{TXT}" stroke-width="2"/>' + mono(507 + (i % 3) * 124, 153 + (i // 3) * 50, l, 14, TXT)
     c += t(645, 268, 'La caja de herramientas vive dentro de la Pico', 15, GRIS)
     return svg(900, 285, c)
@@ -123,7 +123,7 @@ def coreografia():
         c += f'<circle cx="{a[0]}" cy="{a[1]}" r="18" fill="{AMA}" stroke="{TXT}" stroke-width="2.5"/>' + t(a[0], a[1] + 7, str(i + 1), 18, TXT, 'bold')
     c += ton(230, 232, 0.6, 'celebra') + t(235, 318, 'Un cuadrado: avanzar y girar, cuatro veces', 14, GRIS)
     c += caja(470, 14, 410, 320, LILA) + t(675, 46, 'La lista de pasos', 18, VIOP, 'bold')
-    for i, l in enumerate(('(ton.avanzar,   1.0)', '(ton.girar_der, 0.4)', '(ton.avanzar,   1.0)', '(ton.girar_der, 0.4)', '...')):
+    for i, l in enumerate(('(ton.avanzar,   1.0)', '(ton.girar_der, GIRO_DER)', '(ton.avanzar,   1.0)', '(ton.girar_der, GIRO_DER)', '... cuatro parejas en total')):
         c += f'<rect x="490" y="{66 + i * 50}" width="370" height="40" rx="8" fill="#FFFFFF" stroke="{VIO}" stroke-width="2"/>' + mono(506, 92 + i * 50, l, 16, TXT, 'start')
     return svg(900, 348, c)
 
@@ -139,24 +139,37 @@ def eco():
         c += f'<path d="M{xb} 210 Q{xb - 34} 250 {xb} 290" fill="none" stroke="{AMA}" stroke-width="5" stroke-linecap="round" opacity="{1 - k * 0.12:.2f}"/>'
     c += flecha(290, 80, 720, 80, VIO, 3) + t(505, 66, '1. Sale un chillido que no oyes', 16, VIOP, 'bold')
     c += flecha(720, 312, 290, 312, '#B8860B', 3) + t(505, 340, '2. El eco vuelve', 16, '#8A6500', 'bold')
-    c += caja(300, 372, 500, 60, LILA) + t(550, 398, '3. Tón mide cuánto tardó: más tiempo, más lejos', 16, VIOP, 'bold') + mono(550, 420, 'distancia = tiempo × 0.0343 / 2', 14, TXT)
+    c += caja(300, 372, 500, 60, LILA) + t(550, 398, '3. Tón mide cuánto tardó: más tiempo, más lejos', 16, VIOP, 'bold') + mono(550, 420, 'distancia = tiempo × 0,0343 ÷ 2', 14, TXT)
     return svg(900, 446, c)
 
 
 def cableado_ojos():
-    cols = (ROJO, TXT, '#E8862A', '#2BA6C9')
-    c = f'<rect x="20" y="50" width="250" height="250" rx="8" fill="{VIO}" stroke="{VIOP}" stroke-width="3"/>' + ''.join(
-        f'<circle cx="{cx}" cy="175" r="34" fill="#DADBE3" stroke="{TXT}" stroke-width="3"/><circle cx="{cx}" cy="175" r="21" fill="#4A4E5E"/>' for cx in (66, 146)) + t(145, 34, 'Sensor de distancia', 17, VIOP, 'bold')
-    c += f'<rect x="560" y="30" width="320" height="290" rx="10" fill="{VERDE}" stroke="#0E5A2E" stroke-width="4"/>' + t(790, 180, 'Pico', 22, '#FFFFFF', 'bold')
-    filas = (('VCC', 'pin 36 · 3V3', 'energía de 3,3 V'), ('GND', 'riel −', 'negativo'), ('TRIG', 'pin 5 · GP3', 'la orden de chillar'), ('ECHO', 'pin 4 · GP2', 'el aviso del eco'))
-    for i, (a, b, nota) in enumerate(filas):
-        y = 85 + i * 60
-        c += f'<path d="M270 {y} L560 {y}" fill="none" stroke="{cols[i]}" stroke-width="5"/>'
-        c += f'<rect x="261" y="{y - 9}" width="18" height="18" rx="4" fill="#F2C94C" stroke="#7A5C00" stroke-width="2"/>' + mono(252, y + 5, a, 14, '#FFFFFF', 'end')
-        c += f'<rect x="551" y="{y - 9}" width="18" height="18" rx="4" fill="#F2C94C" stroke="#7A5C00" stroke-width="2"/>' + mono(580, y + 5, b, 14, '#FFFFFF', 'start')
-        c += t(415, y - 10, nota, 13, GRIS)
-    c += t(450, 348, 'Con un sensor de 3,3 V son cuatro cables directos', 15, VIOP, 'bold')
-    return svg(900, 364, c)
+    def num(x, y, n):
+        return f'<circle cx="{x}" cy="{y}" r="14" fill="#FFFFFF" stroke="{TXT}" stroke-width="2"/>' + t(x, y + 4.5, str(n), 12, TXT, 'bold')
+    c = f'<rect x="20" y="60" width="230" height="230" rx="8" fill="{VIO}" stroke="{VIOP}" stroke-width="3"/>' + ''.join(
+        f'<circle cx="{cx}" cy="140" r="32" fill="#DADBE3" stroke="{TXT}" stroke-width="3"/><circle cx="{cx}" cy="140" r="20" fill="#4A4E5E"/>' for cx in (80, 160)) + t(135, 40, 'Sensor RCWL-1601 o HC-SR04P', 15, VIOP, 'bold')
+    # rieles de abajo
+    c += f'<line x1="330" y1="40" x2="330" y2="330" stroke="{ROJO}" stroke-width="7" stroke-linecap="round"/><line x1="380" y1="40" x2="380" y2="330" stroke="{TXT}" stroke-width="7" stroke-linecap="round"/>'
+    c += t(330, 352, 'riel 3,3 V', 13, ROJO, 'bold') + t(395, 370, 'riel − de abajo', 13, TXT, 'bold')
+    c += f'<rect x="620" y="30" width="260" height="300" rx="10" fill="{VERDE}" stroke="#0E5A2E" stroke-width="4"/>' + t(780, 200, 'Pico 2 W', 20, '#FFFFFF', 'bold')
+    def pad(x, y): return f'<rect x="{x - 9}" y="{y - 9}" width="18" height="18" rx="4" fill="#F2C94C" stroke="#7A5C00" stroke-width="2"/>'
+    # pines del sensor
+    for i, (a, y) in enumerate((('VCC', 230), ('GND', 250), ('TRIG', 270), ('ECHO', 290))):
+        pass
+    ys = {'VCC': 200, 'GND': 225, 'TRIG': 250, 'ECHO': 275}
+    for a, y in ys.items():
+        c += pad(250, y) + mono(234, y + 5, a, 13, '#FFFFFF', 'end')
+    # 17: pin 36 → riel 3,3 ; 18: riel − de arriba → riel − de abajo
+    c += pad(620, 70) + mono(636, 75, '3V3 · pin 36', 13, '#FFFFFF', 'start') + f'<path d="M611 70 L330 70" stroke="{ROJO}" stroke-width="5" fill="none"/><circle cx="330" cy="70" r="7" fill="{ROJO}"/>' + num(470, 56, 17)
+    c += f'<path d="M380 110 L560 110 L560 20 L600 20" stroke="{TXT}" stroke-width="5" fill="none"/><circle cx="380" cy="110" r="7" fill="{TXT}"/>' + t(552, 16, 'al riel − de arriba', 12, GRIS, 'bold', 'end') + num(470, 96, 18)
+    # 19, 20: sensor a rieles
+    c += f'<path d="M259 200 L330 200" stroke="{ROJO}" stroke-width="5" fill="none"/><circle cx="330" cy="200" r="7" fill="{ROJO}"/>' + num(292, 186, 19)
+    c += f'<path d="M259 225 L380 225" stroke="{TXT}" stroke-width="5" fill="none"/><circle cx="380" cy="225" r="7" fill="{TXT}"/>' + num(355, 240, 20)
+    # 21, 22: TRIG y ECHO a la Pico
+    c += f'<path d="M259 250 L300 250 L300 300 L611 300" stroke="#E8862A" stroke-width="5" fill="none"/>' + pad(620, 300) + mono(636, 305, 'GP3 · pin 5', 13, '#FFFFFF', 'start') + num(470, 286, 21)
+    c += f'<path d="M259 275 L285 275 L285 320 L600 320 L600 270 L611 270" stroke="#2BA6C9" stroke-width="5" fill="none"/>' + pad(620, 270) + mono(636, 275, 'GP2 · pin 4', 13, '#FFFFFF', 'start') + num(470, 334, 22)
+    c += t(450, 396, 'Seis conductores, del 17 al 22. Sensor de 3,3 V: todo directo, sin resistencias.', 14, VIOP, 'bold')
+    return svg(900, 412, c)
 
 
 # ---------------------------------------------------------------- Misión 17
@@ -183,7 +196,7 @@ def sensor_linea():
         if rebota: s += flecha(x + 212, 226, x + 240, 138, ROJO, 4)
         else: s += f'<circle cx="{x + 210}" cy="232" r="9" fill="{ROJO}" opacity="0.5"/>'
         return s + t(x + 210, 286, titulo, 17, VIOP, 'bold')
-    return svg(900, 330, caso(20, '#FFFFFF', 'Blanco: la luz rebota y el ojo la ve', True) + caso(460, '#1A1A1A', 'Negro: la luz se pierde', False))
+    return svg(900, 330, caso(20, '#FFFFFF', 'Papel blanco: vuelve mucho infrarrojo', True) + caso(460, '#1A1A1A', 'Cinta negra: vuelve poco', False))
 
 
 # ---------------------------------------------------------------- Misión 19
@@ -222,9 +235,7 @@ SALIDAS = {
     'parte4/diagramas/coreografia.svg': coreografia(),
     'parte5/diagramas/eco.svg': eco(),
     'parte5/diagramas/cableado-ojos.svg': cableado_ojos(),
-    'parte5/diagramas/esquivar.svg': esquivar(),
     'parte5/diagramas/sensor-linea.svg': sensor_linea(),
-    'parte5/diagramas/seguir-linea.svg': seguir_linea(),
     'parte5/diagramas/diploma.svg': diploma(),
 }
 for ruta, contenido in SALIDAS.items():

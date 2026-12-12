@@ -1,3 +1,4 @@
+# Programa del libro «Mi primer robot». Copiado del capítulo con herramientas/extraer_codigo.py.
 import time
 
 cuenta = 5
