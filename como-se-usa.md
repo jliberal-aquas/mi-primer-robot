@@ -2,11 +2,13 @@ Este libro se hace, no se lee. Cada capítulo es una **misión** y termina con a
 
 **Cómo es una misión**
 
-- Primero **apuestas**: lees un programa y adivinas qué va a pasar.
+- Primero **apuestas**: miras una figura, un circuito o, desde la Parte II, un programa que ya sabes leer, y adivinas qué va a pasar.
 - Después lo **ejecutas** y miras si acertaste.
-- En los programas, **provocas errores a propósito** para aprender a leerlos. Con el código se puede experimentar: un error detiene el programa y no daña nada. Con las pilas, los cables y los motores, no se experimenta: ahí se siguen los pasos del libro tal como están.
+- En los programas, **provocas errores a propósito** para aprender a leerlos. Mientras el programa solo calcula, escribe en la pantalla o enciende la lucecita de la placa, se puede experimentar: un error detiene el programa y no daña nada. Cuando el programa mueve motores, un error puede dejar una rueda girando: por eso esos programas se prueban primero con Tón en un soporte, con las ruedas en el aire, y siempre tienen una forma segura de apagarse. Con las pilas, los cables y los motores no se experimenta: ahí se siguen los pasos del libro tal como están.
 - Lo **cambias** para que haga algo tuyo.
 - Marcas la lista de **misión cumplida**.
+
+**Qué necesitas saber antes.** Leer de corrido, sumar, restar, multiplicar y dividir, incluso con decimales, y usar una regla. No necesitas saber programar ni electrónica: el libro empieza desde cero, y la Parte II es un curso de programación completo antes de tocar los motores.
 
 Las misiones de las partes 1 y 2 suelen tomar entre 40 minutos y una hora. Las de construcción pueden necesitar dos o tres sesiones. Son estimaciones, no plazos: tómate el tiempo que necesites. Hazlas en orden y no te saltes los retos: ahí es donde se aprende.
 
@@ -16,7 +18,8 @@ Cada misión explica también **por qué** funciona lo que haces: la mecánica, 
 
 - **Solo 3 pilas AA**, en un portapilas con interruptor. Nunca cuatro, y nunca baterías de celular, de dron ni de juguetes recargables.
 - **Se cablea con todo apagado:** interruptor apagado, pilas fuera y USB desenchufado.
-- **Si algo se calienta:** interruptor, USB, no tocar, avisar a un adulto.
+- **Si hay humo o fuego:** alejarse y avisar a un adulto; no tocar nada.
+- **Si algo se calienta o huele raro:** interruptor y USB, solo si se alcanzan sin tocar nada caliente; no tocar; avisar a un adulto.
 - **Nada de soldar.** Todo se enchufa con cables.
 - **Primero quieto, después en el suelo.** Los programas que mueven motores se prueban primero con Tón en un soporte, con las ruedas en el aire.
 - **Donde el libro dice «un adulto», pide ayuda.** Cortes, perforaciones, ajustes con destornillador y las primeras pruebas en el suelo.

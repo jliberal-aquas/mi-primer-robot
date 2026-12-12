@@ -2,6 +2,6 @@
 def a_centimetros(metros):
     return metros * 100
 
-d = a_centimetros(1.5)
-print(d)
-print(a_centimetros(0.2))
+largo = a_centimetros(1.5)
+print(largo)
+print(a_centimetros(0.2) + 5)

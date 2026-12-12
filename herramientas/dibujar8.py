@@ -23,9 +23,18 @@ def ondas():
         return s + f'<polyline points="{pts}" fill="none" stroke="{KRAFT2}" stroke-width="5" stroke-linejoin="round"/>'
     a = canto(70, 80, 320) + t(230, 150, 'El cartón visto de canto', 15, TXT, 'bold') + t(230, 174, 'dos capas lisas y una ondulada en medio', 13, GRIS)
     a += f'<rect x="90" y="200" width="280" height="52" fill="{KRAFT}" stroke="{BORDE}" stroke-width="3"/>' + ''.join(f'<line x1="{100 + k * 14}" y1="204" x2="{100 + k * 14}" y2="248" stroke="{BORDE}" stroke-width="1.5" opacity="0.5"/>' for k in range(20))
-    b = f'<path d="M520 120 Q670 190 820 120" fill="none" stroke="{MAL}" stroke-width="10" stroke-linecap="round"/>' + flecha(670, 70, 670, 140, MAL, 5) + t(684, 104, 'peso', 14, MAL, 'bold', 'start') + t(670, 196, 'A lo largo de las ondas: se dobla', 14, MAL, 'bold')
-    b += f'<line x1="520" y1="236" x2="820" y2="236" stroke="{OK}" stroke-width="10" stroke-linecap="round"/>' + flecha(670, 206, 670, 228, OK, 5) + t(670, 270, 'Cruzando las ondas: resiste', 14, OK, 'bold')
-    c = caja(20, 14, 420, 290, '#FFFFFF') + t(230, 46, 'Por dentro', 18, VIOP, 'bold') + a + caja(460, 14, 420, 290, '#FFFFFF') + t(670, 46, 'La prueba del retazo', 18, VIOP, 'bold') + b
+    def hoja(x, y, paralelo):
+        h = f'<rect x="{x}" y="{y}" width="150" height="110" fill="{KRAFT}" stroke="{BORDE}" stroke-width="3"/>'
+        h += ''.join(f'<line x1="{x + 8}" y1="{y + 10 + k * 10}" x2="{x + 142}" y2="{y + 10 + k * 10}" stroke="{BORDE}" stroke-width="1.5" opacity="0.5"/>' for k in range(10))
+        if paralelo:
+            h += f'<line x1="{x}" y1="{y + 55}" x2="{x + 150}" y2="{y + 55}" stroke="{VIO}" stroke-width="4" stroke-dasharray="10 6"/>'
+        else:
+            h += f'<line x1="{x + 75}" y1="{y}" x2="{x + 75}" y2="{y + 110}" stroke="{VIO}" stroke-width="4" stroke-dasharray="10 6"/>'
+        return h
+    b = hoja(495, 78, True) + t(570, 216, 'Pliegue paralelo', 14, OK, 'bold') + t(570, 236, 'a las flautas:', 13, GRIS) + t(570, 254, 'sale limpio', 13, GRIS)
+    b += hoja(695, 78, False) + t(770, 216, 'Pliegue que las cruza:', 14, NAR, 'bold') + t(770, 236, 'hay que marcarlo', 13, GRIS) + t(770, 254, 'con fuerza', 13, GRIS)
+    b += t(670, 284, 'Líneas finas: flautas. Línea violeta: pliegue.', 12, GRIS)
+    c = caja(20, 14, 420, 290, '#FFFFFF') + t(230, 46, 'Por dentro', 18, VIOP, 'bold') + a + caja(460, 14, 420, 290, '#FFFFFF') + t(670, 46, 'Ensayo 1: el pliegue', 18, VIOP, 'bold') + b
     return svg(900, 320, c)
 
 
@@ -40,7 +49,7 @@ def viga():
             s += f'<rect x="{x + 50}" y="196" width="320" height="10" fill="{KRAFT2}" stroke="{BORDE}" stroke-width="2"/><rect x="{x + 50}" y="156" width="10" height="46" fill="{KRAFT2}" stroke="{BORDE}" stroke-width="2"/><rect x="{x + 360}" y="156" width="10" height="46" fill="{KRAFT2}" stroke="{BORDE}" stroke-width="2"/>'
         s += f'<rect x="{x + 170}" y="{150 if plano else 140}" width="80" height="50" rx="6" fill="#22242C"/>' + t(x + 210, (182 if plano else 172), 'pilas', 14, '#FFFFFF', 'bold')
         return tarjeta2(x, titulo, color, s, nota)
-    return svg(900, 320, caso(20, 'Placa plana y delgada', MAL, True, 'el peso la curva en el medio') + caso(460, 'Con un borde doblado', OK, False, 'el doblez trabaja como una viga'))
+    return svg(900, 320, caso(20, 'Placa plana y delgada', MAL, True, 'el peso la curva en el medio') + caso(460, 'Con un borde doblado', OK, False, 'se curva mucho menos: rigidez de sección'))
 
 
 def pesos():

@@ -177,4 +177,5 @@ SALIDAS = {'escala-velocidad': escala(), 'pisos-funciones': pisos(), 'velocidad'
            'periodo-pwm': periodo(), 'pwm-respuesta': pwm_respuesta(), 'zona-muerta': zona_muerta(), 'ciclo-calibrar': calibrar(), 'lista-indices': indices(), 'desempaquetar': desempaquetar()}
 for nombre, contenido in SALIDAS.items():
     p = RAIZ / 'parte4' / 'diagramas' / f'{nombre}.svg'; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(contenido, encoding='utf-8')
+(RAIZ / 'parte2' / 'diagramas' / 'lista-indices.svg').write_text(SALIDAS['lista-indices'], encoding='utf-8')   # se enseña en la Misión 7
 print(len(SALIDAS), 'archivos')

@@ -12,4 +12,3 @@ while True:
         led.off()
         time.sleep(0.2)
     time.sleep(2)
-print("nunca llega aquí")

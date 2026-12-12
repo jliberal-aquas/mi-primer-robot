@@ -2,13 +2,16 @@
 import ton
 import time
 
+ruedas = (("izq", ton.motor_izq), ("der", ton.motor_der))
 try:
     ton.armar()
-    for consigna in (15, 20, 25, 30, 35):
-        print("Consigna", consigna)
-        ton.avanzar(consigna)
-        time.sleep(0.5)        # breve: si no gira, no se queda zumbando
-        ton.frenar()
-        time.sleep(1)          # descanso y tiempo para anotar
+    for nombre, motor in ruedas:
+        for sentido in (1, -1):
+            for consigna in (15, 20, 25, 30, 35, 40):
+                print(nombre, sentido * consigna)
+                motor(sentido * consigna)
+                time.sleep(0.5)   # breve
+                ton.frenar()
+                time.sleep(1)     # para anotar
 finally:
     ton.apagar()

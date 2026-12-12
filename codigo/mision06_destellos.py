@@ -3,14 +3,14 @@ from machine import Pin
 import time
 
 led = Pin("LED", Pin.OUT)
-veces = 3                      # cuántos destellos
-pausa = 0.2                    # segundos entre cambios
+veces = 3
+pausa = 0.2
 
-for i in range(veces):         # repite 'veces' veces
+for i in range(veces):
     led.on()
     time.sleep(pausa)
     led.off()
     time.sleep(pausa)
-    print("Destello", i + 1)   # cuenta en voz alta
+    print("Destello", i + 1)
 
-print("Listo")                 # ya salió del for
+print("Listo")

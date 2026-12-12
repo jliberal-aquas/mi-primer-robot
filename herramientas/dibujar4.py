@@ -91,12 +91,16 @@ def pwm():
         c += mono(30, y + 40, nombre, 16, VIOP, 'start') + t(30, y + 64, f'encendido el {pct} % del tiempo', 14, GRIS, 'normal', 'start')
         x0, w, n = 320, 520, 8
         paso = w / n; pts = [(x0, y + 62)]
+        if pct == 100:                      # siempre encendido: una línea alta, sin cortes
+            c += f'<rect x="{x0}" y="{y + 12}" width="{w}" height="50" fill="{AMA}" opacity="0.5"/>'
+            c += f'<polyline points="{x0},{y + 62} {x0},{y + 12} {x0 + w},{y + 12}" fill="none" stroke="{VIO}" stroke-width="4" stroke-linejoin="round"/>'
+            continue
         for k in range(n):
             xa = x0 + k * paso; on = paso * pct / 100
             c += f'<rect x="{xa:.1f}" y="{y + 12}" width="{on:.1f}" height="50" fill="{AMA}" opacity="0.5"/>'
             pts += [(xa, y + 12), (xa + on, y + 12), (xa + on, y + 62), (xa + paso, y + 62)]
         c += f'<polyline points="{" ".join(f"{a:.1f},{b}" for a, b in pts)}" fill="none" stroke="{VIO}" stroke-width="4" stroke-linejoin="round"/>'
-    c += t(580, 334, 'El motor se enciende y se apaga mil veces por segundo: tú solo notas más o menos fuerza', 14, GRIS)
+    c += t(580, 334, 'Al 25 % y al 50 %: mil encendidos por segundo. Al 100 %: siempre encendida.', 14, GRIS)
     return svg(900, 348, c)
 
 

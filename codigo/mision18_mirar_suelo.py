@@ -3,5 +3,8 @@ import ton
 import time
 
 while True:
-    print(ton.sensor_izq.value(), ton.sensor_cen.value(), ton.sensor_der.value())
+    i = ton.sensor_izq.value()
+    c = ton.sensor_cen.value()
+    d = ton.sensor_der.value()
+    print(i, c, d)
     time.sleep(0.3)

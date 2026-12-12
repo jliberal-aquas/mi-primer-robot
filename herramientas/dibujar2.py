@@ -55,7 +55,7 @@ def pico_horizontal():
     c = f'<g transform="translate(0 -110)">{c}</g>'
     c += num(110, y + 95, 1) + num(x + 74, y + 122, 2) + num(x + 220, y + 96, 3) + num(x + 420, y + 96, 4) + num(x + w + 30, y + 17, 5)
     items = (('Conector USB', 'entran energía y programas'), ('LED', 'la lucecita que vas a encender'), ('Botón BOOTSEL', 'se usa para instalar MicroPython'),
-             ('El chip', 'aquí vive tu programa'), ('Pines: 20 por lado', 'aquí conectarás motores y sensores'))
+             ('El chip', 'aquí se ejecuta tu programa'), ('Pines: 20 por lado', 'aquí conectarás motores y sensores'))
     for k, (a, b) in enumerate(items):
         lx = 40 + (k % 2) * 440; ly = 290 + (k // 2) * 58
         c += num(lx + 14, ly + 10, k + 1) + t(lx + 40, ly + 8, a, 17, VIOP, 'bold', 'start') + t(lx + 40, ly + 28, b, 14, GRIS, 'normal', 'start')

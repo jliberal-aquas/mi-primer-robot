@@ -13,21 +13,24 @@ Libro de Silicon Saint para construir, desde los 12 años, un robot de cartón q
     for n in '' 2 3 4 5 6 7 8 9 10; do python3 herramientas/dibujar$n.py .; done
     python3 herramientas/revisar_svg.py .          # debe dar 0 choques
     python3 herramientas/extraer_codigo.py .       # copia los programas a codigo/
+    python3 herramientas/revisar_prerrequisitos.py .  # nada se usa antes de enseñarse (ADR 0010)
     python3 herramientas/probar_ton.py .           # pruebas con una Pico simulada
+    python3 herramientas/revisar_svg.py .          # figuras sin choques (ADR 0009)
     python3 herramientas/componer.py <carpeta scripts de la skill Head First> libro.yaml
+    python3 herramientas/revisar_codigo_pdf.py . 'salida/Mi primer robot.pdf'   # ninguna línea de código cortada
 
 ## Hardware de referencia
 
-Raspberry Pi Pico 2 W con pines · controlador DRV8833 (SLP a GP14) · sensor de distancia de 3,3 V (RCWL-1601 o HC-SR04P) · 3 sensores de línea TCRT5000 (GP16, GP17, GP18) · portapilas de 3 AA con interruptor. Ver `docs/adr/0005` a `0009`.
+Raspberry Pi Pico 2 W con pines · plaquita DRV8833 con SLP en bajo por defecto (como Adafruit #3297; no Pololu #2130 sin modificar), SLP a GP14 · pulsador de armado en GP15 (pin 20) a tierra · sensor de distancia de 3,3 V (RCWL-1601 o HC-SR04P) · 3 sensores de línea TCRT5000 con LM393, 15 mm entre centros (GP16, GP17, GP18) · portapilas de 3 AA con interruptor. Ver `docs/adr/0005` a `0012`.
 
 ## Estado
 
 - Las 20 misiones explican los fundamentos de lo que se hace: mecánica, electricidad, electrónica y programación.
-- Partes 1 y 2 (misiones 1 a 7): se pueden seguir con solo la Pico y un cable. El código pasó revisión de sintaxis; no se ejecutó en una placa.
+- Partes 1 y 2 (misiones 1 a 7): se pueden seguir con solo la Pico y un cable. La Parte II es un curso de Python desde cero, controlado por `revisar_prerrequisitos.py`. El código pasó revisión de sintaxis; no se ejecutó en una placa.
 - Partes 3 a 5 (misiones 8 a 20): borrador sin probar en un robot real. El molde usa medidas estimadas; la numeración de pines sigue el diagrama oficial de la Pico 2 W y se revisará en el prototipo (pruebas H01–H11 de la bitácora).
-- `codigo/` se extrae de los capítulos y se prueba con una Pico simulada (`herramientas/probar_ton.py`, pruebas T01–T08: cambio de sentido, sin medida, línea perdida, arranque, lanzador, meta, distancia), no con una placa real.
+- `codigo/` se extrae de los capítulos y se prueba con una Pico simulada (`herramientas/probar_ton.py`, pruebas T01–T14, con fallas inyectadas: botón de armado, apagado, cambio de sentido, sin medida, fallos seguidos, línea perdida, meta, aviso, lanzador y todos los programas), no con una placa real.
 - Las figuras pasan `herramientas/revisar_svg.py` con 0 choques.
-- La edición corregida atiende el informe de QA del 12-12-2026; el estado de cada hallazgo está en el registro de QA entregado al editor.
+- La edición 1.3 atiende el informe de QA adversarial v1.2; el estado de cada hallazgo (ABIERTO, REPARADO-PENDIENTE o VALIDADO) está en el registro de QA entregado al editor. Siguen abiertos los que exigen un prototipo armado.
 
 El arte de `arte/gemini/` se generó con la CLI `imagen-lote` a partir de `arte/gemini/imagenes.json`.
 

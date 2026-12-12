@@ -121,29 +121,33 @@ def umbral():
 
 # ---------------------------------------------------------------- Misión 19
 def cuatro_casos():
-    c = t(450, 28, 'Vistos desde arriba: cada patrón dice dónde está la línea (cinta de 19 mm, sensores a 20 mm)', 16, VIOP, 'bold')
-    casos = (((0, 1, 0), 0, 'Línea al centro', 'avanza derecho', OK),
-             ((1, 1, 0), -22, 'Un poco a la izquierda', 'curva suave a la izquierda', NAR),
-             ((1, 0, 0), -44, 'Bien a la izquierda', 'curva cerrada a la izquierda', NAR),
-             ((1, 1, 1), 'meta', 'Franja atravesada', 'si se repite: meta, se detiene', VIOP),
-             ((0, 0, 0), None, 'Línea perdida', 'frena, busca un rato, se detiene', MAL),
-             ((1, 0, 1), 'raro', 'Imposible', 'lo trata como perdida', MAL))
+    c = t(450, 28, 'Los ocho patrones, vistos desde arriba (cinta de 19 mm, sensores a 15 mm)', 16, VIOP, 'bold')
+    P = 40                                   # 15 mm entre sensores
+    L = 50                                   # 19 mm de cinta, a la misma escala
+    casos = (((0, 1, 0), [0], 'Línea al centro', 'avanza derecho', OK),
+             ((0, 1, 1), [22], 'Un poco a la derecha', 'curva suave a la derecha', NAR),
+             ((0, 0, 1), [46], 'Bien a la derecha', 'curva cerrada a la derecha', NAR),
+             ((0, 0, 0), [], 'Ninguno la ve', 'frena y busca un rato', MAL),
+             ((1, 1, 0), [-22], 'Un poco a la izquierda', 'curva suave a la izquierda', NAR),
+             ((1, 0, 0), [-46], 'Bien a la izquierda', 'curva cerrada a la izquierda', NAR),
+             ((1, 1, 1), 'franja', 'Franja, cruce o curva', 'si se repite: meta', VIOP),
+             ((1, 0, 1), [-46, 46], 'Raro: dos marcas', 'lo trata como perdida', MAL))
     for k, (pat, pos, tit, orden, col) in enumerate(casos):
-        x = 20 + (k % 3) * 290; y = 50 + (k // 3) * 250
-        cx = x + 135
-        c += caja(x, y, 270, 236, '#FFFFFF', col, 3)
+        x = 15 + (k % 4) * 221; y = 50 + (k // 4) * 250
+        cx = x + 102
+        c += caja(x, y, 205, 236, '#FFFFFF', col, 3)
         sy = y + 92
-        if pos == 'meta':
-            c += f'<rect x="{cx - 20}" y="{y + 20}" width="40" height="150" fill="#1A1A1A"/><rect x="{cx - 80}" y="{sy - 20}" width="160" height="40" fill="#1A1A1A"/>'
-        elif pos == 'raro':
-            c += f'<rect x="{cx - 52}" y="{y + 20}" width="16" height="150" fill="#1A1A1A"/><rect x="{cx + 36}" y="{y + 20}" width="16" height="150" fill="#1A1A1A"/>'
-        elif pos is not None:
-            c += f'<rect x="{cx - 20 + pos}" y="{y + 20}" width="40" height="150" fill="#1A1A1A"/>'
-        c += f'<rect x="{cx - 70}" y="{sy - 26}" width="140" height="18" rx="4" fill="{KRAFT}" stroke="{BORDE}" stroke-width="2"/>'
-        for n, dx in enumerate((-44, 0, 44)):
+        if pos == 'franja':
+            c += f'<rect x="{cx - L // 2}" y="{y + 20}" width="{L}" height="150" fill="#1A1A1A"/><rect x="{cx - 80}" y="{sy - 25}" width="160" height="{L}" fill="#1A1A1A"/>'
+        else:
+            for p in pos:
+                ancho = 16 if len(pos) > 1 else L
+                c += f'<rect x="{cx + p - ancho // 2}" y="{y + 20}" width="{ancho}" height="150" fill="#1A1A1A"/>'
+        c += f'<rect x="{cx - 66}" y="{sy - 30}" width="132" height="16" rx="4" fill="{KRAFT}" stroke="{BORDE}" stroke-width="2"/>'
+        for n, dx in enumerate((-P, 0, P)):
             ve = pat[n] == 1
-            c += f'<circle cx="{cx + dx}" cy="{sy}" r="11" fill="{MAL if ve else "#FFFFFF"}" stroke="{TXT}" stroke-width="2.5"/>'
-        c += mono(cx, y + 190, ' '.join(str(p) for p in pat), 18, TXT) + t(cx, y + 212, tit, 14, col, 'bold') + t(cx, y + 228, orden, 12, GRIS)
+            c += f'<circle cx="{cx + dx}" cy="{sy}" r="10" fill="{MAL if ve else "#FFFFFF"}" stroke="{TXT}" stroke-width="2.5"/>'
+        c += mono(cx, y + 190, ' '.join(str(p) for p in pat), 18, TXT) + t(cx, y + 210, tit, 13, col, 'bold') + t(cx, y + 227, orden, 12, GRIS)
     return svg(900, 560, c)
 
 

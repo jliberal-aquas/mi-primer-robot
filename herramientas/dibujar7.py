@@ -26,15 +26,15 @@ def receta():
     c = caja(20, 14, 420, 290, '#FFFFFF', NAR, 3) + t(230, 46, 'Una receta', 19, NAR, 'bold')
     for i, l in enumerate(('Mezcla harina, leche y un huevo', 'Calienta la sartén', 'Repite 6 veces: vierte y da vuelta', 'Si se quema, baja el fuego')):
         c += f'<circle cx="54" cy="{92 + i * 52}" r="16" fill="{NAR}"/>' + t(54, 98 + i * 52, str(i + 1), 17, '#FFFFFF', 'bold') + t(82, 98 + i * 52, l, 16, TXT, 'normal', 'start')
-    c += caja(460, 14, 420, 290, '#FFFFFF', VIO, 3) + t(670, 46, 'Un programa', 19, VIO, 'bold')
-    for i, l in enumerate(('led = Pin("LED", Pin.OUT)', 'pausa = 0.5', 'for i in range(6):', 'if distancia &lt; 10:')):
-        c += f'<circle cx="494" cy="{92 + i * 52}" r="16" fill="{VIO}"/>' + t(494, 98 + i * 52, str(i + 1), 17, '#FFFFFF', 'bold') + mono(522, 98 + i * 52, l, 15, TXT, 'start')
-    c += t(450, 330, 'Las dos son instrucciones exactas, en orden, con repeticiones y decisiones', 15, GRIS)
+    c += caja(460, 14, 420, 290, '#FFFFFF', VIO, 3) + t(670, 46, 'Un algoritmo para Tón', 19, VIO, 'bold')
+    for i, l in enumerate(('Enciende la luz', 'Espera medio segundo', 'Repite 6 veces: parpadea', 'Si la pared está cerca, frena')):
+        c += f'<circle cx="494" cy="{92 + i * 52}" r="16" fill="{VIO}"/>' + t(494, 98 + i * 52, str(i + 1), 17, '#FFFFFF', 'bold') + t(522, 98 + i * 52, l, 16, TXT, 'normal', 'start')
+    c += t(450, 330, 'Los dos son pasos exactos, en orden, con repeticiones y decisiones', 15, GRIS)
     return svg(900, 348, c)
 
 
 def traductor():
-    c = caja(20, 60, 250, 150, LILA) + t(145, 92, 'Tú escribes', 17, VIOP, 'bold') + mono(145, 140, 'led.on()', 22, TXT) + t(145, 184, 'Python: casi palabras', 14, GRIS)
+    c = caja(20, 60, 250, 150, LILA) + t(145, 92, 'Tú escribes', 17, VIOP, 'bold') + mono(145, 140, 'print("Hola")', 20, TXT) + t(145, 184, 'Python: casi palabras', 14, GRIS)
     c += flecha(270, 135, 322, 135, VIO, 5)
     c += caja(325, 40, 250, 190, AMA, TXT, 3) + t(450, 76, 'MicroPython', 18, TXT, 'bold') + t(450, 112, '1. compila a bytecode', 15, TXT) + t(450, 140, '2. su máquina virtual', 15, TXT) + t(450, 162, 'ejecuta cada', 15, TXT) + t(450, 184, 'instrucción', 15, TXT)
     c += flecha(575, 135, 627, 135, VIO, 5)
@@ -78,7 +78,7 @@ def pin_salida():
         s += f'<circle cx="{x + 320}" cy="172" r="30" fill="{AMA if on else "#E5E5EA"}" stroke="{TXT}" stroke-width="3"/>'
         if on: s += ''.join(f'<line x1="{x + 320 + dx}" y1="{172 + dy}" x2="{x + 320 + dx * 1.5}" y2="{172 + dy * 1.5}" stroke="{AMA}" stroke-width="4" stroke-linecap="round"/>' for dx, dy in ((-30, -24), (0, -40), (30, -24)))
         return s + t(x + 210, 270, volt, 15, GRIS)
-    return svg(900, 310, caso(20, 'led.on()', 'el pin queda en 3,3 V: pasa corriente', True) + caso(460, 'led.off()', 'el pin queda en 0 V: no pasa nada', False))
+    return svg(900, 310, caso(20, 'nivel alto', 'el pin queda en 3,3 V: pasa corriente', True) + caso(460, 'nivel bajo', 'el pin queda en 0 V: no pasa nada', False))
 
 
 def anatomia_linea():
@@ -109,14 +109,14 @@ def objeto_metodo():
 
 
 def secuencial():
-    L = ('from machine import Pin', 'import time', 'led = Pin("LED", Pin.OUT)', 'while True:', '    led.toggle()', '    time.sleep(0.5)')
-    c = codigo(240, 20, L, 420, 17, 40)
-    for i in range(6):
+    L = ('nombre = "Tón"', 'print("Hola,", nombre)', 'print("Dos más dos es", 2 + 2)', 'print("Chao")')
+    c = codigo(240, 20, L, 440, 17, 40)
+    for i in range(4):
         c += f'<circle cx="210" cy="{46 + i * 40}" r="15" fill="{VIO}"/>' + t(210, 52 + i * 40, str(i + 1), 15, '#FFFFFF', 'bold')
-    c += flecha(140, 40, 140, 250, VIO, 5) + t(100, 150, 'baja', 15, VIOP, 'bold')
-    c += f'<path d="M660 246 L760 246 L760 166 L668 166" fill="none" stroke="{NAR}" stroke-width="5" stroke-linejoin="round"/>' + flecha(700, 166, 664, 166, NAR, 5) + t(820, 200, 'y vuelve', 15, NAR, 'bold') + t(820, 220, 'a la línea 4', 13, GRIS)
-    c += t(450, 300, 'La Pico ejecuta una línea a la vez, de arriba hacia abajo, salvo que un ciclo la haga volver', 15, GRIS)
-    return svg(900, 318, c)
+    c += flecha(140, 40, 140, 170, VIO, 5) + t(100, 110, 'baja', 15, VIOP, 'bold')
+    c += t(760, 110, 'al final,', 15, NAR, 'bold') + t(760, 132, 'se detiene', 15, NAR, 'bold')
+    c += t(450, 220, 'La Pico ejecuta una línea a la vez, de arriba hacia abajo, una sola vez cada una', 15, GRIS)
+    return svg(900, 238, c)
 
 
 def dos_memorias():
@@ -202,11 +202,11 @@ def llamada():
 
 
 def retorno():
-    c = caja(30, 60, 190, 60, AMA, TXT) + mono(125, 97, '1000', 22, TXT) + t(125, 144, 'entra un dato', 14, GRIS)
+    c = caja(30, 60, 190, 60, AMA, TXT) + mono(125, 97, '1.5', 22, TXT) + t(125, 144, 'entra un dato', 14, GRIS)
     c += flecha(220, 90, 318, 90, TXT, 4)
     c += f'<rect x="320" y="30" width="260" height="120" rx="18" fill="{VIO}" stroke="{VIOP}" stroke-width="4"/>' + mono(450, 82, 'a_centimetros', 19, '#FFFFFF') + t(450, 116, 'calcula adentro', 14, '#D7C4FF')
-    c += flecha(580, 90, 678, 90, OK, 4) + caja(680, 60, 190, 60, '#FFFFFF', OK, 3) + mono(775, 97, '17.15', 22, TXT) + t(775, 144, 'return: sale un resultado', 14, OK, 'bold')
-    c += codigo(250, 190, ('d = a_centimetros(1000)',), 400, 17, 34)
+    c += flecha(580, 90, 678, 90, OK, 4) + caja(680, 60, 190, 60, '#FFFFFF', OK, 3) + mono(775, 97, '150.0', 22, TXT) + t(775, 144, 'return: sale un resultado', 14, OK, 'bold')
+    c += codigo(250, 190, ('largo = a_centimetros(1.5)',), 400, 17, 34)
     c += t(450, 268, 'El resultado vuelve al lugar de la llamada y ahí se puede guardar', 15, GRIS)
     return svg(900, 286, c)
 

@@ -2,29 +2,35 @@
 import ton
 import time
 
-CERCA = 20                     # cm: más cerca que esto, maniobra
-CONSIGNA = 40                  # empieza despacio
-GIRO_DER = 0.45                # tu número de la Misión 13
-DESCANSO_MS = 60               # el sensor descansa entre medidas
-MAX_FALLOS = 5                 # medidas inválidas seguidas antes de rendirse
+CERCA = 20          # cm
+CONSIGNA = 40
+GIRO_DER = 0.45     # tu 90° derecha
+DESCANSO_MS = 60
+MAX_FALLOS = 5
+DURACION_MS = 30000 # 30 s y se detiene
 
 estado = "MEDIR"
 fallos = 0
 
 try:
     ton.armar()
+    inicio = time.ticks_ms()
     while True:
-        if estado == "MEDIR":                  # SENTIR
+        pasado = time.ticks_diff(time.ticks_ms(), inicio)
+        if pasado > DURACION_MS:
+            break                    # se acabó el tiempo
+        if estado == "MEDIR":        # SENTIR
             time.sleep_ms(DESCANSO_MS)
             d = ton.distancia()
-            if d is None:                      # DECIDIR
+            if d is None:            # DECIDIR
                 estado = "SIN_MEDIDA"
-            elif d < CERCA:
-                estado = "MANIOBRA"
             else:
-                fallos = 0
-                estado = "AVANZAR"
-        elif estado == "AVANZAR":              # ACTUAR
+                fallos = 0           # midió bien
+                if d < CERCA:
+                    estado = "MANIOBRA"
+                else:
+                    estado = "AVANZAR"
+        elif estado == "AVANZAR":    # ACTUAR
             ton.avanzar(CONSIGNA)
             estado = "MEDIR"
         elif estado == "MANIOBRA":
@@ -42,12 +48,12 @@ try:
             ton.frenar()
             fallos = fallos + 1
             if fallos >= MAX_FALLOS:
-                break                          # se rinde
+                break                # se rinde
             estado = "MEDIR"
-
-    ton.apagar()                               # solo llega aquí si se rindió
-    for i in range(20):
-        ton.led.toggle()                       # aviso: no sé qué hay adelante
-        time.sleep(0.25)
+    ton.apagar()
+    if fallos >= MAX_FALLOS:
+        for i in range(20):
+            ton.led.toggle()         # aviso
+            time.sleep(0.25)
 finally:
     ton.apagar()

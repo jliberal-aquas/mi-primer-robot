@@ -2,8 +2,8 @@
 import ton
 import time
 
-GIRO_DER = 0.45                # tus números de la Misión 13
-VUELTA_IZQ = 1.8               # una vuelta entera, calibrada aparte
+GIRO_DER = 0.45     # tu 90° derecha
+VUELTA_IZQ = 1.8    # tu 360° izquierda
 
 baile = [
     (ton.avanzar, 1.0),
@@ -17,9 +17,9 @@ baile = [
 try:
     ton.armar()
     for movimiento, segundos in baile:
-        movimiento(50)         # ejecuta el paso
+        movimiento(50)      # ejecuta el paso
         time.sleep(segundos)
         ton.frenar()
-        time.sleep(0.2)        # pausa entre pasos
+        time.sleep(0.2)     # pausa entre pasos
 finally:
     ton.apagar()

@@ -2,23 +2,23 @@
 from machine import Pin, PWM
 import time
 
-dormir = Pin(14, Pin.OUT, value=0)            # SLP en 0: controlador dormido
-izq_1 = PWM(Pin(10), freq=1000, duty_u16=0)   # AIN1, parte apagado
-izq_2 = PWM(Pin(11), freq=1000, duty_u16=0)   # AIN2
-der_1 = PWM(Pin(12), freq=1000, duty_u16=0)   # BIN1
-der_2 = PWM(Pin(13), freq=1000, duty_u16=0)   # BIN2
+dormir = Pin(14, Pin.OUT, value=0)   # SLP: dormido
+izq_1 = PWM(Pin(10), freq=1000, duty_u16=0)
+izq_2 = PWM(Pin(11), freq=1000, duty_u16=0)
+der_1 = PWM(Pin(12), freq=1000, duty_u16=0)
+der_2 = PWM(Pin(13), freq=1000, duty_u16=0)
 todos = (izq_1, izq_2, der_1, der_2)
 
 try:
-    dormir.value(1)            # despierta al controlador
-    time.sleep_ms(2)           # tarda un instante en despertar
-    izq_1.duty_u16(26000)      # rueda izquierda, a poca fuerza
+    dormir.value(1)          # despierta
+    time.sleep_ms(2)         # tarda en despertar
+    izq_1.duty_u16(26000)    # izquierda, 40 %
     time.sleep(1)
     izq_1.duty_u16(0)
     time.sleep(1)
-    der_1.duty_u16(26000)      # rueda derecha
+    der_1.duty_u16(26000)    # derecha, 40 %
     time.sleep(1)
 finally:
+    dormir.value(0)          # primero, dormir
     for p in todos:
-        p.duty_u16(0)          # todas las entradas en 0
-    dormir.value(0)            # y el controlador, a dormir
+        p.duty_u16(0)        # después, entradas en 0

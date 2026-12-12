@@ -2,11 +2,11 @@
 from machine import Pin
 
 led = Pin("LED", Pin.OUT)
-distancia = 8                  # centímetros hasta la pared
+distancia = 8
 
-if distancia < 10:             # ¿está muy cerca?
-    led.on()                   # sí: aviso
+if distancia < 10:
+    led.on()
     print("¡Muy cerca!")
 else:
-    led.off()                  # no: tranquilo
+    led.off()
     print("Camino libre")

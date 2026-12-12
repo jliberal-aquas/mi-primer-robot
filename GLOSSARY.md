@@ -79,8 +79,16 @@ _Avoid_: velocidad (cuando se habla del número del programa)
 Tón ilustrado, con caja, brazos y antena. No es el prototipo: el robot que se construye es una placa de cartón con ruedas.
 
 **Lanzador**:
-El `main.py` fijo de Tón: si hay USB conectado no hace nada; si no, ejecuta `programa.py`.
-_Avoid_: programa principal, arranque
+`main.py` de dos líneas que solo importa `programa.py`; no autoriza movimiento: eso lo hace el botón de armado.
+_Avoid_: arranque automático
+
+**Botón de armado**:
+Pulsador en GP15 que autoriza el movimiento: `ton.armar()` no despierta al controlador hasta que se mantiene apretado 0,5 s.
+_Avoid_: botón de inicio, BOOTSEL
+
+**Marca de enseñanza**:
+Comentario `<!-- enseña: … -->` que fija el único lugar donde el libro enseña un concepto; nada puede usarlo antes.
+_Avoid_: prerrequisito implícito
 
 **Choque (en figuras)**:
 Texto o pieza de un SVG que toca o queda sin aire respecto de otro elemento; lo detecta `herramientas/revisar_svg.py`.

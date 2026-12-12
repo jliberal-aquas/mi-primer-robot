@@ -166,7 +166,7 @@ def pico_arriba():
     c += rot(20, 30, 270, 'Conector USB', 'por aquí entran energía y programas', 402, 72)
     c += rot(20, 150, 270, 'LED', 'la lucecita que vas a encender', 368, 136)
     c += rot(610, 150, 270, 'Botón BOOTSEL', 'se usa una vez, para instalar', 484, 195)
-    c += rot(610, 310, 270, 'El chip', 'aquí vive tu programa', 506, 352)
+    c += rot(610, 310, 270, 'El chip', 'aquí se ejecuta tu programa', 506, 352)
     c += rot(20, 400, 270, 'Pines (20 por lado)', 'aquí conectarás motores y sensores', 336, 442)
     c += t(450, 665, 'Dibujo de ayuda: no está a escala', 15, GRIS)
     return svg(900, 680, c)

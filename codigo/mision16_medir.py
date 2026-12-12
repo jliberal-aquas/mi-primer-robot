@@ -8,4 +8,4 @@ while True:
         print("Sin medida válida")
     else:
         print(round(d), "cm")
-    time.sleep(0.5)            # mucho más que los 60 ms de descanso
+    time.sleep(0.5)    # más que 60 ms

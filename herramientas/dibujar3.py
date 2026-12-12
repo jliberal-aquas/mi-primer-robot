@@ -13,7 +13,7 @@ F = 'font-family="Helvetica, Arial, sans-serif"'
 # ---------------------------------------------------------------- molde (unidades: milímetros)
 # Medidas ESTIMADAS a partir de las hojas de datos de las piezas; el prototipo debe confirmarlas.
 ANCHO, LARGO = 105, 165            # placa del chasis
-PEST_A, PEST_L = 60, 30            # pestaña de los 3 sensores de línea (paso ~20 mm)
+PEST_A, PEST_L = 60, 30            # pestaña de los 3 sensores de línea (paso ~15 mm)
 MOLDE_W, MOLDE_H = 196, 272
 
 
@@ -33,13 +33,13 @@ def molde_cuerpo(libro=False):
     zona = f'fill="none" stroke="{GRIS}" stroke-width="0.35" stroke-dasharray="1.2 1.2"'
     x0, y0 = 10, 52
     px = x0 + (ANCHO - PEST_A) / 2
-    c = tm(W / 2, 8, 'Molde del chasis de Tón · BORRADOR 0.2', 4.6, VIOP, 'bold')
+    c = tm(W / 2, 8, 'Molde del chasis de Tón · BORRADOR 0.3', 4.6, VIOP, 'bold')
     c += tm(W / 2, 14.5, 'Medidas estimadas: comprueba con tus piezas antes de cortar. Imprime al 100 %, sin «ajustar a la página».', 2.7, GRIS)
     # placa + pestaña (una sola pieza)
     c += (f'<path d="M{x0} {y0} L{px} {y0} L{px} {y0 - PEST_L} L{px + PEST_A} {y0 - PEST_L} L{px + PEST_A} {y0} L{x0 + ANCHO} {y0} '
           f'L{x0 + ANCHO} {y0 + LARGO} L{x0} {y0 + LARGO} Z" {corte}/>')
     c += f'<line x1="{px}" y1="{y0}" x2="{px + PEST_A}" y2="{y0}" {doblez}/>'
-    c += tm(px + PEST_A / 2, y0 - PEST_L + 9, 'Pestaña', 3, TXT, 'bold') + tm(px + PEST_A / 2, y0 - PEST_L + 15, '3 sensores, 20 mm entre centros', 2.4, GRIS) + tm(px + PEST_A / 2, y0 - 4, 'dobla hacia abajo', 2.4, VIO)
+    c += tm(px + PEST_A / 2, y0 - PEST_L + 9, 'Pestaña', 3, TXT, 'bold') + tm(px + PEST_A / 2, y0 - PEST_L + 15, '3 sensores, 15 mm entre centros', 2.4, GRIS) + tm(px + PEST_A / 2, y0 - 4, 'dobla hacia abajo', 2.4, VIO)
     c += tm(x0 + 6, y0 + 7, 'FRENTE', 3.4, VIOP, 'bold', 'start') + tm(x0 + 6, y0 + LARGO - 4, 'ATRÁS', 3.4, VIOP, 'bold', 'start')
     # zonas de pegado (cara de arriba)
     c += f'<rect x="{x0 + 11}" y="{y0 + 12}" width="83" height="55" rx="1.5" {zona}/>' + tm(x0 + ANCHO / 2, y0 + 38, 'Protoboard', 3.4, TXT, 'bold') + tm(x0 + ANCHO / 2, y0 + 43, 'encima', 2.6, GRIS)
@@ -61,6 +61,7 @@ def molde_cuerpo(libro=False):
     c += f'<rect x="{sx}" y="{sy}" width="56" height="72" {corte}/><line x1="{sx}" y1="{sy + 47}" x2="{sx + 56}" y2="{sy + 47}" {doblez}/>'
     c += tm(sx + 28, sy + 20, 'Soporte de los ojos', 3.2, TXT, 'bold') + tm(sx + 28, sy + 25, 'aquí va el sensor de distancia', 2.5, GRIS) + tm(sx + 28, sy + 44.5, 'dobla en ángulo recto', 2.4, VIO) + tm(sx + 28, sy + 61, 'base: se pega al frente', 2.5, GRIS)
     c += tm(sx + 28, sy + 77, '56 × 72 mm', 2.8, GRIS)
+    c += (f'<line x1="{sx + 14}" y1="{sy + 36}" x2="{sx + 42}" y2="{sy + 36}" stroke="{VIO}" stroke-width="0.5"/>' f'<polygon points="{sx + 42},{sy + 36 - 1.2} {sx + 42 + 3},{sy + 36} {sx + 42},{sy + 36 + 1.2}" fill="{VIO}"/><polygon points="{sx + 14},{sy + 36 - 1.2} {sx + 14 - 3},{sy + 36} {sx + 14},{sy + 36 + 1.2}" fill="{VIO}"/>') + tm(sx + 28, sy + 33, 'ondas en esta dirección', 2.3, VIO)
     # tira del patín
     tx, ty = (215, 45) if libro else (128, 135)
     c += f'<rect x="{tx}" y="{ty}" width="25" height="118" {corte}/>'
@@ -69,6 +70,7 @@ def molde_cuerpo(libro=False):
     c += tm(tx + 12.5, ty + 14, 'Patín', 3.2, TXT, 'bold') + tm(tx + 12.5, ty + 104, 'pega aquí', 2.5, GRIS)
     c += tm(tx + 30, ty + 20, 'Tira del patín', 3.2, TXT, 'bold', 'start') + tm(tx + 30, ty + 25.5, 'Dobla en las tres líneas,', 2.6, GRIS, 'normal', 'start') + tm(tx + 30, ty + 31, 'forma un triángulo y', 2.6, GRIS, 'normal', 'start') + tm(tx + 30, ty + 36.5, 'ciérralo con cinta.', 2.6, GRIS, 'normal', 'start')
     c += tm(tx + 30, ty + 44, '25 × 118 mm', 2.8, GRIS, 'normal', 'start')
+    c += (f'<line x1="{tx + 6}" y1="{ty + 44}" x2="{tx + 19}" y2="{ty + 44}" stroke="{VIO}" stroke-width="0.5"/>' f'<polygon points="{tx + 19},{ty + 44 - 1.2} {tx + 19 + 3},{ty + 44} {tx + 19},{ty + 44 + 1.2}" fill="{VIO}"/><polygon points="{tx + 6},{ty + 44 - 1.2} {tx + 6 - 3},{ty + 44} {tx + 6},{ty + 44 + 1.2}" fill="{VIO}"/>') + tm(tx + 12.5, ty + 40, 'ondas', 2.3, VIO)
     # leyenda y regla de control
     lx, ly = (135, 182) if libro else (10, 232)
     c += f'<line x1="{lx}" y1="{ly}" x2="{lx + 14}" y2="{ly}" stroke="{TXT}" stroke-width="0.6"/>' + tm(lx + 17, ly + 1, 'corta', 2.8, TXT, 'normal', 'start')

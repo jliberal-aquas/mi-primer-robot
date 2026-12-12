@@ -23,8 +23,11 @@ ARTE = Path(resto[0]).resolve().parent / 'arte' / 'gemini'
 POSES = [p for p in ('saluda', 'explica', 'piensa', 'duda', 'investiga', 'programa', 'mide', 'construye') if (ARTE / f'globo-{p}.png').exists()]
 
 # término del glosario -> misiones donde su sentido es el del glosario
-POLISEMIA = {'método': {5}, 'estado': {17}, 'serie': {4}, 'escala': {8}, 'índice': {15}, 'tierra': {10},
-             'eco': {16}, 'protocolo': {4}, 'objeto': {5}, 'módulo': {5, 12}, 'consigna': {12},
+POLISEMIA = {'método': {5}, 'estado': {7, 17}, 'serie': {4}, 'escala': {8}, 'índice': {7}, 'tierra': {10},
+             'eco': {16}, 'protocolo': {4}, 'objeto': {5}, 'módulo': {5, 7, 12}, 'consigna': {12},
+             'lista': {7}, 'argumento': {4, 5}, 'expresión': {4}, 'comparación': {5}, 'alcance': {7}, 'pliegue': {8},
+             'flauta': {8}, 'excepción': {7}, 'amplitud': {16}, 'sesgo': {16}, 'dispersión': {16}, 'constructor': {5},
+             'atributo': {5}, 'algoritmo': {4}, 'bit': {4}, 'rigidez': {8},
              'frecuencia': {14, 16}, 'resistencia': {2}, 'par': {3}, 'tracción': {9}, 'umbral': {18}, 'armar': {12}, 'conductor': {2}}
 ALTO_MAX_SERIE = 560.0   # pt: un bloque anotado más bajo que esto no se parte entre páginas
 CSS_EXTRA = '<style>.toc.general li{{font-size:10pt;line-height:12pt;padding:1.2pt 0 .8pt}}.toc.general li.t-acto{{font-size:11.5pt;line-height:14pt;padding-top:4pt}}.tres-col{{column-count:2;column-gap:18pt}}.cod-serie.entero,.cod-grupo{{break-inside:avoid;page-break-inside:avoid}}</style>'   # CAB pasa por str.format
@@ -68,6 +71,8 @@ def construir(*a, **k):
     finally:
         maqueta.GLOS = todos
     c['html'] = series_enteras(c['html'])
+    # el índice de la misión lista lo que se enseña; los ejercicios «Tu turno» van en el cuerpo, no en el índice
+    c['html'] = re.sub(r'<li><a href="#[^"]+"><span>Tu turno:[^<]*</span></a></li>', '', c['html'])
     return c
 
 
