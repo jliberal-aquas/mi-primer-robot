@@ -30,7 +30,7 @@ POLISEMIA = {'método': {5}, 'estado': {7, 17}, 'serie': {4}, 'escala': {8}, 'í
              'atributo': {5}, 'algoritmo': {4}, 'bit': {4}, 'rigidez': {8},
              'frecuencia': {14, 16}, 'resistencia': {2}, 'par': {3}, 'tracción': {9}, 'umbral': {18}, 'armar': {12}, 'conductor': {2}}
 ALTO_MAX_SERIE = 560.0   # pt: un bloque anotado más bajo que esto no se parte entre páginas
-CSS_EXTRA = '<style>.toc.general li{{font-size:10pt;line-height:12pt;padding:1.2pt 0 .8pt}}.toc.general li.t-acto{{font-size:11.5pt;line-height:14pt;padding-top:4pt}}.tres-col{{column-count:2;column-gap:18pt}}.cod-serie.entero,.cod-grupo{{break-inside:avoid;page-break-inside:avoid}}</style>'   # CAB pasa por str.format
+CSS_EXTRA = '<style>.tres-col{{column-count:2;column-gap:18pt}}</style>'   # CAB pasa por str.format
 
 
 class TonQueCambia(str):
@@ -70,7 +70,7 @@ def construir(*a, **k):
         c = construir_original(*a, **k)
     finally:
         maqueta.GLOS = todos
-    c['html'] = series_enteras(c['html'])
+    c['html'] = techbook.retocar_capitulo(series_enteras(c['html']))
     # el índice de la misión lista lo que se enseña; los ejercicios «Tu turno» van en el cuerpo, no en el índice
     c['html'] = re.sub(r'<li><a href="#[^"]+"><span>Tu turno:[^<]*</span></a></li>', '', c['html'])
     return c
@@ -80,6 +80,9 @@ if POSES:
     maqueta.TIZA = TonQueCambia('')
 maqueta.construir = construir
 L.CAB = L.CAB.replace('</head>', CSS_EXTRA + '</head>')
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import techbook
+techbook.instalar(maqueta, L, Path(resto[0]).resolve().parent / 'salida')
 
 if __name__ == '__main__':
     from weasyprint import HTML
@@ -118,6 +121,19 @@ if __name__ == '__main__':
     else:
         print('AVISO: quedaron anclas desplazadas después de 6 composiciones', flush=True)
     (OUT / 'libro.html').write_text(src, encoding='utf-8')
+    # cajas de las figuras en cada página (pt), para el control de página: el interior de una figura lo controla revisar_svg.py
+    import json
+    cajas = []
+    for kk, p in enumerate(doc.pages):
+        def bajar(caja):
+            for h in getattr(caja, 'children', []) or []:
+                if getattr(h, 'element_tag', '') in ('figure', 'img'):
+                    x, y = h.border_box_x(), h.border_box_y()
+                    cajas.append([kk + 1, x * .75, y * .75, (x + h.border_width()) * .75, (y + h.border_height()) * .75])
+                else:
+                    bajar(h)
+        bajar(p._page_box)
+    (OUT / 'figuras.json').write_text(json.dumps(cajas))
     destino = OUT / CFG.get('nombre_pdf', 'libro.pdf'); doc.write_pdf(str(destino))
     malas = [(c['parte'], c['num'], kk + 1, h) for c in caps for kk, h in enumerate(c['huecos'][:-1]) if h > maqueta.TOPE]
     print(f'{destino} · {len(doc.pages)} páginas · peor hueco interior {max(h for c in caps for h in c["huecos"][:-1]):.1%} · páginas sobre el tope: {malas}')

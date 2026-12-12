@@ -15,7 +15,7 @@ def codigo(x, y, lineas, w=360, tam=16, alto=30, resalta=None, fondo=LILA):
     s = f'<rect x="{x}" y="{y}" width="{w}" height="{len(lineas) * alto + 20}" rx="10" fill="{fondo}" stroke="{VIO}" stroke-width="2.5"/>'
     for i, l in enumerate(lineas):
         yy = y + 32 + i * alto
-        if resalta is not None and i == resalta: s += f'<rect x="{x + 6}" y="{yy - 20}" width="{w - 12}" height="{alto - 2}" rx="5" fill="{AMA}"/>'
+        if resalta is not None and i == resalta: s += f'<rect x="{x + 4}" y="{yy - alto * 0.62:.1f}" width="{w - 8}" height="{alto}" rx="5" fill="{AMA}"/>'
         sangria = len(l) - len(l.lstrip(' '))
         s += f'<text x="{x + 16 + sangria * tam * 0.6:.0f}" y="{yy}" font-size="{tam}" fill="{TXT}" font-weight="bold" font-family="Courier, monospace">{l.lstrip(" ")}</text>'
     return s
@@ -25,18 +25,17 @@ def codigo(x, y, lineas, w=360, tam=16, alto=30, resalta=None, fondo=LILA):
 def receta():
     c = caja(20, 14, 420, 290, '#FFFFFF', NAR, 3) + t(230, 46, 'Una receta', 19, NAR, 'bold')
     for i, l in enumerate(('Mezcla harina, leche y un huevo', 'Calienta la sartén', 'Repite 6 veces: vierte y da vuelta', 'Si se quema, baja el fuego')):
-        c += f'<circle cx="54" cy="{92 + i * 52}" r="16" fill="{NAR}"/>' + t(54, 98 + i * 52, str(i + 1), 17, '#FFFFFF', 'bold') + t(82, 98 + i * 52, l, 16, TXT, 'normal', 'start')
+        c += f'<circle cx="56" cy="{92 + i * 52}" r="20" fill="{NAR}"/>' + t(56, 98 + i * 52, str(i + 1), 16, '#FFFFFF', 'bold') + t(90, 98 + i * 52, l, 16, TXT, 'normal', 'start')
     c += caja(460, 14, 420, 290, '#FFFFFF', VIO, 3) + t(670, 46, 'Un algoritmo para Tón', 19, VIO, 'bold')
     for i, l in enumerate(('Enciende la luz', 'Espera medio segundo', 'Repite 6 veces: parpadea', 'Si la pared está cerca, frena')):
-        c += f'<circle cx="494" cy="{92 + i * 52}" r="16" fill="{VIO}"/>' + t(494, 98 + i * 52, str(i + 1), 17, '#FFFFFF', 'bold') + t(522, 98 + i * 52, l, 16, TXT, 'normal', 'start')
-    c += t(450, 330, 'Los dos son pasos exactos, en orden, con repeticiones y decisiones', 15, GRIS)
-    return svg(900, 348, c)
+        c += f'<circle cx="496" cy="{92 + i * 52}" r="20" fill="{VIO}"/>' + t(496, 98 + i * 52, str(i + 1), 16, '#FFFFFF', 'bold') + t(530, 98 + i * 52, l, 16, TXT, 'normal', 'start')
+    return svg(900, 318, c)
 
 
 def traductor():
     c = caja(20, 60, 250, 150, LILA) + t(145, 92, 'Tú escribes', 17, VIOP, 'bold') + mono(145, 140, 'print("Hola")', 20, TXT) + t(145, 184, 'Python: casi palabras', 14, GRIS)
     c += flecha(270, 135, 322, 135, VIO, 5)
-    c += caja(325, 40, 250, 190, AMA, TXT, 3) + t(450, 76, 'MicroPython', 18, TXT, 'bold') + t(450, 112, '1. compila a bytecode', 15, TXT) + t(450, 140, '2. su máquina virtual', 15, TXT) + t(450, 162, 'ejecuta cada', 15, TXT) + t(450, 184, 'instrucción', 15, TXT)
+    c += caja(325, 40, 250, 190, AMA, TXT, 3) + t(450, 76, 'MicroPython', 18, TXT, 'bold') + t(450, 112, '1. compila a bytecode', 15, TXT) + t(450, 146, '2. su máquina virtual', 15, TXT) + t(450, 166, 'ejecuta cada', 15, TXT) + t(450, 186, 'instrucción', 15, TXT)
     c += flecha(575, 135, 627, 135, VIO, 5)
     c += caja(630, 60, 250, 150, '#22242C', TXT, 3) + t(755, 92, 'El chip entiende', 17, '#FFFFFF', 'bold') + mono(755, 132, '1011 0010', 18, AMA) + mono(755, 158, '0100 1101', 18, AMA) + t(755, 190, 'solo unos y ceros', 14, '#DADBE3')
     c += t(450, 264, 'Dibujo simplificado: los números del chip son solo un ejemplo', 15, GRIS)
@@ -46,14 +45,15 @@ def traductor():
 def repl():
     import math
     c = ''
-    nod = (('1. Lee', 'lo que escribiste', 450, 70), ('2. Calcula', 'ejecuta la orden', 700, 250), ('3. Responde', 'escribe el resultado', 200, 250))
+    nod = (('1. Lee', 'lo que escribiste', 450, 92), ('2. Calcula', 'ejecuta la orden', 730, 300), ('3. Responde', 'escribe el resultado', 170, 300))
     for a, b, x, y in nod:
-        c += f'<circle cx="{x}" cy="{y}" r="74" fill="{LILA}" stroke="{VIO}" stroke-width="4"/>' + t(x, y - 2, a, 20, VIOP, 'bold') + t(x, y + 24, b, 14, GRIS)
-    c += flecha(518, 110, 646, 198, VIO, 5) + flecha(624, 262, 278, 262, VIO, 5) + flecha(252, 196, 388, 112, VIO, 5)
-    c += codigo(350, 148, ('&gt;&gt;&gt; 2 + 2', '4', '&gt;&gt;&gt;'), 200, 16, 26, None, '#FFFFFF')
-    c += t(450, 348, 'La consola repite estos tres pasos cada vez que aprietas Enter', 15, GRIS)
-    return svg(900, 384, f'<g transform="translate(0 18)">{c}</g>')
-
+        c += f'<circle cx="{x}" cy="{y}" r="86" fill="{LILA}" stroke="{VIO}" stroke-width="4"/>' + t(x, y - 4, a, 19, VIOP, 'bold') + t(x, y + 20, b, 14.5, GRIS)
+    P = [(x, y) for _, _, x, y in nod]
+    for i in range(3):
+        (ax, ay), (bx, by) = P[i], P[(i + 1) % 3]; L = math.hypot(bx - ax, by - ay); ux, uy = (bx - ax) / L, (by - ay) / L
+        c += flecha(ax + 96 * ux, ay + 96 * uy, bx - 96 * ux, by - 96 * uy, VIO, 5)
+    c += codigo(360, 330, ('&gt;&gt;&gt; 2 + 2', '4', '&gt;&gt;&gt;'), 180, 16, 26, None, '#FFFFFF')
+    return svg(900, 462, f'<g transform="translate(0 4)">{c}</g>')
 
 def capas():
     filas = (('Tu programa', 'lo que tú escribes: main.py', VIO, '#FFFFFF'), ('MicroPython', 'compila y ejecuta: lo instalas una vez', AMA, TXT), ('El chip', 'millones de interruptores', '#22242C', '#FFFFFF'), ('Los pines', 'luces, motores y sensores', VERDE, '#FFFFFF'))
@@ -71,10 +71,10 @@ def pin_salida():
     def caso(x, orden, volt, on):
         s = caja(x, 14, 420, 280, '#FFFFFF', OK if on else GRIS, 3) + mono(x + 210, 48, orden, 20, VIOP)
         s += f'<rect x="{x + 40}" y="80" width="130" height="150" rx="8" fill="#22242C"/>' + t(x + 105, 106, 'dentro del chip', 12, '#DADBE3')
-        s += t(x + 62, 140, '3,3 V', 14, AMA, 'bold', 'start') + t(x + 62, 212, '0 V', 14, '#DADBE3', 'bold', 'start')
+        s += t(x + 52, 140, '3,3 V', 14.5, AMA, 'bold', 'start') + t(x + 52, 212, '0 V', 14.5, '#DADBE3', 'bold', 'start')
         ya = 135 if on else 207
-        s += f'<line x1="{x + 110}" y1="{ya}" x2="{x + 160}" y2="172" stroke="{AMA}" stroke-width="5" stroke-linecap="round"/><circle cx="{x + 110}" cy="135" r="6" fill="#FFFFFF"/><circle cx="{x + 110}" cy="207" r="6" fill="#FFFFFF"/><circle cx="{x + 160}" cy="172" r="6" fill="#FFFFFF"/>'
-        s += f'<line x1="{x + 166}" y1="172" x2="{x + 290}" y2="172" stroke="{TXT}" stroke-width="4"/>' + t(x + 228, 162, 'pin', 13, GRIS)
+        s += f'<line x1="{x + 118}" y1="{ya}" x2="{x + 160}" y2="172" stroke="{AMA}" stroke-width="5" stroke-linecap="round"/><circle cx="{x + 118}" cy="135" r="6" fill="#FFFFFF"/><circle cx="{x + 118}" cy="207" r="6" fill="#FFFFFF"/><circle cx="{x + 160}" cy="172" r="6" fill="#FFFFFF"/>'
+        s += f'<line x1="{x + 166}" y1="172" x2="{x + 290}" y2="172" stroke="{TXT}" stroke-width="4"/>' + t(x + 228, 154, 'pin', 14.5, GRIS)
         s += f'<circle cx="{x + 320}" cy="172" r="30" fill="{AMA if on else "#E5E5EA"}" stroke="{TXT}" stroke-width="3"/>'
         if on: s += ''.join(f'<line x1="{x + 320 + dx}" y1="{172 + dy}" x2="{x + 320 + dx * 1.5}" y2="{172 + dy * 1.5}" stroke="{AMA}" stroke-width="4" stroke-linecap="round"/>' for dx, dy in ((-30, -24), (0, -40), (30, -24)))
         return s + t(x + 210, 270, volt, 15, GRIS)
@@ -89,7 +89,7 @@ def anatomia_linea():
         if a:
             cx = x + w / 2
             c += f'<line x1="{x}" y1="112" x2="{x + w}" y2="112" stroke="{col}" stroke-width="4"/><line x1="{cx}" y1="112" x2="{cx}" y2="150" stroke="{col}" stroke-width="3"/>'
-            c += t(cx, 174, a, 16, col, 'bold') + t(cx, 196, b, 13, GRIS)
+            c += t(cx, 174, a, 16, col, 'bold') + t(cx, 199, b, 14.5, GRIS)
     c += t(450, 240, 'Se lee: «guarda en led un pin, el de la luz, usado como salida»', 16, VIOP, 'bold')
     return svg(900, 260, c)
 
@@ -97,26 +97,28 @@ def anatomia_linea():
 def objeto_metodo():
     c = (f'<text x="60" y="100" font-size="56" font-weight="bold" font-family="Courier, monospace">'
          f'<tspan fill="{VIO}">led</tspan><tspan fill="{MAL}">.</tspan><tspan fill="{OK}">on</tspan><tspan fill="{GRIS}">()</tspan></text>')
-    c += t(110, 140, 'el objeto', 16, VIO, 'bold') + t(110, 162, '¿a quién?', 13, GRIS) + t(228, 140, 'el método', 16, OK, 'bold') + t(228, 162, '¿qué cosa?', 13, GRIS)
-    c += t(178, 200, 'el punto: «haz»', 14, MAL, 'bold') + t(330, 200, 'paréntesis', 14, GRIS, 'bold') + t(330, 220, '«¡ahora!»', 13, GRIS)
-    c += f'<line x1="178" y1="118" x2="178" y2="184" stroke="{MAL}" stroke-width="2" stroke-dasharray="4 4"/><line x1="298" y1="118" x2="320" y2="184" stroke="{GRIS}" stroke-width="2" stroke-dasharray="4 4"/>'
-    c += f'<rect x="520" y="20" width="340" height="240" rx="26" fill="#3A3D4A" stroke="{TXT}" stroke-width="3"/>' + t(690, 56, 'led es como un control remoto', 15, '#FFFFFF', 'bold')
+    # cuatro rótulos en fila bajo la línea, cada uno unido por una guía vertical a su parte
+    for x0, xr, a, b, col in ((60, 66, 'el objeto', '¿a quién?', VIO), (162, 176, 'el punto', '«haz»', MAL), (196, 252, 'el método', '¿qué cosa?', OK), (264, 380, 'paréntesis', '«¡ahora!»', GRIS)):
+        c += f'<line x1="{x0 + 12}" y1="116" x2="{xr}" y2="150" stroke="{col}" stroke-width="2" stroke-dasharray="4 4"/>' if False else ''
+    c += f'<line x1="102" y1="126" x2="102" y2="152" stroke="{VIO}" stroke-width="2"/>' + t(102, 174, 'el objeto', 15, VIO, 'bold') + t(102, 195, '¿a quién?', 14.5, GRIS)
+    c += f'<line x1="178" y1="126" x2="178" y2="214" stroke="{MAL}" stroke-width="2"/>' + t(178, 238, 'el punto: «haz»', 15, MAL, 'bold')
+    c += f'<line x1="246" y1="126" x2="246" y2="152" stroke="{OK}" stroke-width="2"/>' + t(250, 174, 'el método', 15, OK, 'bold') + t(250, 195, '¿qué cosa?', 14.5, GRIS)
+    c += f'<line x1="330" y1="126" x2="372" y2="152" stroke="{GRIS}" stroke-width="2"/>' + t(400, 174, 'paréntesis', 15, GRIS, 'bold') + t(400, 195, '«¡ahora!»', 14.5, GRIS)
+    c += f'<rect x="500" y="20" width="380" height="250" rx="26" fill="#3A3D4A" stroke="{TXT}" stroke-width="3"/>' + t(690, 58, 'led es como un control remoto', 15, '#FFFFFF', 'bold')
     for i, (b, nota) in enumerate((('on()', 'encender'), ('off()', 'apagar'), ('toggle()', 'cambiar'), ('value(1)', 'poner en 1'))):
-        x = 548 + (i % 2) * 156; y = 80 + (i // 2) * 84
-        c += f'<rect x="{x}" y="{y}" width="130" height="58" rx="14" fill="{AMA}" stroke="{TXT}" stroke-width="2.5"/>' + mono(x + 65, y + 28, b, 16, TXT) + t(x + 65, y + 48, nota, 12, TXT)
-    c += t(450, 290, 'Cada botón del control es un método: una acción que ese objeto sabe hacer', 15, GRIS)
-    return svg(900, 308, c)
+        x = 526 + (i % 2) * 170; y = 80 + (i // 2) * 90
+        c += f'<rect x="{x}" y="{y}" width="158" height="74" rx="14" fill="{AMA}" stroke="{TXT}" stroke-width="2.5"/>' + mono(x + 79, y + 31, b, 16, TXT) + t(x + 79, y + 54, nota, 14.5, TXT)
+    return svg(900, 290, c)
 
 
 def secuencial():
     L = ('nombre = "Tón"', 'print("Hola,", nombre)', 'print("Dos más dos es", 2 + 2)', 'print("Chao")')
-    c = codigo(240, 20, L, 440, 17, 40)
+    c = codigo(250, 20, L, 440, 17, 44)
     for i in range(4):
-        c += f'<circle cx="210" cy="{46 + i * 40}" r="15" fill="{VIO}"/>' + t(210, 52 + i * 40, str(i + 1), 15, '#FFFFFF', 'bold')
-    c += flecha(140, 40, 140, 170, VIO, 5) + t(100, 110, 'baja', 15, VIOP, 'bold')
-    c += t(760, 110, 'al final,', 15, NAR, 'bold') + t(760, 132, 'se detiene', 15, NAR, 'bold')
-    c += t(450, 220, 'La Pico ejecuta una línea a la vez, de arriba hacia abajo, una sola vez cada una', 15, GRIS)
-    return svg(900, 238, c)
+        c += f'<circle cx="212" cy="{46 + i * 44}" r="19" fill="{VIO}"/>' + t(212, 52 + i * 44, str(i + 1), 15, '#FFFFFF', 'bold')
+    c += flecha(140, 40, 140, 186, VIO, 5) + t(96, 118, 'baja', 15, VIOP, 'bold')
+    c += t(770, 112, 'al final,', 15, NAR, 'bold') + t(770, 134, 'se detiene', 15, NAR, 'bold')
+    return svg(900, 222, c)
 
 
 def dos_memorias():
@@ -135,13 +137,12 @@ def dos_memorias():
 # ---------------------------------------------------------------- Misión 6
 def asignacion():
     c = f'<rect x="150" y="16" width="600" height="70" rx="12" fill="{LILA}" stroke="{VIO}" stroke-width="3"/><text x="450" y="64" font-size="34" fill="{TXT}" font-weight="bold" font-family="Courier, monospace" text-anchor="middle">veces = veces + 1</text>'
-    pasos = (('1', 'Mira la derecha', 'veces vale 3', 150), ('2', 'Calcula', '3 + 1 = 4', 380), ('3', 'Guarda', 'veces ahora vale 4', 610))
+    c += flecha(640, 102, 300, 102, MAL, 4) + t(470, 134, 'el signo = trabaja de derecha a izquierda', 15, MAL, 'bold')
+    pasos = (('1', 'Mira la derecha', 'veces vale 3', 20), ('2', 'Calcula', '3 + 1 = 4', 315), ('3', 'Guarda', 'veces ahora vale 4', 610))
     for n, a, b, x in pasos:
-        c += caja(x, 120, 200, 110, '#FFFFFF') + f'<circle cx="{x + 30}" cy="150" r="17" fill="{VIO}"/>' + t(x + 30, 157, n, 18, '#FFFFFF', 'bold') + t(x + 115, 156, a, 15, VIOP, 'bold') + mono(x + 100, 200, b, 16, TXT)
-    c += flecha(350, 175, 378, 175, VIO, 4) + flecha(580, 175, 608, 175, VIO, 4)
-    c += flecha(640, 92, 300, 92, MAL, 4) + t(470, 110, 'el signo = trabaja de derecha a izquierda', 14, MAL, 'bold')
-    c += t(450, 262, 'No es una igualdad de matemáticas: es una orden de guardar', 15, GRIS)
-    return svg(900, 280, c)
+        c += caja(x, 160, 270, 120, '#FFFFFF') + f'<circle cx="{x + 40}" cy="{196}" r="20" fill="{VIO}"/>' + t(x + 40, 202, n, 16, '#FFFFFF', 'bold') + t(x + 76, 202, a, 15, VIOP, 'bold', 'start') + mono(x + 135, 254, b, 16, TXT)
+    c += flecha(290, 220, 313, 220, VIO, 4) + flecha(585, 220, 608, 220, VIO, 4)
+    return svg(900, 300, c)
 
 
 def tipos():
@@ -163,7 +164,7 @@ def traza():
     for r, (a, b, s_) in enumerate(filas):
         y = 60 + r * 44
         c += f'<rect x="460" y="{y}" width="420" height="44" fill="{LILA if r % 2 == 0 else "#FFFFFF"}" stroke="{VIO}" stroke-width="1.5"/>' + t(510, y + 28, a, 16, TXT) + mono(610, y + 28, b, 17, TXT) + mono(770, y + 28, s_, 15, TXT)
-    c += t(220, 170, 'Sigue el programa con el dedo', 16, VIOP, 'bold') + t(220, 194, 'y anota cada valor: eso es', 14, GRIS) + t(220, 214, 'una tabla de seguimiento', 14, GRIS)
+    c += t(220, 172, 'Sigue el programa con el dedo', 16, VIOP, 'bold') + t(220, 198, 'y anota cada valor: eso es', 14.5, GRIS) + t(220, 220, 'una tabla de seguimiento', 14.5, GRIS)
     return svg(900, 256, c)
 
 
@@ -171,13 +172,12 @@ def bloques():
     L = (('while True:', 0), ('    for i in range(3):', 1), ('        led.on()', 2), ('        time.sleep(0.2)', 2), ('        led.off()', 2), ('        time.sleep(0.2)', 2), ('    time.sleep(2)', 1), ('print("nunca llega aquí")', 0))
     col = ('#FFFFFF', '#E3D8FA', '#C9B6F2'); c = ''
     for i, (l, n) in enumerate(L):
-        y = 20 + i * 38
-        c += f'<rect x="{60 + n * 56}" y="{y}" width="{520 - n * 56}" height="38" fill="{col[n]}" stroke="{VIO}" stroke-width="1.5"/>'
-        c += f'<text x="{76 + n * 56}" y="{y + 26}" font-size="16" fill="{TXT}" font-weight="bold" font-family="Courier, monospace">{l.strip()}</text>'
-    for n, (a, b, y) in enumerate((('Sin sangría', 'fuera de todo', 40), ('Una sangría', 'dentro del while', 96), ('Dos sangrías', 'dentro del for', 172))):
-        c += f'<rect x="620" y="{y - 22}" width="26" height="26" rx="5" fill="{col[n]}" stroke="{VIO}" stroke-width="2"/>' + t(660, y - 4, a, 16, VIOP, 'bold', 'start') + t(660, y + 16, b, 13, GRIS, 'normal', 'start')
-    c += t(450, 350, 'La sangría dibuja cajas dentro de cajas: cada una dice qué se repite', 15, GRIS)
-    return svg(900, 368, c)
+        y = 20 + i * 44
+        c += f'<rect x="{40 + n * 56}" y="{y}" width="{540 - n * 56}" height="44" fill="{col[n]}" stroke="{VIO}" stroke-width="1.5"/>'
+        c += f'<text x="{56 + n * 56}" y="{y + 28}" font-size="16" fill="{TXT}" font-weight="bold" font-family="Courier, monospace">{l.strip()}</text>'
+    for n, (a, b, y) in enumerate((('Sin sangría', 'fuera de todo', 46), ('Una sangría', 'dentro del while', 116), ('Dos sangrías', 'dentro del for', 196))):
+        c += f'<rect x="620" y="{y - 22}" width="26" height="26" rx="5" fill="{col[n]}" stroke="{VIO}" stroke-width="2"/>' + t(662, y - 4, a, 16, VIOP, 'bold', 'start') + t(662, y + 18, b, 14.5, GRIS, 'normal', 'start')
+    return svg(900, 392, c)
 
 
 # ---------------------------------------------------------------- Misión 7
@@ -193,12 +193,11 @@ def and_or():
 
 
 def llamada():
-    c = codigo(20, 20, ('def saludar():', '    print("Hola")', '    print("Soy Tón")'), 330, 16, 34, None, '#FFFFFF') + t(185, 162, 'La función: se define una vez', 14, GRIS)
-    c += codigo(540, 20, ('print("Empiezo")', 'saludar()', 'print("Sigo")', 'saludar()', 'print("Fin")'), 340, 16, 34, 1) + t(710, 230, 'El programa principal', 14, GRIS)
-    c += f'<path d="M540 80 C460 80 430 50 354 50" fill="none" stroke="{VIO}" stroke-width="4"/>' + flecha(380, 51, 352, 50, VIO, 4) + t(446, 46, '1. salta', 14, VIOP, 'bold')
-    c += f'<path d="M350 110 C430 110 460 118 540 118" fill="none" stroke="{NAR}" stroke-width="4"/>' + flecha(514, 118, 540, 118, NAR, 4) + t(446, 138, '2. vuelve', 14, NAR, 'bold')
-    c += t(450, 264, 'Llamar a una función es saltar a sus líneas y volver al punto exacto donde estabas', 15, GRIS)
-    return svg(900, 282, c)
+    c = codigo(20, 20, ('def saludar():', '    print("Hola")', '    print("Soy Tón")'), 330, 16, 38, None, '#FFFFFF') + t(185, 182, 'La función: se define una vez', 14.5, GRIS)
+    c += codigo(540, 20, ('print("Empiezo")', 'saludar()', 'print("Sigo")', 'saludar()', 'print("Fin")'), 340, 16, 38, 1) + t(710, 256, 'El programa principal', 14.5, GRIS)
+    c += f'<path d="M540 90 C470 90 430 60 354 60" fill="none" stroke="{VIO}" stroke-width="4"/>' + flecha(380, 61, 352, 60, VIO, 4) + t(446, 40, '1. salta', 15, VIOP, 'bold')
+    c += f'<path d="M350 128 C430 128 460 136 540 136" fill="none" stroke="{NAR}" stroke-width="4"/>' + flecha(514, 136, 540, 136, NAR, 4) + t(446, 164, '2. vuelve', 15, NAR, 'bold')
+    return svg(900, 276, c)
 
 
 def retorno():
@@ -225,7 +224,7 @@ def serie():
 
 
 SALIDAS = {'serie-bits': serie(), 'receta-programa': receta(), 'traductor': traductor(), 'repl': repl(), 'capas': capas(), 'pin-salida': pin_salida(), 'anatomia-linea': anatomia_linea(), 'objeto-metodo': objeto_metodo(),
-           'secuencial': secuencial(), 'dos-memorias': dos_memorias(), 'asignacion': asignacion(), 'tipos': tipos(), 'traza-for': traza(), 'bloques': bloques(), 'and-or': and_or(), 'llamada': llamada(), 'retorno': retorno()}
+           'secuencial': secuencial(), 'dos-memorias': dos_memorias(), 'asignacion': asignacion(), 'traza-for': traza(), 'bloques': bloques(), 'and-or': and_or(), 'llamada': llamada(), 'retorno': retorno()}
 for nombre, contenido in SALIDAS.items():
     p = RAIZ / 'parte2' / 'diagramas' / f'{nombre}.svg'; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(contenido, encoding='utf-8')
 print(len(SALIDAS), 'archivos')

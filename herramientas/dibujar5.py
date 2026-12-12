@@ -17,12 +17,12 @@ def electrones():
         s += f'<rect x="60" y="{y}" width="780" height="84" rx="42" fill="{ROJO}" opacity="0.9"/><rect x="60" y="{y + 16}" width="780" height="52" fill="{COBRE}"/>'
         for i in range(13):
             x = 96 + i * 58 + (12 if mueve and i % 2 else 0); yy = y + 30 + (i % 3) * 12
-            s += f'<circle cx="{x}" cy="{yy}" r="11" fill="{AMA}" stroke="{TXT}" stroke-width="2"/>' + t(x, yy + 4, '−', 12, TXT, 'bold')
+            s += f'<circle cx="{x}" cy="{yy}" r="11" fill="{AMA}" stroke="{TXT}" stroke-width="2"/>' + f'<line x1="{x - 5}" y1="{yy}" x2="{x + 5}" y2="{yy}" stroke="{TXT}" stroke-width="2.5" stroke-linecap="round"/>'
             if mueve: s += flecha(x + 15, yy, x + 36, yy, TXT, 2)
         return s + t(450, y + 112, nota, 15, GRIS)
     c = cable(46, 'Cable sin conectar', 'Los electrones están ahí, pero cada uno se mueve por su lado', False)
     c += cable(222, 'Cable en un circuito cerrado', 'La pila los empuja a todos hacia el mismo lado: eso es la corriente', True)
-    c += t(110, 34, 'funda de plástico', 13, ROJO, 'bold') + t(790, 34, 'metal', 13, '#8A4A1C', 'bold')
+    c += t(110, 30, 'funda de plástico', 14.5, ROJO, 'bold') + t(790, 34, 'metal', 13, '#8A4A1C', 'bold')
     return svg(900, 352, c)
 
 
@@ -39,14 +39,14 @@ def bolitas():
 
 def conductores():
     def col(x, titulo, color, items, ok):
-        s = caja(x, 14, 420, 300, '#FFFFFF', color, 3) + t(x + 210, 48, titulo, 19, color, 'bold')
+        s = caja(x, 14, 420, 316, '#FFFFFF', color, 3) + t(x + 210, 48, titulo, 19, color, 'bold')
         for i, (nombre, nota) in enumerate(items):
-            y = 84 + i * 56
-            s += marca(ok, x + 40, y) + t(x + 70, y + 2, nombre, 17, TXT, 'bold', 'start') + t(x + 70, y + 22, nota, 13, GRIS, 'normal', 'start')
+            y = 84 + i * 60
+            s += marca(ok, x + 40, y) + t(x + 70, y + 2, nombre, 17, TXT, 'bold', 'start') + t(x + 70, y + 26, nota, 14.5, GRIS, 'normal', 'start')
         return s
     c = col(20, 'Conductores: dejan pasar', '#1E9E5A', (('Cobre', 'el interior de los cables'), ('Aluminio', 'papel de cocina, latas'), ('Hierro y acero', 'clips, tornillos, tijeras'), ('Grafito', 'la mina de un lápiz')), True)
     c += col(460, 'Aislantes: no dejan pasar', '#D43D3D', (('Plástico', 'la funda de los cables'), ('Cartón y papel secos', 'el cuerpo de Tón'), ('Goma', 'elásticos, borradores'), ('Madera seca y vidrio', 'la mesa, una ventana')), False)
-    return svg(900, 330, c)
+    return svg(900, 344, c)
 
 
 def estanques():
@@ -56,7 +56,7 @@ def estanques():
         s += f'<rect x="{x + 150}" y="{base - 22}" width="90" height="16" fill="{AGUA}" stroke="{TXT}" stroke-width="2.5"/>'
         largo = alto * 0.8
         s += f'<path d="M{x + 240} {base - 14} Q{x + 240 + largo * .6} {base - 14} {x + 240 + largo} {base - 8}" fill="none" stroke="{AGUA}" stroke-width="{4 + alto / 30:.0f}" stroke-linecap="round"/>'
-        return s + t(x + 75, top - 14, v, 22, VIOP, 'bold') + t(x + 150, base + 52, nota, 15, GRIS)
+        return s + t(x + 75, top - 18, v, 22, VIOP, 'bold') + t(x + 150, base + 52, nota, 15, GRIS)
     c = f'<line x1="20" y1="300" x2="880" y2="300" stroke="{TXT}" stroke-width="3"/>'
     c += torre(60, 80, '1,5 V', 'estanque bajo: poca presión') + torre(450, 220, '4,5 V', 'estanque alto: mucha presión')
     c += t(450, 34, 'El voltaje es la presión con que la pila empuja', 18, VIOP, 'bold')
@@ -83,13 +83,13 @@ def manguera():
         return s
     c = caso(60, 56, 'Manguera ancha', 'poca resistencia: pasa mucha agua', 6)
     c += caso(170, 22, 'Manguera angosta', 'mucha resistencia: pasa poca agua', 2)
-    c += caja(150, 236, 600, 70, LILA) + mono(450, 266, 'corriente = voltaje ÷ resistencia', 20) + t(450, 292, 'más presión, más corriente; más freno, menos corriente', 14, GRIS)
+    c += caja(110, 236, 680, 74, LILA) + mono(450, 266, 'corriente = voltaje ÷ resistencia', 20) + t(450, 294, 'más presión, más corriente; más freno, menos corriente', 14.5, GRIS)
     return svg(900, 320, c)
 
 
 def corto():
     def lazo(x, titulo, color, medio, nota, nota2):
-        s = caja(x, 14, 420, 300, '#FFFFFF', color, 3) + t(x + 210, 46, titulo, 18, color, 'bold')
+        s = caja(x, 14, 420, 316, '#FFFFFF', color, 3) + t(x + 210, 46, titulo, 18, color, 'bold')
         s += f'<path d="M{x + 150} 240 L{x + 70} 240 L{x + 70} 110 L{x + 350} 110 L{x + 350} 240 L{x + 250} 240" fill="none" stroke="{TXT}" stroke-width="{5 if medio else 9}" stroke-linejoin="round"/>'
         s += pila(x + 150, 225, 100, 30)
         if medio:
@@ -97,10 +97,10 @@ def corto():
         else:
             s += ''.join(f'<path d="M{x + 120 + k * 60} 206 q8 -16 0 -30 q-8 -14 0 -28" fill="none" stroke="#D43D3D" stroke-width="3.5" stroke-linecap="round"/>' for k in range(4))
             s += ''.join(f'<path d="M{x + 165 + k * 24} 222 q6 -10 0 -18" fill="none" stroke="#D43D3D" stroke-width="3" stroke-linecap="round"/>' for k in range(4))
-        return s + t(x + 210, 280, nota, 15, GRIS) + t(x + 210, 300, nota2, 15, GRIS)
+        return s + t(x + 210, 282, nota, 15, GRIS) + t(x + 210, 306, nota2, 15, GRIS)
     c = lazo(20, 'Circuito normal', '#1E9E5A', True, 'la luz y su resistor', 'limitan la corriente')
     c += lazo(460, 'Cortocircuito: nunca', '#D43D3D', False, 'casi nada frena: solo la pila y el cable;', 'los dos se calientan')
-    return svg(900, 330, c)
+    return svg(900, 344, c)
 
 
 SALIDAS = {'parte1/diagramas/electrones.svg': electrones(), 'parte1/diagramas/bolitas.svg': bolitas(), 'parte1/diagramas/conductores.svg': conductores(),

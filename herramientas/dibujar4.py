@@ -55,9 +55,9 @@ def modulo():
     c += flecha(330, 130, 420, 130, VIO, 5) + t(375, 112, 'pide', 15, VIOP, 'bold')
     c += f'<path d="M430 70 L460 44 L860 44 L830 70 Z" fill="{KRAFT2}" stroke="{BORDE}" stroke-width="3" stroke-linejoin="round"/><rect x="430" y="70" width="400" height="170" fill="{KRAFT}" stroke="{BORDE}" stroke-width="3"/>'
     c += f'<path d="M830 70 L860 44 L860 214 L830 240 Z" fill="{KRAFT2}" stroke="{BORDE}" stroke-width="3" stroke-linejoin="round"/>'
-    c += f'<rect x="560" y="80" width="140" height="34" rx="6" fill="#FFFFFF" stroke="{VIO}" stroke-width="2.5"/>' + mono(630, 103, 'ton.py', 18)
+    c += f'<rect x="556" y="74" width="148" height="46" rx="6" fill="#FFFFFF" stroke="{VIO}" stroke-width="2.5"/>' + mono(630, 103, 'ton.py', 18)
     for i, l in enumerate(('armar', 'avanzar', 'girar_izq', 'frenar', 'soltar', 'apagar')):
-        c += f'<rect x="{450 + (i % 3) * 124}" y="{128 + (i // 3) * 50}" width="114" height="38" rx="8" fill="{AMA}" stroke="{TXT}" stroke-width="2"/>' + mono(507 + (i % 3) * 124, 153 + (i // 3) * 50, l, 14, TXT)
+        c += f'<rect x="{450 + (i % 3) * 124}" y="{128 + (i // 3) * 52}" width="114" height="44" rx="8" fill="{AMA}" stroke="{TXT}" stroke-width="2"/>' + mono(507 + (i % 3) * 124, 155 + (i // 3) * 52, l, 14, TXT)
     c += t(645, 268, 'La caja de herramientas vive dentro de la Pico', 15, GRIS)
     return svg(900, 285, c)
 
@@ -120,17 +120,18 @@ def deriva():
 # ---------------------------------------------------------------- Misión 15
 def coreografia():
     c = caja(20, 14, 430, 320, '#FFFFFF')
-    P = ((110, 270), (110, 90), (350, 90), (350, 270))
+    P = ((100, 280), (100, 70), (370, 70), (370, 280))
     for i in range(4):
-        a, b = P[i], P[(i + 1) % 4]
-        c += flecha(a[0], a[1], b[0] + (0 if a[0] == b[0] else (-14 if b[0] > a[0] else 14)), b[1] + (0 if a[1] == b[1] else (14 if b[1] < a[1] else -14)), VIO, 5)
-        c += f'<circle cx="{a[0]}" cy="{a[1]}" r="18" fill="{AMA}" stroke="{TXT}" stroke-width="2.5"/>' + t(a[0], a[1] + 7, str(i + 1), 18, TXT, 'bold')
-    c += ton(230, 232, 0.6, 'celebra') + t(235, 318, 'Un cuadrado: avanzar y girar, cuatro veces', 14, GRIS)
+        (ax, ay), (bx, by) = P[i], P[(i + 1) % 4]
+        ux, uy = (bx - ax) / max(abs(bx - ax), abs(by - ay)), (by - ay) / max(abs(bx - ax), abs(by - ay))
+        c += flecha(ax + 34 * ux, ay + 34 * uy, bx - 34 * ux, by - 34 * uy, VIO, 5)
+    for i, (ax, ay) in enumerate(P):
+        c += d.insignia(ax, ay, i + 1, AMA, TXT, TXT)
+    c += ton(235, 236, 0.6, 'celebra')
     c += caja(470, 14, 410, 320, LILA) + t(675, 46, 'La lista de pasos', 18, VIOP, 'bold')
     for i, l in enumerate(('(ton.avanzar,   1.0)', '(ton.girar_der, GIRO_DER)', '(ton.avanzar,   1.0)', '(ton.girar_der, GIRO_DER)', '... cuatro parejas en total')):
-        c += f'<rect x="490" y="{66 + i * 50}" width="370" height="40" rx="8" fill="#FFFFFF" stroke="{VIO}" stroke-width="2"/>' + mono(506, 92 + i * 50, l, 16, TXT, 'start')
+        c += f'<rect x="490" y="{64 + i * 52}" width="370" height="44" rx="8" fill="#FFFFFF" stroke="{VIO}" stroke-width="2"/>' + mono(506, 91.5 + i * 52, l, 16, TXT, 'start')
     return svg(900, 348, c)
-
 
 # ---------------------------------------------------------------- Misión 16
 def eco():
@@ -143,38 +144,40 @@ def eco():
         c += f'<path d="M{xb} 210 Q{xb - 34} 250 {xb} 290" fill="none" stroke="{AMA}" stroke-width="5" stroke-linecap="round" opacity="{1 - k * 0.12:.2f}"/>'
     c += flecha(290, 80, 720, 80, VIO, 3) + t(505, 66, '1. Sale un chillido que no oyes', 16, VIOP, 'bold')
     c += flecha(720, 312, 290, 312, '#B8860B', 3) + t(505, 340, '2. El eco vuelve', 16, '#8A6500', 'bold')
-    c += caja(300, 372, 500, 60, LILA) + t(550, 398, '3. Tón mide cuánto tardó: más tiempo, más lejos', 16, VIOP, 'bold') + mono(550, 420, 'distancia = tiempo × 0,0343 ÷ 2', 14, TXT)
+    c += caja(280, 370, 540, 68, LILA) + t(550, 398, '3. Tón mide cuánto tardó: más tiempo, más lejos', 16, VIOP, 'bold') + mono(550, 420, 'distancia = tiempo × 0,0343 ÷ 2', 14, TXT)
     return svg(900, 446, c)
 
 
 def cableado_ojos():
-    def num(x, y, n):
-        return f'<circle cx="{x}" cy="{y}" r="14" fill="#FFFFFF" stroke="{TXT}" stroke-width="2"/>' + t(x, y + 4.5, str(n), 12, TXT, 'bold')
-    c = f'<rect x="20" y="60" width="230" height="230" rx="8" fill="{VIO}" stroke="{VIOP}" stroke-width="3"/>' + ''.join(
-        f'<circle cx="{cx}" cy="140" r="32" fill="#DADBE3" stroke="{TXT}" stroke-width="3"/><circle cx="{cx}" cy="140" r="20" fill="#4A4E5E"/>' for cx in (80, 160)) + t(135, 40, 'Sensor RCWL-1601 o HC-SR04P', 15, VIOP, 'bold')
-    # rieles de abajo
-    c += f'<line x1="330" y1="40" x2="330" y2="330" stroke="{ROJO}" stroke-width="7" stroke-linecap="round"/><line x1="380" y1="40" x2="380" y2="330" stroke="{TXT}" stroke-width="7" stroke-linecap="round"/>'
-    c += t(330, 352, 'riel 3,3 V', 13, ROJO, 'bold') + t(395, 370, 'riel − de abajo', 13, TXT, 'bold')
-    c += f'<rect x="620" y="30" width="260" height="300" rx="10" fill="{VERDE}" stroke="#0E5A2E" stroke-width="4"/>' + t(780, 200, 'Pico 2 W', 20, '#FFFFFF', 'bold')
+    """Conductores 17 a 22. Rótulos de 8 pt, 5 pt de aire, y saltos donde un cable cruza un riel."""
+    def num(x, y, n): return d.insignia(x, y, n, '#FFFFFF', TXT, TXT)
     def pad(x, y): return f'<rect x="{x - 9}" y="{y - 9}" width="18" height="18" rx="4" fill="#F2C94C" stroke="#7A5C00" stroke-width="2"/>'
-    # pines del sensor
-    for i, (a, y) in enumerate((('VCC', 230), ('GND', 250), ('TRIG', 270), ('ECHO', 290))):
-        pass
-    ys = {'VCC': 200, 'GND': 225, 'TRIG': 250, 'ECHO': 275}
+    def salto(x, y, col):
+        return (f'<rect x="{x - 12}" y="{y - 4}" width="24" height="8" fill="#FFFFFF"/>'
+                f'<path d="M{x - 12} {y} A12 12 0 0 1 {x + 12} {y}" stroke="{col}" stroke-width="5" fill="none"/>')
+    MAS, MENOS = 330, 380
+    c = f'<rect x="20" y="60" width="230" height="310" rx="8" fill="{VIO}" stroke="{VIOP}" stroke-width="3"/>' + ''.join(
+        f'<circle cx="{cx}" cy="120" r="32" fill="#DADBE3" stroke="{TXT}" stroke-width="3"/><circle cx="{cx}" cy="120" r="20" fill="#4A4E5E"/>' for cx in (85, 175)) + t(135, 40, 'Sensor RCWL-1601 o HC-SR04P', 15, VIOP, 'bold')
+    c += f'<line x1="{MAS}" y1="96" x2="{MAS}" y2="310" stroke="{ROJO}" stroke-width="7" stroke-linecap="round"/><line x1="{MENOS}" y1="96" x2="{MENOS}" y2="310" stroke="{TXT}" stroke-width="7" stroke-linecap="round"/><circle cx="{MENOS}" cy="96" r="7" fill="{TXT}"/>'
+    c += t(266, 60, 'riel 3,3 V', 14.5, ROJO, 'bold', 'start') + t(MENOS + 14, 212, 'riel − de abajo', 14.5, TXT, 'bold', 'start')
+    c += f'<rect x="620" y="24" width="260" height="356" rx="10" fill="{VERDE}" stroke="#0E5A2E" stroke-width="4"/>' + t(760, 210, 'Pico 2 W', 20, '#FFFFFF', 'bold')
+    ys = {'VCC': 180, 'GND': 236, 'TRIG': 292, 'ECHO': 348}
     for a, y in ys.items():
-        c += pad(250, y) + mono(234, y + 5, a, 13, '#FFFFFF', 'end')
-    # 17: pin 36 → riel 3,3 ; 18: riel − de arriba → riel − de abajo
-    c += pad(620, 70) + mono(636, 75, '3V3 · pin 36', 13, '#FFFFFF', 'start') + f'<path d="M611 70 L330 70" stroke="{ROJO}" stroke-width="5" fill="none"/><circle cx="330" cy="70" r="7" fill="{ROJO}"/>' + num(470, 56, 17)
-    c += f'<path d="M380 110 L560 110 L560 20 L600 20" stroke="{TXT}" stroke-width="5" fill="none"/><circle cx="380" cy="110" r="7" fill="{TXT}"/>' + t(552, 16, 'al riel − de arriba', 12, GRIS, 'bold', 'end') + num(470, 96, 18)
-    # 19, 20: sensor a rieles
-    c += f'<path d="M259 200 L330 200" stroke="{ROJO}" stroke-width="5" fill="none"/><circle cx="330" cy="200" r="7" fill="{ROJO}"/>' + num(292, 186, 19)
-    c += f'<path d="M259 225 L380 225" stroke="{TXT}" stroke-width="5" fill="none"/><circle cx="380" cy="225" r="7" fill="{TXT}"/>' + num(355, 240, 20)
+        c += pad(250, y) + mono(229, y + 5, a, 14.5, '#FFFFFF', 'end')
+    # 17: pin 36 -> riel 3,3 V
+    c += f'<path d="M611 110 L{MAS} 110" stroke="{ROJO}" stroke-width="5" fill="none"/><circle cx="{MAS}" cy="110" r="7" fill="{ROJO}"/>' + salto(MENOS, 110, ROJO)
+    c += pad(620, 110) + mono(640, 115, '3V3 · pin 36', 14.5, '#FFFFFF', 'start') + num(470, 140, 17)
+    # 18: riel − de abajo -> riel − de arriba
+    c += f'<path d="M{MENOS} 96 L{MENOS} 40 L572 40" stroke="{TXT}" stroke-width="5" fill="none" stroke-linejoin="round"/>' + flecha(560, 40, 600, 40, TXT, 5)
+    c += t(596, 22, 'al riel − de arriba', 14.5, GRIS, 'bold', 'end') + num(540, 72, 18)
+    # 19, 20: sensor a los rieles
+    c += f'<path d="M259 180 L{MAS} 180" stroke="{ROJO}" stroke-width="5" fill="none"/><circle cx="{MAS}" cy="180" r="7" fill="{ROJO}"/>' + num(292, 154, 19)
+    c += f'<path d="M259 236 L{MENOS} 236" stroke="{TXT}" stroke-width="5" fill="none"/>' + salto(MAS, 236, TXT) + f'<circle cx="{MENOS}" cy="236" r="7" fill="{TXT}"/>' + num(292, 210, 20)
     # 21, 22: TRIG y ECHO a la Pico
-    c += f'<path d="M259 250 L300 250 L300 300 L611 300" stroke="#E8862A" stroke-width="5" fill="none"/>' + pad(620, 300) + mono(636, 305, 'GP3 · pin 5', 13, '#FFFFFF', 'start') + num(470, 286, 21)
-    c += f'<path d="M259 275 L285 275 L285 320 L600 320 L600 270 L611 270" stroke="#2BA6C9" stroke-width="5" fill="none"/>' + pad(620, 270) + mono(636, 275, 'GP2 · pin 4', 13, '#FFFFFF', 'start') + num(470, 334, 22)
-    c += t(450, 396, 'Seis conductores, del 17 al 22. Sensor de 3,3 V: todo directo, sin resistencias.', 14, VIOP, 'bold')
-    return svg(900, 412, c)
-
+    c += f'<path d="M259 292 L611 292" stroke="#E8862A" stroke-width="5" fill="none"/>' + salto(MAS, 292, '#E8862A') + salto(MENOS, 292, '#E8862A')
+    c += pad(620, 292) + mono(640, 297, 'GP3 · pin 5', 14.5, '#FFFFFF', 'start') + num(470, 266, 21)
+    c += f'<path d="M259 348 L611 348" stroke="#2BA6C9" stroke-width="5" fill="none"/>' + pad(620, 348) + mono(640, 353, 'GP2 · pin 4', 14.5, '#FFFFFF', 'start') + num(470, 322, 22)
+    return svg(900, 392, c)
 
 # ---------------------------------------------------------------- Misión 17
 def esquivar():
@@ -194,7 +197,7 @@ def sensor_linea():
     def caso(x, fondo, titulo, rebota):
         s = caja(x, 14, 420, 300, '#FFFFFF')
         s += f'<rect x="{x + 150}" y="50" width="120" height="70" rx="6" fill="{AZUL}" stroke="{TXT}" stroke-width="3"/><circle cx="{x + 180}" cy="120" r="13" fill="#DCEBFF" stroke="{TXT}" stroke-width="2.5"/><circle cx="{x + 240}" cy="120" r="13" fill="#22242C"/>'
-        s += t(x + 180, 96, 'luz', 13, '#FFFFFF', 'bold') + t(x + 240, 96, 'ojo', 13, '#FFFFFF', 'bold')
+        s += t(x + 180, 90, 'luz', 14.5, '#FFFFFF', 'bold') + t(x + 240, 90, 'ojo', 14.5, '#FFFFFF', 'bold')
         s += f'<rect x="{x + 30}" y="230" width="360" height="26" fill="{fondo}" stroke="{TXT}" stroke-width="2.5"/>'
         s += flecha(x + 180, 136, x + 208, 226, ROJO, 4)
         if rebota: s += flecha(x + 212, 226, x + 240, 138, ROJO, 4)
@@ -224,8 +227,8 @@ def diploma():
     c = f'<rect x="20" y="20" width="860" height="420" rx="18" fill="#FFFDF5" stroke="{VIO}" stroke-width="6"/><rect x="36" y="36" width="828" height="388" rx="12" fill="none" stroke="{AMA}" stroke-width="3"/>'
     c += t(560, 110, 'Certificado de constructor de robots', 30, VIOP, 'bold') + t(560, 160, 'Este robot fue armado y programado por', 18, GRIS)
     c += f'<line x1="340" y1="240" x2="780" y2="240" stroke="{TXT}" stroke-width="2.5"/>' + t(560, 266, 'tu nombre', 14, GRIS)
-    c += t(560, 320, 'Sabe sentir, decidir y actuar.', 20, TXT, 'bold') + t(560, 352, 'Lo que haga después lo decides tú.', 18, GRIS)
-    c += f'<line x1="400" y1="400" x2="560" y2="400" stroke="{TXT}" stroke-width="2"/>' + t(480, 418, 'fecha', 13, GRIS) + f'<line x1="600" y1="400" x2="760" y2="400" stroke="{TXT}" stroke-width="2"/>' + t(680, 418, 'nombre de tu robot', 13, GRIS)
+    c += t(560, 300, 'Sabe sentir, decidir y actuar.', 20, TXT, 'bold') + t(560, 330, 'Lo que haga después lo decides tú.', 18, GRIS)
+    c += f'<line x1="400" y1="372" x2="560" y2="372" stroke="{TXT}" stroke-width="2"/>' + t(480, 396, 'fecha', 14.5, GRIS) + f'<line x1="600" y1="372" x2="760" y2="372" stroke="{TXT}" stroke-width="2"/>' + t(680, 396, 'nombre de tu robot', 14.5, GRIS)
     c += ton(170, 360, 1.25, 'celebra')
     return svg(900, 460, c)
 

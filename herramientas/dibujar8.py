@@ -31,9 +31,9 @@ def ondas():
         else:
             h += f'<line x1="{x + 75}" y1="{y}" x2="{x + 75}" y2="{y + 110}" stroke="{VIO}" stroke-width="4" stroke-dasharray="10 6"/>'
         return h
-    b = hoja(495, 78, True) + t(570, 216, 'Pliegue paralelo', 14, OK, 'bold') + t(570, 236, 'a las flautas:', 13, GRIS) + t(570, 254, 'sale limpio', 13, GRIS)
-    b += hoja(695, 78, False) + t(770, 216, 'Pliegue que las cruza:', 14, NAR, 'bold') + t(770, 236, 'hay que marcarlo', 13, GRIS) + t(770, 254, 'con fuerza', 13, GRIS)
-    b += t(670, 284, 'Líneas finas: flautas. Línea violeta: pliegue.', 12, GRIS)
+    b = hoja(495, 78, True) + t(570, 216, 'Pliegue paralelo', 14, OK, 'bold') + t(570, 238, 'a las flautas:', 14.5, GRIS) + t(570, 261, 'sale limpio', 14.5, GRIS)
+    b += hoja(695, 78, False) + t(770, 216, 'Pliegue que las cruza:', 14, NAR, 'bold') + t(770, 238, 'hay que marcarlo', 14.5, GRIS) + t(770, 261, 'con fuerza', 14.5, GRIS)
+    b += t(670, 288, 'Líneas finas: flautas. Línea violeta: pliegue.', 14.5, GRIS)
     c = caja(20, 14, 420, 290, '#FFFFFF') + t(230, 46, 'Por dentro', 18, VIOP, 'bold') + a + caja(460, 14, 420, 290, '#FFFFFF') + t(670, 46, 'Ensayo 1: el pliegue', 18, VIOP, 'bold') + b
     return svg(900, 320, c)
 
@@ -91,12 +91,12 @@ def gravedad():
 
 def roce():
     def caso(x, titulo, color, dibujo, nota):
-        return tarjeta2(x, titulo, color, dibujo, nota)
+        return tarjeta2(x, titulo, color, dibujo, nota, h=330)
     a = f'<line x1="60" y1="230" x2="400" y2="230" stroke="{TXT}" stroke-width="3"/><circle cx="230" cy="170" r="60" fill="#2A2A30"/><circle cx="230" cy="170" r="34" fill="{AMA}" stroke="{TXT}" stroke-width="2"/>'
-    a += f'<path d="M180 130 A62 62 0 0 1 280 130" fill="none" stroke="{VIO}" stroke-width="4"/>' + flecha(270, 122, 284, 136, VIO, 4) + flecha(250, 246, 170, 246, OK, 5) + t(210, 270, 'el suelo empuja a la rueda', 13, OK, 'bold')
+    a += f'<path d="M180 130 A62 62 0 0 1 280 130" fill="none" stroke="{VIO}" stroke-width="4"/>' + flecha(270, 122, 284, 136, VIO, 4) + flecha(250, 246, 170, 246, OK, 5) + t(210, 282, 'el suelo empuja a la rueda', 14.5, OK, 'bold')
     b = f'<line x1="500" y1="230" x2="840" y2="230" stroke="{TXT}" stroke-width="3"/><polygon points="630,130 710,130 670,230" fill="{KRAFT2}" stroke="{BORDE}" stroke-width="3"/><rect x="560" y="118" width="220" height="12" fill="{KRAFT}" stroke="{BORDE}" stroke-width="2"/>'
-    b += flecha(600, 200, 540, 200, VIO, 5) + t(570, 186, 'avanza', 13, VIOP, 'bold') + flecha(690, 246, 760, 246, MAL, 5) + t(735, 270, 'el suelo lo frena un poco', 13, MAL, 'bold')
-    return svg(900, 320, caso(20, 'Roce que ayuda: la rueda', OK, a, 'sin roce, la rueda giraría en el mismo lugar') + caso(460, 'Roce que estorba: el patín', MAL, b, 'por eso la punta se cubre con cinta lisa'))
+    b += flecha(600, 200, 540, 200, VIO, 5) + t(570, 180, 'avanza', 14.5, VIOP, 'bold') + flecha(690, 246, 760, 246, MAL, 5) + t(735, 282, 'el suelo lo frena un poco', 14.5, MAL, 'bold')
+    return svg(900, 356, caso(20, 'Roce que ayuda: la rueda', OK, a, 'sin roce, la rueda giraría en el mismo lugar') + caso(460, 'Roce que estorba: el patín', MAL, b, 'por eso la punta se cubre con cinta lisa'))
 
 
 def alineacion():
@@ -123,15 +123,14 @@ def alineacion_svg():
 
 # ---------------------------------------------------------------- Misión 10
 def regulador():
-    c = t(450, 30, 'El regulador entrega un voltaje parejo, dentro de su rango', 18, VIOP, 'bold')
+    c = ''
     for i, (v, nota) in enumerate((('unos 4,4 V', 'alcalinas nuevas, tras el diodo'), ('unos 3,6 V', 'a medio uso'), ('unos 3,0 V', 'casi gastadas'))):
-        y = 70 + i * 70
-        c += caja(20, y, 280, 50, AMA, TXT) + mono(160, y + 22, v, 15, TXT) + t(160, y + 41, nota, 12, TXT) + flecha(300, y + 25, 378, 165, TXT, 3)
-    c += f'<rect x="380" y="110" width="170" height="110" rx="14" fill="{VIO}" stroke="{VIOP}" stroke-width="4"/>' + t(465, 160, 'Regulador', 18, '#FFFFFF', 'bold') + t(465, 184, 'dentro de la Pico', 13, '#D7C4FF')
-    c += flecha(550, 165, 668, 165, OK, 5) + caja(670, 130, 200, 70, '#FFFFFF', OK, 3) + mono(770, 174, '3,3 V nominal', 20, TXT)
-    c += t(770, 224, 'para el chip', 14, OK, 'bold') + t(770, 244, 'y para los sensores', 14, OK, 'bold') + t(450, 278, 'Valores aproximados. Por debajo del rango de entrada, el regulador ya no puede mantener los 3,3 V.', 13, GRIS)
-    return svg(900, 296, c)
-
+        y = 20 + i * 86
+        c += caja(14, y, 290, 70, AMA, TXT) + mono(159, y + 30, v, 16, TXT) + t(159, y + 54, nota, 14.5, TXT) + flecha(304, y + 35, 378, 128, TXT, 3)
+    c += f'<rect x="380" y="70" width="180" height="116" rx="14" fill="{VIO}" stroke="{VIOP}" stroke-width="4"/>' + t(470, 122, 'Regulador', 18, '#FFFFFF', 'bold') + t(470, 148, 'dentro de la Pico', 14.5, '#D7C4FF')
+    c += flecha(560, 128, 668, 128, OK, 5) + caja(670, 90, 216, 76, '#FFFFFF', OK, 3) + mono(778, 135, '3,3 V nominal', 20, TXT)
+    c += t(778, 196, 'para el chip', 15, OK, 'bold') + t(778, 220, 'y para los sensores', 15, OK, 'bold')
+    return svg(900, 272, c)
 
 def tierra():
     c = t(450, 30, 'Todos los negativos se juntan en un mismo riel', 18, VIOP, 'bold')
@@ -163,12 +162,11 @@ def numeracion():
         for n, px, lado in ((izq, x, -1), (der, x + w, 1)):
             u = usados.get(n)
             c += f'<rect x="{px - 9}" y="{yy - 7:.1f}" width="18" height="14" rx="3" fill="{u[2] if u else "#F2C94C"}" stroke="{TXT}" stroke-width="1.5"/>'
-            c += t(px + lado * 24, yy + 4.5, str(n), 12, TXT if u else GRIS, 'bold' if u else 'normal')
+            c += t(px + lado * 31, yy + 5, str(n), 12, TXT if u else GRIS, 'bold' if u else 'normal')
             if u:
-                c += mono(px + lado * 46, yy + 4.5, u[0], 13, u[2], 'end' if lado < 0 else 'start') + t(px + lado * 106, yy + 4.5, u[1], 12, GRIS, 'normal', 'end' if lado < 0 else 'start')
+                c += mono(px + lado * 52, yy + 5, u[0], 13, u[2], 'end' if lado < 0 else 'start') + t(px + lado * 124, yy + 5, u[1], 12, GRIS, 'normal', 'end' if lado < 0 else 'start')
     c += flecha(110, 90, 110, 230, VIO, 4) + t(110, 74, 'del 1 al 20, bajando', 14, VIOP, 'bold') + flecha(790, 470, 790, 330, VIO, 4) + t(790, 538, 'del 21 al 40, subiendo', 14, VIOP, 'bold')
-    c += t(450, 558, 'Los pines con color son los que usa Tón. Esta numeración es la misma en toda la familia Pico.', 15, GRIS)
-    return svg(900, 574, c)
+    return svg(900, 552, c)
 
 
 def pico_protoboard():
@@ -185,13 +183,13 @@ def pico_protoboard():
         c += f'<rect x="{x0 + k * paso - 5}" y="{ys[2] - 6}" width="10" height="12" fill="#F2C94C"/><rect x="{x0 + k * paso - 5}" y="{ys[8] - 6}" width="10" height="12" fill="#F2C94C"/>'
     k = 10
     def num(cx, cy, n):
-        return f'<circle cx="{cx}" cy="{cy}" r="14" fill="{VIO}" stroke="#FFFFFF" stroke-width="2"/>' + t(cx, cy + 5, str(n), 15, '#FFFFFF', 'bold')
+        return d.insignia(cx, cy, n, VIO, '#FFFFFF', '#FFFFFF')
     c += f'<rect x="{x0 + k * paso - 9}" y="{ys[0] - 9}" width="18" height="{ys[1] - ys[0] + 18}" rx="9" fill="{VIO}" opacity="0.45"/>'
     c = f'<g transform="translate(0 30)">{c}</g>'
     c += num(x0 + k * paso, 30, 1) + num(x0 + 30 * paso + 26, (ys[4] + ys[6]) / 2 + 30, 2)
     for n, (a, b) in enumerate((('Dos agujeros libres', 'unidos a ese pin: ahí va el cable'), ('A caballo sobre el canal', 'así las dos filas de pines no se tocan'))):
-        lx = 60 + n * 420
-        c += num(lx + 14, 392, n + 1) + t(lx + 40, 390, a, 17, VIOP, 'bold', 'start') + t(lx + 40, 412, b, 14, GRIS, 'normal', 'start')
+        lx = 20 + n * 440
+        c += num(lx + 20, 396, n + 1) + t(lx + 54, 390, a, 17, VIOP, 'bold', 'start') + t(lx + 54, 414, b, 14.5, GRIS, 'normal', 'start')
     return svg(900, 432, c)
 
 

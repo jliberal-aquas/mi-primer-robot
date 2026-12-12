@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Revisa que en las figuras SVG nada choque: cada texto debe tener aire.
 
+Mide a tamaño final (la figura a ANCHO_PT de ancho) con las reglas del perfil Techbook Digital §6.2:
+5 pt entre un rótulo y cualquier otra cosa, 6 pt de un texto al borde de su propia caja, rótulos de 8 pt o más.
+Los renglones apilados de un mismo rótulo pueden ir a interlineado normal (3 pt de luz entre tintas).
 Busca, en cada SVG:
   T-T  dos textos que se tocan o quedan a menos de AIRE px;
   T-L  un texto atravesado por una línea, flecha, trazo o curva (o a menos de AIRE px de ella);
@@ -13,12 +16,17 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from PIL import ImageFont
 
-AIRE = 4.0                      # px mínimos entre un texto y cualquier otra cosa
-AIRE_TT = 8.0                   # px mínimos entre dos textos distintos
-FUENTES = {('sans', False): '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf',
-           ('sans', True): '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf',
-           ('mono', False): '/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf',
-           ('mono', True): '/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf'}
+# Perfil Techbook Digital §6.2: a tamaño final, 5 pt de aire mínimo y rótulos de 8 pt o más.
+ANCHO_PT = 498.0                # ancho de colocación de las figuras en la página (caja útil)
+AIRE_PT, MIN_PT = 5.0, 8.0
+RENGLON_PT = 3.0               # renglones apilados de un mismo rótulo (interlineado): sin tocarse, con 3 pt de luz
+PADDING_PT = 6.0               # texto dentro de su propia caja: 6 pt hasta el borde
+AIRE = AIRE_TT = 9.0            # se recalculan por figura según su escala
+_SS = Path.home() / '.cache' / 'ss-fuentes'
+FUENTES = {('sans', False): '/usr/share/fonts/opentype/inter/Inter-Regular.otf',
+           ('sans', True): '/usr/share/fonts/opentype/inter/Inter-Bold.otf',
+           ('mono', False): str(_SS / 'SourceCodePro-400.ttf'),
+           ('mono', True): str(_SS / 'SourceCodePro-600.ttf')}
 _cache = {}
 NS = '{http://www.w3.org/2000/svg}'
 
@@ -189,7 +197,8 @@ def recorrer(el, M, est, textos, formas):
         s = ''.join(el.itertext())
         if s.strip():
             tam = float(est.get('font-size', 16)); neg = est.get('font-weight', 'normal') in ('bold', '700', '600')
-            tipo = 'mono' if 'ourier' in est.get('font-family', '') or 'mono' in est.get('font-family', '') else 'sans'
+            fam = est.get('font-family', '')
+            tipo = 'mono' if ('ourier' in fam or 'mono' in fam or 'Code' in fam) else 'sans'
             w = ancho_texto(s, tipo, neg, tam); x, y = float(el.get('x', 0)), float(el.get('y', 0))
             anc = est.get('text-anchor', 'start')
             x0 = x - (w / 2 if anc == 'middle' else w if anc == 'end' else 0)
@@ -197,7 +206,7 @@ def recorrer(el, M, est, textos, formas):
             l, t, r, b = fuente(tipo, neg, tam).getbbox(s, anchor='ls'); k = tam / 400
             esquinas = [ap(M, a, c) for a, c in ((x0 + l * k, y + t * k), (x0 + r * k, y + t * k), (x0 + l * k, y + b * k), (x0 + r * k, y + b * k))]
             xs, ys = [p[0] for p in esquinas], [p[1] for p in esquinas]
-            textos.append({'s': s, 'r': (min(xs), min(ys), max(xs), max(ys)), 'n': len(formas)})
+            textos.append({'s': s, 'r': (min(xs), min(ys), max(xs), max(ys)), 'n': len(formas), 'tam': tam * math.sqrt(abs(M[0] * M[3] - M[1] * M[2]))})
         return
     if tag == 'image' or not vis:
         return
@@ -237,8 +246,9 @@ def revisar(archivo):
                                          and abs(f['pts'][2][0] - vb[0] - vb[2]) < 1 and abs(f['pts'][2][1] - vb[1] - vb[3]) < 1)]
     global AIRE
     global AIRE_TT
-    k = vb[2] / 900 if vb[2] < 600 else 1.0                # en figuras dibujadas en milímetros, el aire se escala
-    AIRE, AIRE_TT = 4.0 * k, 8.0 * k
+    esc_ = ANCHO_PT / vb[2]                                  # pt por unidad de la figura, a tamaño final
+    AIRE = AIRE_TT = AIRE_PT / esc_
+    RENGLON, PADDING = RENGLON_PT / esc_, PADDING_PT / esc_
     def tapada(f, r):
         # una línea dibujada debajo de una forma rellena que contiene al texto con aire no se ve junto a él
         for g in formas:
@@ -253,6 +263,9 @@ def revisar(archivo):
         xs = [p[0] for p in f['pts']]; ys = [p[1] for p in f['pts']]; m = f['g'] / 2
         if min(xs) - m < vb[0] - 0.5 or min(ys) - m < vb[1] - 0.5 or max(xs) + m > vb[0] + vb[2] + 0.5 or max(ys) + m > vb[1] + vb[3] + 0.5:
             choques.append(('F-F', f['tipo'], 'se sale de la figura'))
+    for a in textos:
+        if a['tam'] * esc_ < MIN_PT - 0.05:
+            choques.append(('T-S', a['s'], f"letra de {a['tam'] * esc_:.1f} pt (mínimo {MIN_PT:g})"))
     for i, a in enumerate(textos):
         r = a['r']
         if r[0] < vb[0] + 1 or r[1] < vb[1] + 1 or r[2] > vb[0] + vb[2] - 1 or r[3] > vb[1] + vb[3] - 1:
@@ -260,13 +273,15 @@ def revisar(archivo):
         for b in textos[i + 1:]:
             dx = max(b['r'][0] - r[2], r[0] - b['r'][2], 0); dy = max(b['r'][1] - r[3], r[1] - b['r'][3], 0)
             # renglones de un mismo párrafo (uno bajo otro) pueden ir a interlineado normal
-            if (dx == 0 and dy < AIRE) or (dy == 0 and dx < AIRE_TT) or (dx > 0 and dy > 0 and math.hypot(dx, dy) < AIRE):
+            if (dx == 0 and dy < RENGLON) or (dy == 0 and dx < AIRE_TT) or (dx > 0 and dy > 0 and math.hypot(dx, dy) < AIRE):
                 choques.append(('T-T', a['s'], b['s']))
         for f in formas:
             P = f['pts']; ancho = f['g'] / 2
             # un texto dentro de una forma cerrada y rellena, lejos de su borde, está bien
             d = min(seg_rect_dist(P[k], P[k + 1], r) for k in range(len(P) - 1)) - ancho
-            if d < AIRE and not tapada(f, r):
+            xs_ = [p[0] for p in P]; ys_ = [p[1] for p in P]
+            adentro = f['cerrado'] and min(xs_) <= r[0] and max(xs_) >= r[2] and min(ys_) <= r[1] and max(ys_) >= r[3]
+            if d < (PADDING if adentro else AIRE) and not tapada(f, r):
                 tipo = 'T-B' if f['cerrado'] else 'T-L'
                 choques.append((tipo, a['s'], f"{f['tipo']} a {max(d, 0):.1f} px"))
     return choques

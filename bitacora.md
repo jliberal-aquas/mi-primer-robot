@@ -1,6 +1,6 @@
 Los hechos de esta edición de prueba se consultaron entre el 10 y el 12 de diciembre de 2026. Los programas se escribieron a partir de estas fuentes y todavía no se han ejecutado en un robot armado.
 
-**Documentación oficial**
+## Documentación oficial
 
 - [Raspberry Pi: documentación de la serie Pico](https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html)
 - [Raspberry Pi Pico 2 W: hoja de datos](https://datasheets.raspberrypi.com/picow/pico-2-w-datasheet.pdf) — entrada VSYS, LED y VBUS en el chip inalámbrico
@@ -13,7 +13,7 @@ Los hechos de esta edición de prueba se consultaron entre el 10 y el 12 de dici
 - [MicroPython: descargas](https://micropython.org/download/)
 - [Thonny](https://thonny.org)
 
-**Hojas de datos de las piezas**
+## Hojas de datos de las piezas
 
 - [Texas Instruments: DRV8833](https://www.ti.com/lit/ds/symlink/drv8833.pdf) — tabla de entradas, pin de sueño y resistencias internas
 - [Adafruit: DRV8833 DC/Stepper Motor Driver Breakout](https://learn.adafruit.com/adafruit-drv8833-dc-stepper-motor-driver-breakout-board/pinouts) — SLP en bajo por la resistencia interna; VM sin protección
@@ -24,12 +24,12 @@ Los hechos de esta edición de prueba se consultaron entre el 10 y el 12 de dici
 - [Adafruit: rueda para ese motor](https://www.adafruit.com/product/3766)
 - [ISO 8373:2021, vocabulario de robótica](https://www.iso.org/standard/75539.html)
 
-**Montajes de referencia**
+## Montajes de referencia
 
 - [Adafruit: fundamentos del cartón](https://learn.adafruit.com/cardboard-fundamentals.md?view=all)
 - [SparkFun: robot de caja roja, armado del chasis](https://learn.sparkfun.com/tutorials/red-box-robot-hookup-guide/building-the-chassis)
 
-**Matriz de afirmaciones**
+## Matriz de afirmaciones
 
 Cada afirmación técnica del libro tiene un estado. **Fuente**: viene de una hoja de datos o documentación oficial. **Estimación**: es un valor típico o calculado, que el libro marca como aproximado. **Por medir**: se confirmará con la prueba indicada en el prototipo.
 
@@ -61,6 +61,6 @@ Cada afirmación técnica del libro tiene un estado. **Fuente**: viene de una ho
 | A24 | Cómo se curva el cartón según la dirección de las flautas | 8 | Por medir | Ensayos 1 a 3 de la Misión 8 con el cartón real |
 | A25 | El cambio de sentido con freno de 150 ms protege los engranajes y no reinicia la Pico | 12 | Por medir | H03: invertir en el soporte con pilas nuevas y usadas |
 
-**Lo que este libro no pudo comprobar**
+## Lo que este libro no pudo comprobar
 
 Ninguno de los programas se ha ejecutado todavía en una Pico 2 W real con el DRV8833 y los sensores. Las pruebas H01 a H12 de esta tabla son la lista de trabajo del prototipo. Hasta completarlas, todo valor marcado como estimación o por medir debe tomarse como punto de partida.

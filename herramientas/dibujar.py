@@ -14,10 +14,21 @@ def svg(w, h, cuerpo, fondo='#FFFFFF'):
             f'<rect width="{w}" height="{h}" fill="{fondo}"/>{cuerpo}</svg>')
 
 
+MIN_PX = 14.5          # 8 pt a tamaño final: las figuras de 900 de ancho se colocan a 498 pt (§6.2)
+
+
 def t(x, y, s, tam=18, color=TXT, peso='normal', ancla='middle'):
+    tam = max(tam, MIN_PX)
     lineas = s.split('\n')
-    return ''.join(f'<text x="{x}" y="{y + i * tam * 1.25:.1f}" font-size="{tam}" fill="{color}" font-weight="{peso}" text-anchor="{ancla}" {F}>{l}</text>'
+    return ''.join(f'<text x="{x}" y="{y + i * (tam * 1.21 + 5.6):.1f}" font-size="{tam}" fill="{color}" font-weight="{peso}" text-anchor="{ancla}" {F}>{l}</text>'
                    for i, l in enumerate(lineas))
+
+
+def insignia(cx, cy, n, fondo=VIO, tinta='#FFFFFF', borde=None, g=2):
+    """Número en círculo con el aire del perfil Techbook (6 pt de padding a tamaño final)."""
+    n = str(n); r = 20 if len(n) < 2 else 24
+    b = f' stroke="{borde}" stroke-width="{g}"' if borde else ''
+    return f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{fondo}"{b}/>' + t(cx, cy + 5.4, n, 15, tinta, 'bold')
 
 
 def flecha(x1, y1, x2, y2, color=VIO, g=4):
@@ -78,11 +89,11 @@ def ton(x, y, s=1.0, animo='feliz', bi=-20, bd=-20, led=AMA):
     return g
 
 
-def nodo(x, y, r, titulo, sub, n):
+def nodo(x, y, r, titulo, sub, n, lado=-1):
+    bx = x + lado * (r + 38)
     return (f'<circle cx="{x}" cy="{y}" r="{r}" fill="{LILA}" stroke="{VIO}" stroke-width="5"/>'
-            f'<circle cx="{x - r * .72:.0f}" cy="{y - r * .72:.0f}" r="22" fill="{VIO}"/>' + t(x - r * .72, y - r * .72 + 9, str(n), 26, '#FFFFFF', 'bold')
+            f'<circle cx="{bx}" cy="{y}" r="26" fill="{VIO}"/>' + t(bx, y + 8, str(n), 22, '#FFFFFF', 'bold')
             + t(x, y - 2, titulo, 30, VIOP, 'bold') + t(x, y + 28, sub, 17, GRIS))
-
 
 def burbuja(x, y, w, h, texto, tam=17):
     n = texto.count('\n') + 1
@@ -97,7 +108,7 @@ def marca(ok, x, y):
 
 # ---------------------------------------------------------------- Misión 1
 def ciclo():
-    c = nodo(450, 110, 92, 'SENTIR', 'sensores', 1) + nodo(735, 430, 92, 'DECIDIR', 'programa', 2) + nodo(165, 430, 92, 'ACTUAR', 'motores', 3)
+    c = nodo(450, 110, 92, 'SENTIR', 'sensores', 1) + nodo(735, 430, 92, 'DECIDIR', 'programa', 2, 1) + nodo(165, 430, 92, 'ACTUAR', 'motores', 3)
     c += flecha(535, 175, 672, 345) + flecha(640, 448, 262, 448) + flecha(225, 350, 368, 172)
     c += ton(450, 420, 0.95, 'feliz', -35, 10)
     c += t(690, 235, '«Hay una pared\na 10 cm»', 17, GRIS) + t(450, 492, '«Entonces giro»', 17, GRIS) + t(205, 235, 'Las ruedas\ngiran', 17, GRIS)
@@ -187,8 +198,8 @@ def viaje():
     c += f'<rect x="660" y="146" width="44" height="34" rx="4" fill="#22242C"/><rect x="596" y="162" width="18" height="12" rx="3" fill="{AMA}" stroke="{TXT}" stroke-width="2"/>'
     c += ''.join(f'<line x1="{605 + dx}" y1="{156 + dy}" x2="{605 + dx * 1.6}" y2="{156 + dy * 1.6}" stroke="{AMA}" stroke-width="3" stroke-linecap="round"/>' for dx, dy in ((-12, -5), (0, -10), (12, -5)))
     for i, (x, tit, sub) in enumerate(((155, 'Escribes', 'el programa en Thonny'), (450, 'Viaja', 'por el cable USB'), (675, 'La Pico obedece', 'y el LED se enciende'))):
-        c += f'<circle cx="{x - 92}" cy="322" r="20" fill="{VIO}"/>' + t(x - 92, 330, str(i + 1), 24, '#FFFFFF', 'bold')
-        c += t(x - 62, 318, tit, 21, VIOP, 'bold', 'start') + t(x - 62, 344, sub, 16, GRIS, 'normal', 'start')
+        c += insignia(x - 96, 324, i + 1)
+        c += t(x - 62, 318, tit, 21, VIOP, 'bold', 'start') + t(x - 62, 346, sub, 16, GRIS, 'normal', 'start')
     return svg(900, 370, c)
 
 
@@ -203,18 +214,18 @@ def parpadeo():
         pts += [(xa, est), (xa + paso, est)]
         if i % 2 == 0:
             c += f'<rect x="{xa}" y="{y_on}" width="{paso}" height="{y_off - y_on}" fill="{AMA}" opacity="0.35"/>'
-        c += t(xa + paso / 2, 232, '0,5 s', 17, VIOP, 'bold')
+        c += t(xa + paso / 2, 242, '0,5 s', 17, VIOP, 'bold')
         c += f'<line x1="{xa}" y1="212" x2="{xa}" y2="222" stroke="{GRIS}" stroke-width="2"/>'
     pts.append((x0 + 4 * paso, y_off))
     c += f'<polyline points="{" ".join(f"{a},{b}" for a, b in pts)}" fill="none" stroke="{VIO}" stroke-width="5" stroke-linejoin="round"/>'
-    c += flecha(x0, 212, x0 + 4 * paso + 30, 212, GRIS, 2) + t(x0 + 4 * paso + 34, 236, 'tiempo', 15, GRIS, 'normal', 'end')
+    c += flecha(x0, 212, x0 + 4 * paso + 30, 212, GRIS, 2) + t(x0 + 4 * paso + 34, 244, 'tiempo', 15, GRIS, 'normal', 'end')
     for i, txt in enumerate(('led.toggle()', 'led.toggle()', 'led.toggle()', 'led.toggle()')):
         xa = x0 + i * paso
-        c += f'<line x1="{xa}" y1="62" x2="{xa}" y2="{y_on - 6}" stroke="{TXT}" stroke-width="2" stroke-dasharray="5 4"/>'
-        c += f'<rect x="{xa - 62}" y="28" width="124" height="32" rx="8" fill="{LILA}" stroke="{VIO}" stroke-width="2"/>'
-        c += f'<text x="{xa}" y="50" font-size="15" fill="{VIOP}" text-anchor="middle" font-family="Courier, monospace" font-weight="bold">{txt}</text>'
-    c += t(x0 + paso / 2, 268, 'time.sleep(0.5) hace esperar al programa', 15, GRIS)
-    return svg(900, 285, c)
+        c += f'<line x1="{xa}" y1="72" x2="{xa}" y2="{y_on - 6}" stroke="{TXT}" stroke-width="2" stroke-dasharray="5 4"/>'
+        c += f'<rect x="{xa - 71}" y="20" width="142" height="46" rx="8" fill="{LILA}" stroke="{VIO}" stroke-width="2"/>'
+        c += f'<text x="{xa}" y="49" font-size="15" fill="{VIOP}" text-anchor="middle" font-family="Courier, monospace" font-weight="bold">{txt}</text>'
+    c += t(x0 + paso / 2, 282, 'time.sleep(0.5) hace esperar al programa', 15, GRIS)
+    return svg(900, 298, c)
 
 
 # ---------------------------------------------------------------- bocetos y arte provisional

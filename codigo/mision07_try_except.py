@@ -1,4 +1,3 @@
-# Programa del libro «Mi primer robot». Copiado del capítulo con herramientas/extraer_codigo.py.
 texto = "cerca"
 try:
     distancia = int(texto)

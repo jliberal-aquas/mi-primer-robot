@@ -34,7 +34,7 @@ for md in sorted(RAIZ.glob('parte*/cap/m*.md'), key=lambda p: int(re.search(r'm(
         else:
             archivos.setdefault(f'mision{n:02d}_{base}', []).append(cuerpo.rstrip('\n'))
 
-cabecera = '# Programa del libro «Mi primer robot». Copiado del capítulo con herramientas/extraer_codigo.py.\n'
+cabecera = ''   # sin cabecera: los números de línea del archivo coinciden con los del libro
 (destino / 'ton.py').write_text(cabecera + '\n\n'.join(ton) + '\n', encoding='utf-8')
 for nombre, partes in archivos.items():
     (destino / nombre).write_text(cabecera + '\n\n'.join(partes) + '\n', encoding='utf-8')

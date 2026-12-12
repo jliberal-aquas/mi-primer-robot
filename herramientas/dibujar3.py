@@ -86,18 +86,55 @@ def molde_cuerpo(libro=False):
     return c
 
 
+def molde_libro():
+    """Versión del libro (no a escala): formas del molde en mm ampliadas ×2,6 y rótulos de 8 pt o más a tamaño final."""
+    k = 2.6
+    corte = f'fill="{KRAFT}" fill-opacity="0.35" stroke="{TXT}" stroke-width="0.7" stroke-linejoin="round"'
+    doblez = f'stroke="{VIO}" stroke-width="0.8" stroke-dasharray="3 2"'
+    zona = f'fill="none" stroke="{GRIS}" stroke-width="0.5" stroke-dasharray="1.5 1.5"'
+    x0, y0 = 8, 40
+    px = x0 + (ANCHO - PEST_A) / 2
+    g = (f'<path d="M{x0} {y0} L{px} {y0} L{px} {y0 - PEST_L} L{px + PEST_A} {y0 - PEST_L} L{px + PEST_A} {y0} L{x0 + ANCHO} {y0} '
+         f'L{x0 + ANCHO} {y0 + LARGO} L{x0} {y0 + LARGO} Z" {corte}/>')
+    g += f'<line x1="{px}" y1="{y0}" x2="{px + PEST_A}" y2="{y0}" {doblez}/>'
+    g += f'<rect x="{x0 + 11}" y="{y0 + 12}" width="83" height="55" rx="1.5" {zona}/>'
+    g += f'<rect x="{x0 + 24.5}" y="{y0 + 88}" width="56" height="62" rx="1.5" {zona}/>'
+    for mx in (x0, x0 + ANCHO - 22):
+        g += f'<rect x="{mx}" y="{y0 + 80}" width="22" height="70" fill="{AMA}" fill-opacity="0.25" stroke="{BORDE}" stroke-width="0.5" stroke-dasharray="1.5 1.5"/>'
+    g += f'<circle cx="{x0 + ANCHO / 2}" cy="{y0 + 77}" r="4" fill="#FFFFFF" stroke="{TXT}" stroke-width="0.6"/>'
+    sx, sy = 140, 40
+    g += f'<rect x="{sx}" y="{sy}" width="56" height="72" {corte}/><line x1="{sx}" y1="{sy + 47}" x2="{sx + 56}" y2="{sy + 47}" {doblez}/>'
+    tx, ty = 140, 130
+    g += f'<rect x="{tx}" y="{ty}" width="118" height="25" {corte}/>' + ''.join(f'<line x1="{tx + q}" y1="{ty}" x2="{tx + q}" y2="{ty + 25}" {doblez}/>' for q in (28, 56, 84))
+    c = f'<g transform="scale({k})">{g}</g>'
+    def K(v): return v * k
+    c += t(K(x0 + ANCHO / 2), K(y0 - PEST_L / 2) + 6, 'Pestaña', 15, TXT, 'bold')
+    c += t(K(x0 + ANCHO / 2), K(y0 + 40) + 6, 'Protoboard', 15, TXT, 'bold')
+    c += t(K(x0 + ANCHO / 2), K(y0 + 112) + 6, 'Portapilas', 15, TXT, 'bold')
+    c += t(K(x0 + ANCHO / 2), K(y0 + 128) + 6, '(encima)', 14.5, GRIS)
+    for mx in (x0 + 11, x0 + ANCHO - 11):
+        c += f'<text x="{K(mx)}" y="{K(y0 + 115)}" font-size="14.5" fill="{BORDE}" font-weight="bold" text-anchor="middle" {F} transform="rotate(-90 {K(mx)} {K(y0 + 115)})">motor: debajo</text>'
+    c += t(K(sx + 28), K(sy + 18) + 6, 'Soporte', 15, TXT, 'bold') + t(K(sx + 28), K(sy + 32) + 6, 'de los ojos', 15, TXT, 'bold')
+    c += t(K(sx + 28), K(sy + 60) + 6, 'base', 14.5, GRIS)
+    c += t(K(tx + 14), K(ty + 12.5) + 6, 'Patín', 15, TXT, 'bold')
+    # leyenda
+    lx, ly = K(140), K(175)
+    c += f'<line x1="{lx}" y1="{ly}" x2="{lx + 40}" y2="{ly}" stroke="{TXT}" stroke-width="2"/>' + t(lx + 52, ly + 5, 'corta', 15, TXT, 'normal', 'start')
+    c += f'<line x1="{lx + 150}" y1="{ly}" x2="{lx + 190}" y2="{ly}" stroke="{VIO}" stroke-width="2" stroke-dasharray="8 5"/>' + t(lx + 202, ly + 5, 'dobla', 15, TXT, 'normal', 'start')
+    c += f'<rect x="{lx}" y="{ly + 26}" width="40" height="18" fill="{AMA}" fill-opacity="0.25" stroke="{BORDE}" stroke-width="1.3" stroke-dasharray="4 4"/>' + t(lx + 52, ly + 41, 'motor, por debajo', 15, TXT, 'normal', 'start')
+    c += f'<rect x="{lx}" y="{ly + 60}" width="40" height="18" fill="none" stroke="{GRIS}" stroke-width="1.3" stroke-dasharray="4 4"/>' + t(lx + 52, ly + 75, 'pieza pegada por encima', 15, TXT, 'normal', 'start')
+    H = K(y0 + LARGO) + 16
+    return svg(900, round(H), c)
+
+
 def molde(para_imprimir=False):
     global FK
     if para_imprimir:
         FK = 1.0
         return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {MOLDE_W} {MOLDE_H}" width="{MOLDE_W}mm" height="{MOLDE_H}mm">{molde_cuerpo()}</svg>'
-    FK = 1.3                       # versión apaisada para la página del libro (no está a escala)
-    cuerpo = molde_cuerpo(libro=True); FK = 1.0
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 232" width="1360" height="928">'
-            f'<rect width="340" height="232" fill="#FFFFFF"/>{cuerpo}</svg>')
+    return molde_libro()
 
 
-# ---------------------------------------------------------------- vistas del robot (3 px por mm)
 def vista_lateral(rotulos=True):
     E, suelo, xf = 3.0, 360, 150           # xf: borde delantero de la placa
     xr = xf + LARGO * E
@@ -119,15 +156,15 @@ def vista_lateral(rotulos=True):
     if not rotulos:
         return c
     def num(cx, cy, n):
-        return f'<circle cx="{cx}" cy="{cy}" r="14" fill="{VIO}" stroke="#FFFFFF" stroke-width="2"/>' + t(cx, cy + 5, str(n), 15, '#FFFFFF', 'bold')
+        return d.insignia(cx, cy, n, VIO, '#FFFFFF', '#FFFFFF')
     puntos = ((112, 196), (290, 238), (392, 252), (692, 200), (104, 332), (212, 394), (495, 394))
     nombres = ('Ojos y su soporte', 'Pico y DRV8833 en la protoboard', 'Portapilas 3 AA', 'Rueda motriz, por fuera del chasis', '3 sensores de línea', 'Patín', 'Motor, por debajo')
     for n, (px, py) in enumerate(puntos): c += num(px, py, n + 1)
     for n, a in enumerate(nombres):
-        lx = 40 + (n % 2) * 440; ly = 450 + (n // 2) * 36
-        c += num(lx + 14, ly, n + 1) + t(lx + 40, ly + 6, a, 16, VIOP, 'bold', 'start')
-    c += t(xf - 60, y_placa + 4, 'FRENTE', 14, GRIS, 'bold') + t(xr + 62, y_placa + 4, 'ATRÁS', 14, GRIS, 'bold')
-    return svg(900, 580, c)
+        lx = 30 + (n % 2) * 440; ly = 448 + (n // 2) * 48
+        c += num(lx + 20, ly, n + 1) + t(lx + 54, ly + 6, a, 16, VIOP, 'bold', 'start')
+    c += t(xf - 60, y_placa + 4, 'FRENTE', 14.5, GRIS, 'bold') + t(xr + 62, y_placa + 4, 'ATRÁS', 14.5, GRIS, 'bold')
+    return svg(900, 616, c)
 
 
 def vista_inferior():
@@ -149,14 +186,14 @@ def vista_inferior():
     c += f'<circle cx="{x0 + w / 2}" cy="{y0 + 77 * E}" r="{4 * E}" fill="#FFFFFF" stroke="{TXT}" stroke-width="2.5"/>'
     c += f'<line x1="{x0 - 110}" y1="{y0 + 139 * E}" x2="{x0 + w + 110}" y2="{y0 + 139 * E}" stroke="{ROJO}" stroke-width="1.5" stroke-dasharray="10 5 2 5"/>'
     def num(cx, cy, n):
-        return f'<circle cx="{cx}" cy="{cy}" r="14" fill="{VIO}" stroke="#FFFFFF" stroke-width="2"/>' + t(cx, cy + 5, str(n), 15, '#FFFFFF', 'bold')
+        return d.insignia(cx, cy, n, VIO, '#FFFFFF', '#FFFFFF')
     for n, (px_, py_) in enumerate(((316, 40), (452, 250), (250, 300), (600, 326))): c += num(px_, py_, n + 1)
+    c += t(x0 + w / 2, y0 + h - 16, 'ATRÁS', 14.5, BORDE, 'bold') + t(x0 + w / 2, y0 + 56 + 25 * E, 'FRENTE', 14.5, BORDE, 'bold')
+    c = f'<g transform="translate(-90 0)">{c}</g>'
     for n, (a, b) in enumerate((('Sensores de línea', 'en la pestaña doblada'), ('Agujero', 'los cables suben por aquí'), ('Motor', 'pegado con cinta doble faz'), ('Las dos ruedas', 'en la misma línea'))):
-        ly = 80 + n * 70
-        c += num(690, ly, n + 1) + t(714, ly - 2, a, 16, VIOP, 'bold', 'start') + t(714, ly + 18, b, 13, GRIS, 'normal', 'start')
-    c += t(x0 + w / 2, y0 + h - 16, 'ATRÁS', 14, BORDE, 'bold') + t(x0 + w / 2, y0 + 56 + 25 * E, 'FRENTE', 14, BORDE, 'bold')
-    c += t(450, y0 + h + 34, 'Tón visto desde abajo', 16, VIOP, 'bold')
-    return svg(900, y0 + h + 50, c)
+        ly = 80 + n * 76
+        c += num(640, ly, n + 1) + t(674, ly - 3, a, 16, VIOP, 'bold', 'start') + t(674, ly + 21, b, 14.5, GRIS, 'normal', 'start')
+    return svg(900, y0 + h + 20, c)
 
 
 def real_y_mascota():
@@ -164,7 +201,7 @@ def real_y_mascota():
     c = f'<g transform="translate(-10 40) scale(0.62)">{vista_lateral(False)}</g>'
     c += t(270, 30, 'El Tón real que vas a construir', 18, VIOP, 'bold')
     for x, y, txt, col, px, py in ((20, 300, 'SIENTE: ojos y 3 sensores de línea', '#1E7FB8', 80, 250), (20, 340, 'DECIDE: la Pico 2 W', VIO, 150, 180), (20, 380, 'ACTÚA: 2 motores y 2 ruedas', '#C0562B', 290, 210)):
-        c += f'<circle cx="{x + 8}" cy="{y - 6}" r="8" fill="{col}"/>' + t(x + 24, y, txt, 16, col, 'bold', 'start')
+        c += f'<circle cx="{x + 8}" cy="{y - 6}" r="8" fill="{col}"/>' + t(x + 28, y, txt, 16, col, 'bold', 'start')
     c += f'<line x1="560" y1="20" x2="560" y2="400" stroke="{GRIS}" stroke-width="2" stroke-dasharray="6 6"/>'
     c += dd.ton(735, 330, 0.95, 'feliz') + t(735, 30, 'Tón mascota', 18, VIOP, 'bold') + t(735, 372, 'te habla en los globos;', 14, GRIS) + t(735, 392, 'el robot real no tiene brazos', 14, GRIS)
     return svg(900, 410, c)
@@ -176,15 +213,15 @@ def energia():
     c += f'<path d="M200 140 L330 140 L330 60 L470 60" fill="none" stroke="{ROJO}" stroke-width="9" stroke-linejoin="round"/>' + flecha(470, 60, 500, 60, ROJO, 9)
     c += caja(505, 25, 170, 70, '#C23B3B', TXT, 3) + t(590, 56, 'DRV8833', 17, '#FFFFFF', 'bold') + t(590, 78, 'controlador', 14, '#FFFFFF')
     c += flecha(675, 60, 730, 60, ROJO, 9) + caja(735, 25, 145, 70, AMA, TXT, 3) + t(807, 66, 'Motores', 17, TXT, 'bold')
-    c += t(400, 44, 'camino ancho: mucha corriente', 13, ROJO, 'bold')
+    c += t(400, 22, 'camino ancho:\nmucha corriente', 14.5, ROJO, 'bold')
     c += f'<path d="M200 170 L330 170 L330 250 L372 250" fill="none" stroke="{ROJO}" stroke-width="4" stroke-linejoin="round"/>'
-    c += f'<rect x="208" y="118" width="70" height="74" rx="8" fill="#FFFFFF" stroke="{TXT}" stroke-width="2.5"/><rect x="226" y="128" width="34" height="50" rx="6" fill="#DADBE3" stroke="{TXT}" stroke-width="2"/><rect x="231" y="133" width="24" height="20" rx="3" fill="#1E9E5A"/>' + t(243, 212, 'interruptor', 13, TXT, 'bold')
-    c += f'<rect x="372" y="236" width="58" height="28" rx="5" fill="#22242C" stroke="{TXT}" stroke-width="2"/><rect x="412" y="236" width="9" height="28" fill="#DADBE3"/>' + t(401, 226, 'diodo', 14, GRIS)
+    c += f'<rect x="208" y="118" width="70" height="74" rx="8" fill="#FFFFFF" stroke="{TXT}" stroke-width="2.5"/><rect x="226" y="128" width="34" height="50" rx="6" fill="#DADBE3" stroke="{TXT}" stroke-width="2"/><rect x="231" y="133" width="24" height="20" rx="3" fill="#1E9E5A"/>' + t(264, 102, 'interruptor', 14.5, TXT, 'bold')
+    c += f'<rect x="372" y="236" width="58" height="28" rx="5" fill="#22242C" stroke="{TXT}" stroke-width="2"/><rect x="412" y="236" width="9" height="28" fill="#DADBE3"/>' + t(401, 222, 'diodo', 14.5, GRIS)
     c += flecha(430, 250, 500, 250, ROJO, 4)
     c += caja(505, 215, 170, 70, VERDE, '#0E5A2E', 3) + t(590, 246, 'Pico', 17, '#FFFFFF', 'bold') + t(590, 268, 'la baja a 3,3 V', 14, '#FFFFFF')
     c += flecha(675, 250, 730, 250, AZUL, 4) + caja(735, 215, 145, 70, LILA, VIO, 3) + t(807, 256, 'Sensores', 17, VIOP, 'bold')
     c += t(220, 292, 'camino fino: poca corriente', 13, GRIS, 'bold', 'start')
-    c += f'<path d="M590 95 L590 215" fill="none" stroke="{VIO}" stroke-width="3" stroke-dasharray="7 5"/>' + t(600, 160, 'órdenes', 14, VIOP, 'bold', 'start')
+    c += f'<path d="M590 95 L590 215" fill="none" stroke="{VIO}" stroke-width="3" stroke-dasharray="7 5"/>' + t(605, 160, 'órdenes', 14.5, VIOP, 'bold', 'start')
     return svg(900, 305, c)
 
 
@@ -193,62 +230,66 @@ def diodo():
     c += f'<rect x="330" y="40" width="240" height="80" rx="12" fill="#22242C" stroke="{TXT}" stroke-width="3"/><rect x="505" y="40" width="34" height="80" fill="#DADBE3"/>'
     c += flecha(150, 150, 760, 150, ROJO, 5) + t(450, 180, 'la corriente solo pasa en este sentido', 16, ROJO, 'bold')
     c += caja(20, 45, 110, 70, '#22242C', TXT, 3) + t(75, 87, 'Pilas +', 17, '#FFFFFF', 'bold')
-    c += caja(770, 45, 110, 70, VERDE, '#0E5A2E', 3) + t(825, 78, 'Pico', 17, '#FFFFFF', 'bold') + t(825, 100, 'pin 39', 14, '#FFFFFF')
+    c += caja(770, 42, 110, 80, VERDE, '#0E5A2E', 3) + t(825, 76, 'Pico', 17, '#FFFFFF', 'bold') + t(825, 100, 'pin 39', 14, '#FFFFFF')
     c += flecha(522, 6, 522, 36, VIO, 3) + t(640, 22, 'la franja mira hacia la Pico', 16, VIOP, 'bold')
     return svg(900, 195, c)
 
 
 def cableado():
+    """Los 16 conductores de la etapa «moverse», redibujados para rótulos de 8 pt y 5 pt de aire a tamaño final."""
     NAR, CEL, MOR, AMR, ROS = '#E8862A', '#2BA6C9', '#8E44D6', '#C9A400', '#D9468F'
+    MAS, MENOS = 650, 704                    # rieles: + adentro, − afuera
     c = ''
-    def num(x, y, n):
-        return f'<circle cx="{x}" cy="{y}" r="14" fill="#FFFFFF" stroke="{TXT}" stroke-width="2"/>' + t(x, y + 4.5, str(n), 12, TXT, 'bold')
-    # Pico (USB arriba): pines 1–20 a la izquierda, 21–40 a la derecha
-    c += f'<rect x="360" y="70" width="170" height="470" rx="10" fill="{VERDE}" stroke="#0E5A2E" stroke-width="4"/><rect x="415" y="52" width="60" height="44" rx="5" fill="#C9CCD6" stroke="{TXT}" stroke-width="3"/>' + t(445, 230, 'Pico 2 W', 20, '#FFFFFF', 'bold') + t(445, 254, 'USB arriba', 13, '#D8F0E0')
-    def pad(lado, y, nombre, pin):
-        x = 360 if lado == 'izq' else 530
-        s = f'<rect x="{x - 9}" y="{y - 9}" width="18" height="18" rx="4" fill="#F2C94C" stroke="#7A5C00" stroke-width="2"/>'
-        etiqueta = t(x - 18, y - 12, f'pin {pin}', 11, GRIS, 'normal', 'end') if lado == 'izq' else t(x - 16, y - 15, f'pin {pin}', 11, '#D8F0E0', 'normal', 'end')
-        return s + (mono(x + 16, y + 5, nombre, 14, '#FFFFFF', 'start') if lado == 'izq' else mono(x - 16, y + 5, nombre, 14, '#FFFFFF', 'end')) + etiqueta
-    ys = {10: 310, 11: 350, 12: 390, 13: 430, 14: 470}
-    for gp, pin in ((10, 14), (11, 15), (12, 16), (13, 17), (14, 19)):
-        c += pad('izq', ys[gp], f'GP{gp}', pin)
-    c += pad('der', 120, 'VSYS', 39) + pad('der', 165, 'GND', 38)
+    def num(x, y, n): return d.insignia(x, y, n, '#FFFFFF', TXT, TXT)
+    def pad(x, y): return f'<rect x="{x - 9}" y="{y - 9}" width="18" height="18" rx="4" fill="#F2C94C" stroke="#7A5C00" stroke-width="2"/>'
+    def cable(pts, col, g=5): return f'<path d="M{" L".join(f"{a} {b}" for a, b in pts)}" stroke="{col}" stroke-width="{g}" fill="none" stroke-linejoin="round"/>'
+    def salto(x, y, col):
+        """Cable horizontal que salta sobre un riel vertical sin tocarlo."""
+        return (f'<rect x="{x - 12}" y="{y - 4}" width="24" height="8" fill="#FFFFFF"/>'
+                f'<path d="M{x - 12} {y} A12 12 0 0 1 {x + 12} {y}" stroke="{col}" stroke-width="5" fill="none"/>')
     # rieles
-    c += f'<line x1="690" y1="40" x2="690" y2="560" stroke="{ROJO}" stroke-width="7" stroke-linecap="round"/><line x1="640" y1="40" x2="640" y2="560" stroke="{TXT}" stroke-width="7" stroke-linecap="round"/>'
-    c += t(690, 584, 'riel +', 14, ROJO, 'bold') + t(640, 584, 'riel −', 14, TXT, 'bold')
-    # portapilas con interruptor
-    c += caja(740, 250, 140, 120, '#22242C', TXT, 3) + pila(752, 262, 96, 22) + pila(752, 292, 96, 22) + pila(752, 322, 96, 22)
-    c += f'<rect x="856" y="296" width="18" height="26" rx="3" fill="#FFFFFF" stroke="{TXT}" stroke-width="2"/><rect x="859" y="299" width="12" height="10" fill="#1E9E5A"/>' + t(810, 392, '3 AA e interruptor', 14, TXT, 'bold')
-    c += f'<path d="M740 280 L690 280" stroke="{ROJO}" stroke-width="5" fill="none"/><path d="M740 340 L640 340" stroke="{TXT}" stroke-width="5" fill="none"/>'
-    c += f'<circle cx="690" cy="280" r="7" fill="{ROJO}"/><circle cx="640" cy="340" r="7" fill="{TXT}"/>' + num(716, 266, 1) + num(716, 326, 2)
-    # diodo: riel + → VSYS ; GND → riel −
-    c += f'<path d="M690 120 L539 120" stroke="{ROJO}" stroke-width="5" fill="none"/><rect x="560" y="107" width="46" height="26" rx="5" fill="#22242C" stroke="{TXT}" stroke-width="2"/><rect x="566" y="107" width="8" height="26" fill="#DADBE3"/><circle cx="690" cy="120" r="7" fill="{ROJO}"/>'
-    c += t(583, 98, 'diodo', 13, GRIS, 'bold') + num(666, 144, 3) + num(583, 66, 4)
-    c += f'<path d="M539 165 L640 165" stroke="{TXT}" stroke-width="5" fill="none"/><circle cx="640" cy="165" r="7" fill="{TXT}"/>' + num(590, 185, 5)
+    c += f'<line x1="{MAS}" y1="64" x2="{MAS}" y2="700" stroke="{ROJO}" stroke-width="7" stroke-linecap="round"/><line x1="{MENOS}" y1="64" x2="{MENOS}" y2="700" stroke="{TXT}" stroke-width="7" stroke-linecap="round"/>'
+    c += t(MAS - 14, 730, 'riel +', 15, ROJO, 'bold', 'end') + t(MENOS + 14, 730, 'riel −', 15, TXT, 'bold', 'start')
+    # Pico
+    c += f'<rect x="380" y="96" width="170" height="560" rx="10" fill="{VERDE}" stroke="#0E5A2E" stroke-width="4"/><rect x="435" y="76" width="60" height="44" rx="5" fill="#C9CCD6" stroke="{TXT}" stroke-width="3"/>'
+    c += t(465, 290, 'Pico 2 W', 20, '#FFFFFF', 'bold') + t(465, 316, 'USB arriba', 14.5, '#D8F0E0')
+    ys = {10: 360, 11: 426, 12: 492, 13: 558, 14: 624}
+    for gp, pin in ((10, 14), (11, 15), (12, 16), (13, 17), (14, 19)):
+        c += pad(380, ys[gp]) + mono(401, ys[gp] + 5, f'GP{gp}·{pin}', 14.5, '#FFFFFF', 'start')
+    for y, nom, pin in ((150, 'VSYS', 39), (230, 'GND', 38)):
+        c += pad(550, y) + mono(529, y + 5, f'{pin}·{nom}', 14.5, '#FFFFFF', 'end')
+    # VSYS: riel + -> diodo -> pin 39
+    c += cable(((MAS, 150), (559, 150)), ROJO) + f'<circle cx="{MAS}" cy="150" r="7" fill="{ROJO}"/>'
+    c += f'<rect x="582" y="137" width="46" height="26" rx="5" fill="#22242C" stroke="{TXT}" stroke-width="2"/><rect x="588" y="137" width="8" height="26" fill="#DADBE3"/>'
+    c += t(605, 190, 'diodo', 14.5, GRIS, 'bold') + num(566, 104, 4) + num(MAS - 10, 104, 3)
+    # GND de la Pico -> riel −, saltando el riel +
+    c += cable(((559, 230), (MENOS, 230)), TXT) + salto(MAS, 230, TXT) + f'<circle cx="{MENOS}" cy="230" r="7" fill="{TXT}"/>' + num(600, 266, 5)
+    # portapilas
+    c += caja(764, 300, 126, 120, '#22242C', TXT, 3) + pila(774, 312, 94, 22) + pila(774, 344, 94, 22) + pila(774, 376, 94, 22)
+    c += t(827, 446, '3 AA', 15, TXT, 'bold') + t(827, 468, 'e interruptor', 14.5, TXT)
+    c += cable(((764, 330), (MAS, 330)), ROJO) + salto(MENOS, 330, ROJO) + f'<circle cx="{MAS}" cy="330" r="7" fill="{ROJO}"/>' + num(734, 296, 1)
+    c += cable(((764, 392), (MENOS, 392)), TXT) + f'<circle cx="{MENOS}" cy="392" r="7" fill="{TXT}"/>' + num(734, 426, 2)
     # controlador
-    c += caja(50, 270, 190, 240, '#C23B3B', TXT, 3) + t(108, 410, 'DRV8833', 16, '#FFFFFF', 'bold')
+    c += caja(30, 290, 260, 420, '#C23B3B', TXT, 3) + t(120, 470, 'DRV8833', 18, '#FFFFFF', 'bold')
     for k, (gp, col, nombre) in enumerate(((10, NAR, 'AIN1'), (11, AMR, 'AIN2'), (12, CEL, 'BIN1'), (13, MOR, 'BIN2'), (14, ROS, 'SLP'))):
         y = ys[gp]
-        c += f'<path d="M240 {y} L351 {y}" stroke="{col}" stroke-width="5" fill="none"/><rect x="231" y="{y - 9}" width="18" height="18" rx="4" fill="#F2C94C" stroke="#7A5C00" stroke-width="2"/>' + mono(226, y + 5, nombre, 13, '#FFFFFF', 'end') + num(268, y - 16, 8 + k)
+        c += cable(((299, y), (371, y)), col) + pad(290, y) + mono(269, y + 5, nombre, 14.5, '#FFFFFF', 'end') + num(335, y - 36, 8 + k)
     # alimentación del controlador por arriba
-    c += f'<path d="M110 270 L110 22 L690 22 L690 40" stroke="{ROJO}" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M190 270 L190 40 L640 40" stroke="{TXT}" stroke-width="5" fill="none" stroke-linejoin="round"/>'
-    c += f'<rect x="101" y="261" width="18" height="18" rx="4" fill="#F2C94C" stroke="#7A5C00" stroke-width="2"/><rect x="181" y="261" width="18" height="18" rx="4" fill="#F2C94C" stroke="#7A5C00" stroke-width="2"/>' + mono(110, 298, 'VM', 13, '#FFFFFF') + mono(190, 298, 'GND', 13, '#FFFFFF')
-    c += num(110, 160, 6) + num(190, 160, 7)
-    # motores
-    nombres = (('AOUT1', 'AOUT2'), ('BOUT1', 'BOUT2'))
-    for k, (x, nombre) in enumerate(((20, 'Motor izquierdo'), (170, 'Motor derecho'))):
-        c += caja(x, 580, 130, 46, AMA, TXT, 3) + t(x + 65, 609, nombre, 14, TXT, 'bold')
-        for j, col in enumerate((ROJO, TXT)):
-            xx = 80 + k * 70 + j * 28
-            c += f'<path d="M{xx} 510 L{xx} 548 L{x + 45 + j * 40} 548 L{x + 45 + j * 40} 580" stroke="{col}" stroke-width="4" fill="none" stroke-linejoin="round"/><rect x="{xx - 8}" y="494" width="16" height="16" rx="3" fill="#F2C94C" stroke="#7A5C00" stroke-width="2"/>'
-            c += f'<text x="{xx + 4}" y="488" font-size="10" fill="#FFFFFF" font-weight="bold" font-family="Courier, monospace" transform="rotate(-90 {xx + 4} 488)">{nombres[k][j]}</text>'
-            c += num(x + 45 + j * 40 + (-16 if j == 0 else 16), 564, 13 + k * 2 + j)
-    c += t(296, 258, 'cinco cables', 12, GRIS, 'bold') + t(296, 274, 'de órdenes', 12, GRIS, 'bold')
-    c += t(450, 650, 'Los números de los círculos son los 16 conductores de la tabla. Busca los nombres impresos en TU plaquita.', 13, GRIS)
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 10 900 655" width="900" height="655">'
-            f'<rect y="10" width="900" height="655" fill="#FFFFFF"/>{c}</svg>')
-
+    c += pad(70, 290) + pad(140, 290) + mono(70, 326, 'VM', 14.5, '#FFFFFF') + mono(140, 326, 'GND', 14.5, '#FFFFFF')
+    c += cable(((70, 281), (70, 30), (MAS, 30), (MAS, 64)), ROJO) + cable(((140, 281), (140, 56), (MENOS, 56), (MENOS, 64)), TXT) + salto(MAS, 56, TXT)
+    c += num(36, 180, 6) + num(176, 180, 7)
+    # motores: cables desde abajo del controlador, cada número a la derecha de su cable
+    pads = (60, 120, 190, 250)
+    nombres = ('AOUT1', 'AOUT2', 'BOUT1', 'BOUT2')
+    for j, x in enumerate(pads):
+        col = ROJO if j % 2 == 0 else TXT
+        c += cable(((x, 719), (x, 790)), col, 4) + pad(x, 710)
+        c += f'<text x="{x + 5}" y="690" font-size="14.5" fill="#FFFFFF" font-weight="bold" font-family="Courier, monospace" transform="rotate(-90 {x + 5} 690)">{nombres[j]}</text>'
+        c += num(x + 30, 752, 13 + j)
+    for x, nombre in ((16, 'Motor izquierdo'), (180, 'Motor derecho')):
+        c += caja(x, 790, 158, 52, AMA, TXT, 3) + t(x + 79, 822, nombre, 14.5, TXT, 'bold')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 860" width="900" height="860">'
+            f'<rect width="900" height="860" fill="#FFFFFF"/>{c}</svg>')
 
 SALIDAS = {
     'parte3/diagramas/molde-chasis.svg': molde(),

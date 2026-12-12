@@ -1,4 +1,3 @@
-# Programa del libro «Mi primer robot». Copiado del capítulo con herramientas/extraer_codigo.py.
 # Conversiones de medidas
 CM_POR_METRO = 100
 
